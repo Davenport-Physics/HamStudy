@@ -1,4 +1,4 @@
-"""Reading notes keyed to NCVEC question groups; examples are worked in the text."""
+"""Clear, exam-complete study essentials keyed to the 35 NCVEC Technician groups."""
 
 POOL = "https://ncvec.org/index.php/2026-2030-technician-question-pool"
 BASE_PDF = "https://ncvec.org/downloads/TECH_2026/2026-2030%20Technician%20Pool%20and%20Syllabus%20Public%20Release%20Dec%2018%202025.pdf"
@@ -14,369 +14,332 @@ NOAA = "https://training.weather.gov/nwstc/spacewx/wmo/tool.html"
 MIXER = "https://wiki.analog.com/university/courses/electronics/electronics-lab-active-mixer"
 AMSAT = "https://www.amsat.org/wordpress/wp-content/uploads/2023/06/For_Beginners_Compilation.pdf"
 
-SECTIONS = {
-    "T1": "FCC rules and licensing", "T2": "Operating procedures",
-    "T3": "Radio wave propagation", "T4": "Station setup and controls",
-    "T5": "Electrical principles", "T6": "Electronic components",
-    "T7": "Practical circuits and measurements", "T8": "Signals and emissions",
-    "T9": "Antennas and feed lines", "T0": "Safety",
+SOURCE_TITLES = {
+    FCC: "FCC · Amateur Radio Service rules (Part 97)",
+    FIGURES: "NCVEC · official circuit diagrams",
+    NOAA: "NOAA · space weather and HF propagation",
+    MIXER: "Analog Devices · active mixers",
+    SWR: "ARRL · understanding standing-wave ratio",
+    EXPOSURE: "ARRL · RF exposure model and calculator",
+    AMSAT: "AMSAT · beginner’s satellite primer",
+    "https://web.stanford.edu/~dntse/papers/main.pdf": "Tse and Viswanath · the wireless channel",
+    "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e1995.pdf":
+        "NIST · SI units, prefixes and logarithmic quantities",
+    "https://www.arrl.org/voice-modes": "ARRL · voice modulation modes",
+    "https://wsjt.sourceforge.io/wsjtx-main_en.html": "WSJT-X · user guide",
 }
 
-# Each passage also carries the page of the official group via its first question.
+SECTIONS = {
+    "T1": "FCC rules and licensing",
+    "T2": "Operating procedures",
+    "T3": "Radio wave propagation",
+    "T4": "Station setup and controls",
+    "T5": "Electrical principles",
+    "T6": "Electronic components",
+    "T7": "Practical circuits and measurements",
+    "T8": "Signals and emissions",
+    "T9": "Antennas and feed lines",
+    "T0": "Safety",
+}
+
+# Each entry maps an NCVEC group to (title, essentials_markdown, source_urls).
 LESSONS = {
     "T1A": (
-        "Who governs the airwaves?",
-        "Amateur radio gives licensed operators shared spectrum for communication, experimentation "
-        "and training. The FCC issues US grants and enforces Part 97. Volunteers coordinate "
-        "repeater pairs locally. This distinction matters when two stations interfere: "
-        "coordination reduces foreseeable conflicts, while deliberate interference violates the "
-        "rules. For a first license, look up the grant in the FCC database before transmitting. A "
-        "successful exam starts that process.",
+        "Who governs amateur radio?",
+        "In the United States, the **Federal Communications Commission (FCC)** regulates and enforces amateur radio under **47 CFR Part 97**. Part of the service's Basis and Purpose is advancing skills in the technical and communication phases of the radio art.\n"
+        "- **Getting on the air:** After passing your exam, the FCC emails you a link to download your grant. Your official proof of licensing is seeing your grant in the **FCC ULS database**.\n"
+        "- **Sharing frequencies:** Local repeater operators choose a **Volunteer Frequency Coordinator** to recommend compatible channels. **Willful or malicious interference** is strictly prohibited.\n"
+        "- **Special definitions:** A **space station** is any amateur station more than **50 km** above Earth. Automatically controlled HF beacons operate on **28.200–28.300 MHz**. **RACES** control operators need civil-defense enrollment certification.\n"
+        "- **Voice ID tip:** Using a phonetic alphabet is **encouraged** (not required) when identifying by phone.",
         [FCC],
     ),
     "T1B": (
-        "Fit the entire emission inside the band",
-        "A frequency display marks a reference point. Voice modulation spreads energy around it. "
-        "For example, an upper sideband extending 3 kHz above 28.499 MHz reaches 28.502 MHz, "
-        "beyond the Technician 10 m phone segment of 28.300–28.500 MHz. Allow room for bandwidth "
-        "and frequency error. Check the emission type as well as frequency and license class. "
-        "Secondary users must protect primary users. The Technician HF power ceiling is 200 W peak "
-        "envelope power.",
+        "Know your bands, modes, and power limits",
+        "Your **Technician license** gives you full privileges on VHF and UHF bands (50 MHz and up) plus targeted privileges on HF. Always check both the frequency range and the allowed emission mode before transmitting.\n"
+        "- **HF privileges:** Technicians get **phone (SSB) on 10 meters only** (**28.300–28.500 MHz**), plus CW segments on 80, 40, 15, and 10 meters, and digital modes (like FT8) on 10, 6, and 2 meters.\n"
+        "- **VHF/UHF highlights:** **52.525 MHz** is in 6 meters; **146.52 MHz** is in 2 meters. **50.0–50.1 MHz** and **144.0–144.1 MHz** are **CW only**. SSB phone is allowed in at least part of every band above 50 MHz, and any Technician may contact the **ISS** on VHF.\n"
+        "- **Power limits:** Maximum **200 W PEP** on Technician HF segments; generally **1,500 W PEP** above 30 MHz (subject to specific band rules).\n"
+        "- **Stay inside the lines:** Never tune right to a band edge—leave room for **display calibration error**, **modulation sidebands**, and **frequency drift**. On **secondary** allocations, protect primary non-amateur users from interference.",
         [FCC],
     ),
     "T1C": (
         "Follow a license through its lifetime",
-        "The FCC issues new Technician, General and Amateur Extra licenses. Your call sign "
-        "identifies the station and your operator class determines privileges. A normal license "
-        "term is ten years. You may request renewal starting 90 days before expiration. The "
-        "two-year grace period preserves the opportunity to renew, but transmitting privileges "
-        "lapse at expiration. Keep your email and mailing address current so FCC correspondence "
-        "reaches you.",
+        "The FCC currently issues three new amateur license classes: **Technician**, **General**, and **Amateur Extra**. Your operator class sets your privileges, while your call sign (such as a Group D format like **KF1XXX**) identifies your station.\n"
+        "- **Term and renewal:** Licenses last **10 years**. You may apply to renew starting **90 days** before expiration.\n"
+        "- **Grace period:** If your license expires, you have a **2-year grace period** to renew without retaking exams—but you **may not transmit** until the renewal is granted.\n"
+        "- **Vanity calls and FCC email:** **Any licensed amateur** may request a vanity call sign. Keep a working **email address** on file; if the FCC cannot reach you, it can **revoke your station license or suspend your operator license**.\n"
+        "- **International and maritime use:** International contacts are limited to amateur-radio purposes and personal remarks. Aboard a **US-documented vessel** in international waters, operate only with the **master's permission**.",
         [FCC],
     ),
     "T1D": (
-        "Decide whether a transmission is permitted",
-        "Ask who should receive the message, whose interests it serves and what it contains. A "
-        "transmission aimed at the general public is broadcasting. A propagation beacon also "
-        "transmits one way and has a specifically authorized technical purpose. Occasional offers "
-        "of your amateur equipment for sale are permitted. Ordinary commercial traffic, obscene "
-        "language and encoding to hide a message's meaning are prohibited. Open digital modulation "
-        "can sound unintelligible while using a publicly documented code.",
+        "Know what transmissions are allowed—and prohibited",
+        "Amateur radio is a non-commercial, two-way service. Before keying the microphone, ask who the message is for and why you are sending it.\n"
+        "- **No broadcasting or obscured codes:** **Broadcasting** (transmissions intended for the general public) is prohibited, though specific one-way transmissions like Morse code practice, event bulletins, beacons, and telecommand are allowed. Encoding messages to hide their meaning is allowed **only for space-station or model-craft control commands**.\n"
+        "- **Content rules:** **Any obscene or indecent language** is prohibited. **Music** is allowed only when incidental to retransmitting manned-spacecraft communications. You may offer **amateur radio equipment** for sale only **occasionally** (not regularly).\n"
+        "- **Narrow exceptions:** Control operators may be paid only when operating as part of **classroom instruction** at an educational institution. Supporting news gathering or broadcasting is allowed only for **immediate safety of human life or protection of property** when no other means exist.\n"
+        "- **ID and auxiliary stations:** Always **identify during on-air tests**—only **model-craft telecommand** is exempt from on-air ID. An **auxiliary station** links a remote repeater receiver to the main transmitter. Avoid contacting countries whose administration has notified the **ITU** that it objects.",
         [FCC],
     ),
     "T1E": (
-        "Trace control back to a person",
-        "Every transmitting station needs a designated control operator. Their license privileges "
-        "govern the transmission, even on someone else's equipment. The control point is wherever "
-        "the control function is performed. An internet link can place that point far from the "
-        "transmitter. Automatic control allows a repeater to respond to an input without someone "
-        "pressing a key for each transmission. The licensee and a separately designated control "
-        "operator share responsibility for proper operation.",
+        "Every transmission has a control operator",
+        "An amateur station may **never** transmit without a designated **control operator**—an amateur named by the station licensee to ensure FCC compliance. The **control point** is wherever the control operator performs that job.\n"
+        "- **Privileges follow the person:** The **control operator's license class** determines transmitting privileges, not the radio or the station owner. Outside a true emergency, a Technician may **never** be the control operator in an Amateur Extra band segment.\n"
+        "- **Shared accountability:** If the control operator is not the station licensee, **both** are responsible for proper operation.\n"
+        "- **Satellites:** Any amateur licensed to transmit on a satellite's **uplink frequency** may act as control operator.\n"
+        "- **Control methods:** **Any** amateur station may be **remotely controlled** (such as over the internet). **Automatic control** lets equipment like a **repeater** operate without a person manually keying each transmission.",
         [FCC],
     ),
     "T1F": (
-        "Identify the station and the message origin",
-        "During an ordinary contact send the assigned call sign at least every ten minutes and at "
-        "the end. A tactical name such as Aid Station One helps route traffic but still requires "
-        "the licensed ID. On phone, spoken identification uses English. A repeater receives on one "
-        "channel and retransmits on another. If it inadvertently relays a prohibited message, "
-        "trace accountability to the originating station's control operator. Third-party traffic "
-        "carries a message on someone else's behalf and has additional international restrictions.",
+        "Station identification, repeaters, and third parties",
+        "Clear identification links every transmission back to a licensed operator. You must also make your station and records available **at any time** upon request by an FCC representative.\n"
+        "- **The 10-minute rule:** Give your FCC call sign **at least every 10 minutes** during a communication and **at the end**—even when using tactical names like “Race Headquarters.”\n"
+        "- **Phone identification:** Identify in **English** using either **phone or CW**. Self-assigned indicators may be spoken as **“stroke,” “slant,” or “slash”** (for example, *KL7CC slash W3*).\n"
+        "- **Repeaters:** A repeater simultaneously retransmits another station on a different channel. If it accidentally relays a rule violation, the **originating station's control operator** is accountable.\n"
+        "- **Third parties and clubs:** **Third-party traffic** is a message sent on behalf of another person. An unlicensed person may speak to a foreign station only if the U.S. has a **third-party agreement** with that country. A **club station license** requires at least **four members**.",
         [FCC],
     ),
     "T2A": (
-        "Work a repeater pair",
-        "Suppose you hear a repeater on 146.940 MHz with a negative 600 kHz offset. Your receiver "
-        "stays on 146.940 and your transmitter goes to 146.340 MHz. On simplex both stations share "
-        "one frequency. The US 2 m FM simplex calling frequency is 146.520 MHz. Listen before "
-        "transmitting. On an apparently quiet simplex channel, ask whether it is in use. Someone "
-        "nearby may hear one end of a conversation that you cannot hear.",
+        "Make contacts on simplex and repeaters",
+        "On **simplex**, both stations transmit and receive on the exact same frequency. On a **repeater**, your radio listens on the repeater's output and shifts its transmitter to the repeater's input by the **repeater offset**.\n"
+        "- **Key US numbers:** Standard offsets are **±600 kHz** on 2 meters and **±5 MHz** on 70 centimeters. The US 2-meter FM simplex national calling frequency is **146.520 MHz**.\n"
+        "- **Calling on a repeater:** To see who is around, give your call sign followed by **“listening”** (don't call CQ on a repeater). To call a specific station, say **their call sign, then yours**.\n"
+        "- **Calling on simplex:** **“CQ”** means *calling any station*. Repeat “CQ” a few times, say “this is” and your call sign, then pause to listen. To answer a CQ, send **the other station's call sign followed by yours**.\n"
+        "- **Band plans:** Beyond FCC rules, a **band plan** is a voluntary agreement organizing modes and activities inside a band.",
         [],
     ),
     "T2B": (
-        "Separate access from modulation",
-        "A repeater can hear RF and still keep its transmitter silent. Its input may require "
-        "CTCSS, a continuous low-frequency audio tone, or a specified digital access code. DTMF "
-        "instead sends two audio frequencies per key. DMR talkgroups select logical conversations "
-        "on a shared system. To find out whether two local stations could move to simplex, listen "
-        "on the repeater input using reverse. If intelligibility collapses when you speak loudly "
-        "on FM, excessive microphone drive can push deviation beyond the receiver passband.",
+        "Access repeaters and troubleshoot FM contacts",
+        "Hearing a repeater clearly only proves its transmitter reaches you. Getting *into* the repeater requires the right offset, access tone or code, and clean audio.\n"
+        "- **Access tones and codes:** **CTCSS** sends a continuous **sub-audible tone** with your voice to open repeater squelch; **DCS** uses a digital code. **DTMF** sends two simultaneous audio tones (like phone keypad tones) to command a repeater.\n"
+        "- **DMR digital repeaters:** Program the repeater's **color code** to gain access, and program a **talkgroup ID** to join a specific conversation without hearing unrelated traffic.\n"
+        "- **Handy controls:** **Squelch** mutes receiver noise when no signal is present. **Reverse** lets you listen on the repeater's input to see if you can work the other station directly on **simplex** (which avoids tying up a repeater).\n"
+        "- **Troubleshooting and Q-signals:** If your FM voice drops out on loud peaks, **you are talking too loudly**. If two stations interfere on the same channel, **negotiate** continued use. **QRM** means interference from other stations; **QSY** means changing frequency. A **linked repeater network** retransmits signals received at one repeater across all linked repeaters.",
         [],
     ),
     "T2C": (
-        "Pass a message through a net",
-        "A directed net gives one station the job of organizing turns. Check in, wait for net "
-        "control and keep the frequency clear for priority traffic. For a formal message, copy the "
-        "wording exactly. The check is a word count that helps detect a missing word, while "
-        "phonetics help distinguish similar sounds. ARES organizes amateur public service. RACES "
-        "operates under civil defense arrangements. Emergency drills still follow ordinary "
-        "operating rules. Part 97 addresses immediate safety of life or protection of property "
-        "when normal systems are unavailable.",
+        "Operate cleanly in nets and emergencies",
+        "A **directed net** brings order to busy frequencies, especially during public-service events and emergencies. Remember that **FCC Part 97 rules always apply**—even during ARES, RACES, or FEMA operations.\n"
+        "- **Net discipline:** The **Net Control Station (NCS)** calls the net to order and directs who transmits. Unless you are reporting an emergency, **transmit only when directed by NCS**.\n"
+        "- **Formal traffic:** “Traffic” means formal messages passed through a net. The **preamble** carries tracking details, and the **check** counts the words (or word equivalents) in the message text. Spell unusual words using a **standard phonetic alphabet**.\n"
+        "- **ARES, RACES, and Winlink:** **ARES** consists of licensed volunteers who register skills and gear for public service. **RACES** is an FCC Part 97 civil-defense service requiring **civil defense agency certification**. **Winlink** relays email messages addressed with amateur call signs.\n"
+        "- **Emergency frequency latitude:** Operating outside your license class's frequency privileges is permitted **only** for the **immediate safety of human life or protection of property**.",
         [FCC],
     ),
     "T3A": (
-        "Add the electric fields before computing power",
-        "At the receiver, a reflected signal adds coherently to the direct signal. For two equal "
-        "field amplitudes E with relative phase φ, received power is proportional to |E + E "
-        "exp(iφ)|² = 2E²(1 + cos φ). An extra half-wavelength of path changes phase by π and can "
-        "turn a maximum into a null. Moving a handheld a short distance can restore reception. "
-        "Polarization describes the electric-field direction. Turning one linear antenna crosswise "
-        "to the other reduces coupling on a direct path. For two ideal linearly polarized antennas "
-        "the field projection is proportional to cos θ, so the received power fraction is cos² θ. "
-        "At 45° the polarization loss is about 3 dB.",
-        [WAVES, "https://web.stanford.edu/~dntse/papers/main.pdf"],
+        "How radio waves bounce, fade, and align",
+        "Radio signals rarely take a single straight path. Reflections off buildings, trees, and the sky cause signals to combine—sometimes boosting reception, sometimes canceling it out.\n"
+        "- **Multipath and fading:** Moving a VHF handheld a few feet can change signal strength dramatically because **multipath** waves reinforce or cancel each other. On a moving mobile, rapid multipath flutter is called **picket fencing**. Multipath also increases **data error rates**.\n"
+        "- **Polarization:** Match antenna orientation on direct VHF/UHF paths—**cross-polarization** cuts signal strength. Long-distance weak-signal VHF/UHF CW and SSB normally use **horizontal** polarization. Signals bounced off the **ionosphere** (which reflects HF waves) become **elliptically polarized**, so either vertical or horizontal antennas work, though random multipath combining causes irregular fading.\n"
+        "- **Obstacles and weather:** If buildings block a repeater, aim a directional antenna at a **reflector**. **Vegetation** absorbs UHF/microwave signals, and **precipitation** reduces microwave range—while fog and rain have **little effect** on 10 and 6 meters.",
+        [WAVES],
     ),
     "T3B": (
-        "Convert between a band name and a frequency",
-        "One cycle advances one wavelength in one period, so λ = v/f. In free space v = c ≈ 3.00 × "
-        "10⁸ m/s. With frequency in MHz this becomes λ in metres ≈ 300/f. At 146 MHz the result is "
-        "2.05 m. The electric and magnetic fields of a plane wave are mutually perpendicular and "
-        "transverse to propagation. HF spans 3–30 MHz, VHF 30–300 MHz and UHF 300–3000 MHz. Band "
-        "names such as two metres are approximate.",
+        "Frequency, wavelength, and the radio spectrum",
+        "A radio wave consists of **electric and magnetic fields** oscillating at **right angles** to each other. The orientation of the **electric field** defines the wave's **polarization**.\n"
+        "- **Speed of light:** In free space, **all radio frequencies travel at the same speed**—the speed of light, approximately **300,000,000 meters per second**.\n"
+        "- **Frequency vs. wavelength:** Higher frequency means **shorter wavelength**. Convert between them with **Wavelength (meters) = 300 / Frequency (MHz)**. Amateur bands are nicknamed by their approximate wavelength (like “2 meters”).\n"
+        "- **The three big ranges:** **HF** = 3–30 MHz, **VHF** = 30–300 MHz, and **UHF** = 300–3000 MHz.",
         [WAVES],
     ),
     "T3C": (
-        "Identify the medium that bends the ray",
-        "For ordinary VHF coverage, first consider antenna height and the radio horizon. "
-        "Refraction in the lower atmosphere can extend range, and temperature inversions can "
-        "support tropospheric ducting. HF paths can return to Earth through the ionospheric F "
-        "region. The lower D region absorbs energy through electron collisions and can strongly "
-        "attenuate signals during solar flares. Sporadic E can extend 6 m range. Ionized meteor "
-        "trails provide short-lived scattering paths, so the duration of an opening is a useful "
-        "clue.",
+        "How signals reach beyond the horizon",
+        "Different bands travel in very different ways. **HF** regularly bounces off the **ionosphere** for worldwide reach, while **VHF and UHF** signals usually pass straight into space—making local simplex range mostly limited to the **radio horizon**.\n"
+        "- **Extending VHF/UHF range:** Atmospheric refraction bends waves slightly, making the **radio horizon** farther than the visual horizon. **Knife-edge diffraction** bends signals over ridges, and **temperature inversions** create **tropospheric ducting** for regular ~300-mile VHF/UHF contacts.\n"
+        "- **Special VHF openings:** **Sporadic E** brings occasional strong beyond-the-horizon signals on 10, 6, and 2 meters. **Meteor scatter** works best on **6 meters**. **Auroral backscatter** gives VHF signals a distorted, **raspy** sound.\n"
+        "- **Sunspots and the F region:** During peak sunspot activity, **6 and 10 meters** can open for long-distance F-region contacts—best on 10 meters from **dawn to shortly after sunset**.",
         [NOAA],
     ),
     "T4A": (
-        "Trace the signal and its return path",
-        "Trace a digital transmission from computer audio through the transceiver to the feed "
-        "line. Receive audio travels back to the decoder. Control or push-to-talk is another "
-        "function, even when one USB cable carries all three. Insert a through-line power or SWR "
-        "meter between transmitter and antenna system, observing its direction marking. A mobile "
-        "supply must handle transmit current. If cable loop resistance is 0.10 Ω, a 15 A "
-        "transmission loses 1.5 V across the wiring. For portable operation, a 12 Ah battery "
-        "supplying an average 2 A has an ideal runtime of 6 hours.",
+        "Wire up a clean, reliable station",
+        "Every station ties together three paths: **DC power**, **RF to the antenna**, and **audio/control** signals. Keeping each path properly sized and connected prevents noise, dropouts, and damage.\n"
+        "- **DC power and batteries:** A typical 50 W mobile FM radio needs **13.8 V at 12 A**. Use **short, heavy-gauge wires** to minimize transmit voltage drop, and connect a vehicle's negative lead at the **12-volt battery chassis ground**. Estimate battery runtime by dividing **ampere-hours (Ah) by average current draw**.\n"
+        "- **RF metering and bonding:** Put an RF power or SWR meter **in the feed line between the transmitter and antenna**, choosing one rated for your **frequency and power**. Use **flat copper strap** for RF bonding.\n"
+        "- **Digital modes and accessories:** A computer-radio digital interface carries **receive audio, transmit audio, and transmitter keying** (connect computer **“line in”** to transceiver **speaker** output, and computer audio output to transceiver audio input for modes like FT8). A **digital hotspot** links nearby radios to a digital voice or data network, and an **electronic keyer** assists in manual Morse sending.",
         [OPENSTAX + "9-4-ohms-law"],
     ),
     "T4B": (
-        "Choose a control by its effect",
-        "Squelch mutes audio below a threshold. Setting it too high hides weak signals. RF gain "
-        "changes receiver amplification, while AGC adjusts gain as signal strength varies. RIT "
-        "shifts the receive tuning alone, useful when a correspondent is slightly off frequency. A "
-        "narrow CW filter admits less competing energy than a voice filter but clips speech if "
-        "made too narrow. A noise blanker targets brief impulses. Repeater memories can retain "
-        "frequency, offset and access tone together.",
+        "Master your transceiver’s everyday controls",
+        "Knowing what each front-panel control does lets you rescue weak signals, clear up garbled voices, and program digital radios quickly.\n"
+        "- **Tuning and listening:** Enter frequencies with the **keypad or VFO knob**; use **scanning** to check a range of frequencies for activity. To hear a weak FM signal, open the **squelch** so receiver audio stays on continuously.\n"
+        "- **Fixing distorted voices:** Slightly off-frequency **FM** sounds **distorted**. If an **SSB** reply sounds too high or low in pitch, adjust **RIT (Clarifier)**. If your own transmitted SSB sounds distorted, lower your **microphone gain**.\n"
+        "- **Receiver filters:** Selecting a filter bandwidth matched to the mode cuts noise and interference; **2400 Hz** gives the best signal-to-noise ratio for **SSB** voice.\n"
+        "- **Digital voice setup:** On **DMR**, load a **code plug** with repeater/talkgroup settings and enter a **group ID** to pick a talkgroup. On **D-STAR**, always program **your call sign** before transmitting.",
         [],
     ),
     "T5A": (
-        "Distinguish charge, current and potential",
-        "A current of 1 A transports 1 C of charge per second. A potential difference of 1 V "
-        "corresponds to 1 J per coulomb. In a metal the mobile electrons drift opposite "
-        "conventional current. A source maintains a potential difference, and a closed conducting "
-        "path permits sustained current. DC flows in one direction even when its magnitude varies. "
-        "AC reverses direction. Frequency counts complete cycles per second, so a 60 Hz sine wave "
-        "has a period of 16.7 ms.",
+        "Voltage, current, power, and frequency",
+        "Four core electrical quantities describe what happens inside every circuit and radio. Keep their names, definitions, and units straight:\n"
+        "- **Voltage (volts):** Electrical pressure—a difference in **voltage** causes electrons to flow.\n"
+        "- **Current (amperes):** The flow of electrons in a circuit. **Alternating current (AC)** reverses between positive and negative directions; **direct current (DC)** flows in one direction.\n"
+        "- **Power (watts):** The rate at which electrical energy is used.\n"
+        "- **Frequency (hertz):** The number of complete AC cycles per second.\n"
+        "- **Conductors, insulators, and resistance:** Metals conduct well because they have **many free electrons**; **glass** is a good insulator. **Resistance** opposes DC, AC, and RF current alike.",
         [OPENSTAX + "9-1-electrical-current"],
     ),
     "T5B": (
-        "Keep dimensions while converting units",
-        "A milliampere is 10⁻³ A and a microampere is 10⁻⁶ A. Thus 0.35 A = 350 mA, while 3.5 MHz "
-        "= 3500 kHz. For power, gain in dB = 10 log₁₀(Pout/Pin). Doubling power gives about +3 dB, "
-        "halving gives −3 dB, and a tenfold increase gives +10 dB. Two successive stages multiply "
-        "power ratios, so their dB values add. A 10 W transmitter followed by a 3 dB feed-line "
-        "loss delivers about 5 W.",
+        "Metric prefixes and decibels made simple",
+        "Radio spans huge scales—from millionths of a volt at an antenna to billions of cycles per second. Metric prefixes and decibels keep the math compact.\n"
+        "- **Big prefixes:** **kilo (k)** = 1,000 (10³), **Mega (M)** = 1,000,000 (10⁶), **Giga (G)** = 1,000,000,000 (10⁹). Example: **3.525 MHz = 3525 kHz**; **2425 MHz = 2.425 GHz**.\n"
+        "- **Small prefixes:** **milli (m)** = 1/1,000 (10⁻³), **micro (µ)** = 1/1,000,000 (10⁻⁶), **pico (p)** = 10⁻¹². Example: **1.5 A = 1500 mA**; **500 mW = 0.5 W**; **1,000,000 pF = 1 µF**.\n"
+        "- **Decibel (dB) shortcuts for power:** Double power = **+3 dB** (5 W → 10 W). Cut power to one-fourth (halve twice) = **−6 dB** (12 W → 3 W). Multiply power by 10 = **+10 dB** (20 W → 200 W).",
         ["https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e1995.pdf"],
     ),
     "T5C": (
-        "Separate energy storage from dissipation",
-        "A capacitor stores electric-field energy ½CV² and an inductor stores magnetic-field "
-        "energy ½LI². For a sinusoid their reactance magnitudes are 1/(2πfC) and 2πfL. Increasing "
-        "frequency therefore changes them in opposite directions. Impedance combines resistance "
-        "and reactance in ohms. For DC, P = VI, so a 13.8 V supply delivering 2 A provides 27.6 W. "
-        "For sinusoidal AC, average real power is Vrms Irms cos φ, where φ is the voltage–current "
-        "phase difference.",
+        "Capacitance, inductance, impedance, and DC power",
+        "Beyond simple resistance, radio circuits store energy in electric and magnetic fields and resist alternating current through impedance.\n"
+        "- **Energy storage:** **Capacitance** (measured in **farads**) stores energy in an **electric field**. **Inductance** (measured in **henries**) stores energy in a **magnetic field**.\n"
+        "- **Impedance:** The opposition to **AC current flow**, measured in **ohms**.\n"
+        "- **Watch capitalization:** Kilohertz is **`kHz`** (lowercase `k`) and megahertz is **`MHz`** (uppercase `M`).\n"
+        "- **DC power formula:** **`P = I × E`** (Power in watts = Current in amps × Voltage in volts), and rearranged **`I = P / E`**. Example: 13.8 V × 10 A = **138 W**; 120 W ÷ 12 V = **10 A**.",
         [AC, OPENSTAX + "14-5-oscillations-in-an-lc-circuit"],
     ),
     "T5D": (
-        "Use the circuit topology before Ohm’s law",
-        "A single series path carries the same current through every element because charge cannot "
-        "accumulate indefinitely at a junction. Parallel branches share the same terminal voltage. "
-        "Place two 100 Ω resistors in parallel across 10 V: each draws 0.10 A, the source supplies "
-        "0.20 A and the equivalent resistance is 50 Ω. In series across the same supply, their "
-        "combined 200 Ω draws 0.05 A and each drops 5 V. Check that the voltage drops sum to the "
-        "source voltage.",
+        "Ohm’s law and series vs. parallel circuits",
+        "**Ohm's Law** links voltage (**E**), current (**I**), and resistance (**R**). Memorize one triangle—`E` on top, `I` and `R` on the bottom—and you can solve every circuit calculation on the exam.\n"
+        "- **Three forms:** **`E = I × R`** (voltage), **`I = E / R`** (current), and **`R = E / I`** (resistance).\n"
+        "- **Quick check:** 90 V ÷ 3 A = **30 Ω**; 120 V ÷ 80 Ω = **1.5 A**; 2 A × 10 Ω = **20 V**.\n"
+        "- **Series circuits:** One continuous loop—**current is always the same** through every component.\n"
+        "- **Parallel circuits:** Separate branches across the same two points—**voltage is always the same** across every component.",
         [OPENSTAX + "10-2-resistors-in-series-and-parallel"],
     ),
     "T6A": (
-        "Read components by what they do with energy",
-        "A resistor dissipates electrical energy as heat. A potentiometer provides an adjustable "
-        "contact along a resistive element. A capacitor separates charge on conductors across a "
-        "dielectric, while an inductor builds magnetic flux around a current path. A switch "
-        "changes circuit connectivity. Count poles as independent circuits and throws as possible "
-        "destinations per pole. A fuse opens on excessive current. Battery chemistry determines "
-        "whether a cell is designed for recharging.",
+        "Passive components, switches, and batteries",
+        "Every radio is built from a handful of basic building blocks, each with a clear physical structure and job.\n"
+        "- **Resistors and potentiometers:** A **resistor** opposes DC current flow. A **potentiometer** adjusts **resistance** and is commonly used as a **volume control**.\n"
+        "- **Capacitors and inductors:** A **capacitor** (conductive surfaces separated by an insulator) stores energy in an **electric field**. An **inductor** (a coil of wire) stores energy in a **magnetic field**.\n"
+        "- **Switches:** **SPST** opens or closes a single circuit (like component 3 in Figure T-2). **SPDT** switches one circuit between either of two other circuits.\n"
+        "- **Batteries:** **NiMH, lithium-ion, lead-acid, and NiCd** are rechargeable; **carbon-zinc** is not rechargeable.",
         [AC],
     ),
     "T6B": (
-        "Recognize a controlled current path",
-        "A diode conducts preferentially in one direction. The cathode of a common axial diode is "
-        "marked by a band. An LED converts some forward electrical power to light. A bipolar "
-        "transistor has a base, emitter and collector. A field-effect transistor has a gate, "
-        "source and drain. The input can control power drawn from a supply, allowing amplification "
-        "or switching. Gain describes an output-to-input ratio. The supply accounts for the extra "
-        "output power.",
+        "Diodes and transistors: controlling current",
+        "Semiconductors let circuits steer current one way or use a tiny control signal to switch and amplify much larger currents.\n"
+        "- **Diodes:** Allow current in **only one direction** between the **anode** and **cathode** (cathode is usually marked with a **stripe**). Forward voltage drop is lower in some diode types than others. **Forward current** makes an **LED** emit light.\n"
+        "- **Transistors:** Built from **three regions of semiconductor material**, transistors act as **electronic switches** and provide **power gain**.\n"
+        "- **Two transistor families:** A **bipolar junction transistor (BJT)** has **emitter, base, and collector**. A **Field Effect Transistor (FET)** has **gate, drain, and source**.\n"
+        "- **Amplifier gain:** Can refer to the output-to-input ratio of **voltage, current, or power**.",
         [],
     ),
     "T6C": (
-        "Trace a schematic by nodes",
-        "Start at a supply terminal and follow connected lines through each component to the "
-        "return. The drawing shows electrical connections and component types. Distances on the "
-        "page carry no physical scale. Recognize a resistor by its zigzag in these drawings, a "
-        "capacitor by two separated plates and a coil by successive loops. An arrow touching a "
-        "resistive element indicates a wiper. In the supplied figures, first identify each symbol, "
-        "then trace its neighbors to infer its role.",
+        "Read electrical schematics with confidence",
+        "A **schematic** is an electrical diagram using standard component symbols. Schematics accurately show **component connections**—not wire lengths or physical appearance.\n"
+        "- **Figure T-1 (transistor lamp switch):** 1 = **resistor**, 2 = **transistor**, 3 = **lamp**, 4 = **battery**, 5 = ground.\n"
+        "- **Figure T-2 (power supply):** 3 = **SPST switch**, 4 = **transformer**, 6 = **capacitor**, 8 = **LED**, 9 = **variable resistor** (plus fuse 2, rectifier diode 5, resistor 7, Zener diode 10).\n"
+        "- **Figure T-3 (antenna tuner):** 2 = variable capacitor, 3 = **variable inductor**, 4 = **antenna**.",
         [FIGURES],
     ),
     "T6D": (
-        "Follow energy through a power supply",
-        "A transformer couples changing magnetic flux between windings. For an ideal transformer, "
-        "Vs/Vp = Ns/Np, with current changing inversely under load. A rectifier steers current "
-        "into one polarity, a capacitor can smooth the resulting pulsations and a regulator holds "
-        "output voltage near a target. A relay uses an electromagnet to move contacts. In a tuning "
-        "circuit electric and magnetic energy exchange between C and L. Their ideal resonance is "
-        "f₀ = 1/(2π√LC).",
+        "Common circuit building blocks",
+        "Combine basic components and you get the subcircuits found inside every power supply and radio:\n"
+        "- **Power-supply stages:** A **transformer** steps 120 V AC down to a lower AC voltage; a **rectifier** converts AC to varying DC; a **regulator** controls the output voltage.\n"
+        "- **Tuned circuits:** An **inductor and capacitor** in series or parallel create a **resonant (tuned) circuit**.\n"
+        "- **Switching and control:** A **relay** is an electrically controlled switch; a **transistor** (component 2 in Figure T-1) controls current flow; an **integrated circuit (IC)** packs many semiconductors and parts into one package.\n"
+        "- **Wiring and displays:** **Shielded wire** prevents unwanted signals from coupling to or from the wire. A **meter** displays an electrical quantity as a numeric value, and an **LED** serves as a visual indicator.",
         [AC, FIGURES],
     ),
     "T7A": (
-        "Follow a signal through a receiver",
-        "A mixer translates frequency. Multiplying two sinusoids gives terms at the sum and "
-        "difference frequencies. Mix a 146 MHz input with a 135.3 MHz oscillator and a filter can "
-        "select the 10.7 MHz difference. Tuning the oscillator lets that filter stay fixed. "
-        "Sensitivity describes how weak a signal can be detected. Selectivity describes the "
-        "ability to reject nearby signals. A preamplifier ahead of the receiver raises the RF "
-        "input level. A transmitter power amplifier supplies RF power to the antenna system.",
+        "Inside a transceiver: how stages work together",
+        "A **transceiver** combines a receiver and transmitter in one box. Each internal stage performs a single clear job:\n"
+        "- **Receiver performance:** **Sensitivity** is how well a receiver detects weak signals; **selectivity** is how well it separates one signal from nearby signals.\n"
+        "- **Frequency stages:** An **oscillator** generates a signal at a specific frequency; the **VFO** sets receive and transmit frequency; a **mixer** converts a signal from one frequency to another; a **transverter** converts a transceiver's input and output to another band.\n"
+        "- **Transmitter stages:** **Modulation** combines speech with an RF carrier. Grounding the **PTT** input switches from receive to transmit. An **RF power amplifier** boosts transmit power, and its **SSB / CW-FM switch** configures the amplifier for proper operation in that mode.",
         [MIXER],
     ),
     "T7B": (
-        "Locate distortion before choosing a filter",
-        "If nearby strong stations appear at several frequencies, a receiver front end may be "
-        "overloading. Reducing the input level can restore reception. In a transmitter, overdrive "
-        "creates distortion. Excessive FM deviation can make peaks of speech break up in the "
-        "receiving passband. For interference to consumer equipment, first determine whether the "
-        "amateur transmitter is functioning properly. RF can also enter the affected device "
-        "through leads and be detected by its electronics. A ferrite choke on that path may help.",
+        "Troubleshoot distortion and interference",
+        "Radio frequency interference (RFI) can stem from **fundamental overload**, **harmonics**, or **spurious emissions**. Start by checking your own equipment before blaming the neighbor's gear—or vice versa.\n"
+        "- **Neighbor TV/radio complaints:** First verify your station works properly and doesn't interfere with **your own** radio or TV on the same channel. On non-fiber **cable TV**, first check that all coaxial connectors are tightly installed. If an AM/FM radio picks you up, it is failing to reject strong out-of-band signals—place a **filter at the affected receiver's antenna input**.\n"
+        "- **Protecting your receiver:** Use a **band-reject filter** to reduce 2-meter interference from a nearby commercial FM broadcast station. If a neighbor's device interferes with you, work politely together to identify it, remind them FCC rules prohibit interfering devices, and ensure your station follows good amateur practice.\n"
+        "- **Transmit audio and power troubles:** If FM repeater audio sounds distorted, check for **talking too loudly/too close** (over-deviation—talk farther from the mic), **being off frequency**, or a **bad location**. Add a **clip-on ferrite choke** to the mic cable to stop RF feedback. Unexpected **low RF output** from a solid-state rig often means **high SWR**.",
         [],
     ),
     "T7C": (
-        "Compare forward and reflected waves",
-        "A dummy load terminates the transmitter in a known resistance and dissipates test power. "
-        "On a nearly lossless line, SWR = (1 + |Γ|)/(1 − |Γ|), where Γ is reflected voltage "
-        "divided by incident voltage. At 2:1, |Γ| = 1/3 and the reflected power fraction is 1/9. "
-        "Inspect connectors and water ingress when readings change unexpectedly. A lossy cable "
-        "attenuates the return wave too, so a reassuring meter reading at the radio can coexist "
-        "with poor delivery at the antenna.",
+        "Test stations with dummy loads, analyzers, and SWR meters",
+        "Good test gear keeps your signal clean and protects your transmitter from bad antennas or damaged coax.\n"
+        "- **Dummy loads and analyzers:** A **dummy load** (a **50-ohm non-inductive resistor on a heat sink**) lets you test transmitters without radiating over the air. An **antenna analyzer** checks whether an antenna is resonant at your target frequency.\n"
+        "- **Understanding SWR:** Measure SWR with a **directional wattmeter**. **1:1** is a perfect match; **4:1** signals an **impedance mismatch**. Solid-state transmitters cut power at high SWR to **protect the RF output amplifier transistors**.\n"
+        "- **Feed-line health:** Power lost in feed line turns into **heat**. **Moisture contamination** causes coax failure, so use **UV-resistant jackets** to keep sunlight from cracking the jacket and letting water in. **Foam-dielectric** coax has **less loss per foot** than solid-dielectric coax.",
         [SWR],
     ),
     "T7D": (
-        "Choose how the meter enters the circuit",
-        "A voltmeter samples a potential difference in parallel and should draw little current. An "
-        "ammeter goes in series and should drop little voltage. Connecting its low-resistance "
-        "current input across a supply can draw damaging current. For resistance, de-energize the "
-        "circuit and discharge stored energy first. Parallel paths can lower the in-circuit "
-        "reading. A capacitor may initially pass the meter's charging current and then appear to "
-        "increase in resistance as it charges.",
+        "Multimeters and soldering basics",
+        "A **multimeter** measures **voltage and resistance** (plus current), making it the most useful tool on your workbench—as long as you connect it the right way.\n"
+        "- **Meter hookup:** A **voltmeter** measures electric potential in **parallel**. An **ammeter** measures current in **series**.\n"
+        "- **Measuring resistance safely:** Always make sure the circuit is **not powered**—trying to measure **voltage on the resistance setting** can damage the meter. An ohmmeter applies a **small current and measures the resulting voltage**. Across a large discharged capacitor, resistance **increases with time** as it charges.\n"
+        "- **Soldering:** Never use **acid-core solder** on electronics (use rosin-core). A **cold tin-lead solder joint** looks **rough or lumpy** instead of bright and shiny.",
         [OPENSTAX + "10-4-electrical-measuring-instruments"],
     ),
     "T8A": (
-        "Budget bandwidth for the information",
-        "A voice tone at frequency fa modulating a carrier at fc produces AM sidebands at fc ± fa. "
-        "Single sideband transmits one sideband and suppresses the carrier. A voice SSB signal "
-        "typically occupies about 3 kHz. A narrow receive filter admits less noise power for "
-        "roughly flat noise spectral density, one reason SSB is useful for weak voice signals. FM "
-        "varies instantaneous frequency with the audio waveform and is common on local repeaters. "
-        "Fast-scan television needs far more bandwidth than speech. For scale, the pool uses about "
-        "150 Hz for CW, 10–15 kHz for repeater FM voice and 6 MHz for AM fast-scan television.",
+        "Modulation modes and signal bandwidth",
+        "Different radio modes pack information onto a carrier in different ways—trading off audio fidelity, receiver simplicity, and how much spectrum they occupy.\n"
+        "- **AM and SSB:** **Single sideband (SSB)** is a form of **amplitude modulation**. It uses **narrower bandwidth** than FM (about **3 kHz** for voice), making it ideal for weak-signal long-distance VHF/UHF contacts. **Upper sideband (USB)** is standard on 10 meters, VHF, and UHF.\n"
+        "- **FM and PM:** Commonly used for **VHF/UHF voice repeaters** (about **10–15 kHz** wide) and **VHF packet**. Compared to SSB, FM's disadvantage is that **only one signal can be received at a time**.\n"
+        "- **Bandwidth ranking (narrowest to widest):** **CW** (~**150 Hz**, narrowest) → **SSB voice** (~**3 kHz**) → **VHF repeater FM** (**10–15 kHz**) → **AM fast-scan TV** (~**6 MHz**).",
         ["https://www.arrl.org/voice-modes"],
     ),
     "T8B": (
-        "Predict the sign of satellite Doppler",
-        "The uplink runs from Earth to spacecraft and the downlink returns to Earth. With closing "
-        "radial speed v much smaller than c, the downlink shift is approximately +fv/c. At 435 MHz "
-        "and 6 km/s closing speed this is +8.7 kHz. As the satellite recedes, the sign reverses. "
-        "The same pass produces a smaller shift at 145 MHz. Track the pass, listen to the downlink "
-        "and use only enough uplink power for reliable access to the shared satellite. U/V denotes "
-        "a UHF uplink and VHF downlink. Compare your returned signal to the beacon when setting "
-        "power on a linear transponder.",
+        "Communicate through amateur satellites",
+        "Working a **Low Earth Orbit (LEO)** satellite—which circles Earth roughly every **100 minutes**—lets a modest Technician station talk hundreds of miles away.\n"
+        "- **Tracking and Doppler:** Feed **Keplerian elements** into tracking software to get real-time maps, pass times/azimuth/elevation, and **Doppler shift** (frequency change caused by relative motion). **Spin fading** comes from rotation of the satellite and its antennas.\n"
+        "- **Modes and bands:** Amateur satellites use **FM, SSB, and CW/data**. **U/V mode** means a **70-centimeter (UHF) uplink** and a **2-meter (VHF) downlink**.\n"
+        "- **Beacons and telemetry:** A **satellite beacon** transmits **health and status telemetry**, and **anyone** is allowed to receive it.\n"
+        "- **Good satellite etiquette:** Excessive uplink power **blocks access by other users**. On a linear transponder, match your **downlink signal strength to the satellite's beacon**.",
         [AMSAT],
     ),
     "T8C": (
-        "Use direction and position as information",
-        "Rotate a directional antenna and note the bearing of a peak or null. One bearing defines "
-        "a line of possible transmitter locations. Bearings from other positions can narrow it to "
-        "an intersection. A grid locator encodes an area of latitude and longitude for a compact "
-        "on-air exchange. In contests, listen for the required exchange and keep it brief. "
-        "Internet-linked systems such as EchoLink can bridge radio coverage areas through an "
-        "internet connection.",
+        "Direction finding, contesting, and internet linking",
+        "Amateur radio extends far beyond casual ragchews—from tracking down hidden transmitters to linking repeaters across continents.\n"
+        "- **Finding signals:** **Radio direction finding (RDF)** locates noise interference or jamming; a **directional antenna** is key for a hidden transmitter hunt.\n"
+        "- **Contesting and grids:** **Contesting** aims to contact as many stations as possible in a set time—keep exchanges brief with only proper ID and the required contest exchange. A **grid locator** is a letter-number code for a geographic location.\n"
+        "- **Internet-linked radio:** **VoIP** sends voice digitally over the internet. A **gateway** connects amateur stations to the internet. **IRLP** links repeaters via the internet using **DTMF** tones over the air. **EchoLink** lets you transmit through a repeater **without using a radio** to start—after you **register your call sign and provide proof of license**.",
         [],
     ),
     "T8D": (
-        "Distinguish modulation, framing and application",
-        "Phase-shift keying conveys information through carrier phase changes. Packet protocols "
-        "organize bits into frames with addresses and error checks. A receiver can detect a "
-        "damaged frame and request retransmission in a connected link. Forward error correction "
-        "adds redundancy that allows some errors to be repaired locally. APRS carries reports such "
-        "as position and weather. FT8 is a weak-signal digital mode with structured exchanges. A "
-        "waterfall plots frequency along one axis and time along the other, with intensity "
-        "indicating signal strength.",
+        "Digital modes, packet radio, and mesh networks",
+        "Modern amateur radio blends RF with computer networking—from ultra-weak-signal contacts to tactical GPS maps and modified Wi-Fi links.\n"
+        "- **Common modes:** **Packet radio**, **IEEE 802.11**, and **FT8** (a low signal-to-noise digital mode) are all digital modes. **PSK** stands for **Phase Shift Keying**. **CW** is another name for Morse code, and **NTSC** is an analog fast-scan color TV signal.\n"
+        "- **Packet, ARQ, and APRS:** Packet transmissions include a **destination call-sign header**, a **checksum** for error detection, and **ARQ** (Automatic Repeat Request—receiver detects errors and requests retransmission). **APRS** carries **GPS position, text, and weather data** for real-time tactical maps.\n"
+        "- **DMR, WSJT-X, and Mesh:** **DMR** time-multiplexes two digital voice signals on one **12.5 kHz** repeater channel. **WSJT-X** supports **Earth-Moon-Earth (EME)**, weak-signal propagation beacons, and **meteor scatter**. An **amateur radio mesh network** uses **commercial Wi-Fi hardware with modified firmware**.",
         ["https://wsjt.sourceforge.io/wsjtx-main_en.html"],
     ),
     "T9A": (
-        "Translate wavelength into antenna geometry",
-        "At 146 MHz the free-space wavelength is about 2.05 m. An idealized half-wave dipole "
-        "therefore spans about 1.03 m tip to tip, with each arm about 0.51 m. End effects usually "
-        "shorten the resonant physical length. Current is greatest near the center of a thin "
-        "center-fed half-wave dipole. Radiation is strongest broadside in free space, with nulls "
-        "along the wire. A directional antenna concentrates radiation into some angles. Gain "
-        "relates that intensity to a reference antenna for the same input power.",
+        "Antennas: length, polarization, and gain",
+        "Your antenna converts electrical currents into radio waves and shapes where your signal goes. Its physical size ties directly to wavelength.\n"
+        "- **Resonant lengths:** A **19-inch** vertical is a **resonant quarter-wave** on 2 meters. **Shortening** a dipole raises its resonant frequency. **Antenna loading** electrically lengthens a short element by adding **inductors**.\n"
+        "- **Patterns and gain:** Polarization is the orientation of the **electric field**. A half-wave dipole radiates strongest **broadside**. **Antenna gain** measures signal strength increase in a chosen direction versus a reference antenna. A **beam antenna** (like a **Yagi**, the highest-gain choice on the exam) concentrates signals in one direction; a **5/8-wave** mobile whip has **more gain** than a 1/4-wave.\n"
+        "- **Handheld trade-offs:** Short flexible handheld antennas suffer from **low efficiency**, and using a handheld **inside a vehicle** without an external antenna cuts signal strength due to the **vehicle's shielding effect**.",
         [WAVES],
     ),
     "T9B": (
-        "Distinguish matching from efficiency",
-        "A coaxial line's characteristic impedance sets the voltage-to-current ratio of a "
-        "traveling wave. For a 50 Ω line with a 100 Ω resistive termination, Γ = (100 − 50)/(100 + "
-        "50) = 1/3 and SWR = 2. A tuner can transform the impedance seen by the transmitter while "
-        "the antenna-side line still has standing waves and loss. Even a matched dummy load has "
-        "1:1 SWR. Choose cable by attenuation at the operating frequency and protect outdoor "
-        "connectors against water.",
+        "Feed lines, connectors, and impedance matching",
+        "**Coaxial cable**—typically **50 ohms**—is the most popular amateur feed line because it is **easy to use and requires few special installation considerations**.\n"
+        "- **Coax losses:** Loss **increases with frequency**. **RG-213** has less loss than **RG-58**, and **air-insulated hardline** has the lowest loss of all. Extra loss also comes from **water intrusion, high SWR, and multiple connectors**.\n"
+        "- **Connectors:** **PL-259** connectors are common on HF and VHF; **Type N** is best above **400 MHz**. Carefully **weatherproof (tape) PL-259, BNC, and Type N** connectors outdoors.\n"
+        "- **Matching and SWR:** **SWR** measures how well a load matches a transmission line. An **antenna tuner (coupler)** matches the antenna system impedance to the transceiver's output. **Erratic SWR changes** point to a **loose connection** in the antenna or feed line.",
         [SWR],
     ),
     "T0A": (
-        "Trace fault current and stored energy",
-        "A low-voltage battery can still supply enough short-circuit current to heat wiring "
-        "intensely because heating scales as I²R. Correctly sized overcurrent protection "
-        "interrupts a fault before conductors overheat. A fuse of higher rating can defeat that "
-        "protection. The equipment grounding conductor provides a fault-current path. Stored "
-        "energy can persist after unplugging a supply: a 100 µF capacitor charged to 300 V stores "
-        "½CV² = 4.5 J. Treat charged capacitors as energized components.",
+        "Electrical safety in the shack",
+        "Electricity can injure by **heating tissue, disrupting cellular electrical functions, and causing involuntary muscle contractions**—and even low-voltage batteries can start fires.\n"
+        "- **AC wiring and fuses:** In US 120 V AC cables, **black** is the **hot** wire. A **fuse** removes power during an overload and must go **in series with the hot conductor only**. Replacing a 5 A fuse with a 20 A fuse risks **fire from excessive current**.\n"
+        "- **Shock prevention:** Use **three-wire grounded cords**, tie AC-powered gear to a **common safety ground**, and **fully discharge high-voltage filter capacitors** (which stay hazardous after power-off) before opening equipment. Always verify your voltmeter and leads are **rated for the voltage**.\n"
+        "- **Batteries and lightning:** Shorting an unprotected 12 V battery risks **burns, fire, or explosion**; rapidly charging or discharging it risks **overheating or out-gassing**. Mount coaxial **lightning arresters** on a grounded panel where feed lines enter the building, and **bond all external ground rods together** with heavy wire or conductive strap.",
         [OPENSTAX + "8-3-energy-stored-in-a-capacitor"],
     ),
     "T0B": (
-        "Consider the whole fall radius",
-        "Before locating a mast, consider where the antenna and support could land if they fell in "
-        "any direction. Maintain clearance from power lines throughout raising, lowering and a "
-        "possible fall. Never climb an unguyed tower designed to be guyed. Inspect the climbing "
-        "equipment and use appropriate fall protection and a ground helper. Ground and bond the "
-        "tower system according to applicable electrical requirements. A lightning path includes "
-        "its conductors and connections as well as its ground electrodes.",
+        "Tower, antenna, and mechanical safety",
+        "Putting antennas in the air brings gravity and overhead power lines into play—two hazards that demand zero shortcuts.\n"
+        "- **Power-line clearance:** Always look for overhead electrical wires. Site every antenna so that if it falls, **no part can come within 10 feet of power wires**. Never attach an antenna to a **utility pole**—it could contact high-voltage lines.\n"
+        "- **Climbing towers:** **Never** climb without a **helper or observer**. Always have proper **training**, an **approved climbing harness**, and **continuous tie-off**. Never climb a **crank-up tower** unless it is **retracted or mechanical safety locks are installed**. Run a safety wire through guy-line **turnbuckles** so vibration cannot loosen them.\n"
+        "- **Tower grounding:** Follow **local electrical codes**. Drive **separate 8-foot ground rods for each tower leg**, bonded to the tower and to each other, using **short, direct ground wires without sharp bends**.",
         [],
     ),
     "T0C": (
-        "Relate exposure to power, geometry and time",
-        "RF photons have energy hf. At 146 MHz this is about 6 × 10⁻⁷ eV, far below typical "
-        "ionization energies. Absorption of RF power can still heat tissue. For a far-field "
-        "free-space estimate in the direction of linear gain G, average power density is Pavg "
-        "G/(4πr²). Doubling distance quarters this estimate. Account for both modulation duty "
-        "factor and fraction of time transmitting. Actual exposure evaluations also depend on "
-        "frequency, environment, antenna pattern and near-field geometry.",
+        "RF exposure safety",
+        "Radio signals are **non-ionizing radiation**—unlike X-rays or radioactivity, RF photons lack the energy to cause chemical changes in cells or damage DNA. Even so, strong RF fields can heat body tissue, and touching a transmitting antenna can cause an **RF burn to the skin**.\n"
+        "- **What controls exposure:** Exposure depends on **frequency, power level, distance, and antenna radiation pattern**, plus **duty cycle** (the **percentage of time** the transmitter is transmitting during the averaging period, which sets **average exposure**). Cutting duty cycle from **100% to 50%** lets allowable power density **increase by a factor of 2**.\n"
+        "- **Why frequency matters:** The human body absorbs RF energy more readily at some frequencies than others—among the exam's bands, **50 MHz** has the **lowest maximum permissible exposure**.\n"
+        "- **Compliance:** The **station licensee** is responsible for ensuring no one exceeds FCC limits. Check compliance via **FCC OET Bulletin 65 calculations**, **computer modeling**, or **calibrated field measurements**, **re-evaluate** whenever you change transmitter or antenna equipment, and **relocate antennas** to lower exposure.",
         [EXPOSURE, WAVES],
     ),
 }

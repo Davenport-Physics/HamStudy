@@ -1,0 +1,846 @@
+# T1A
+Amateur radio—often called ham radio—lets licensed individuals experiment with radio technology, talk with operators worldwide, and support their communities during emergencies. In the United States, the **Federal Communications Commission (FCC)** regulates and enforces the Amateur Radio Service under **47 CFR Part 97**. Part of the official Basis and Purpose of the service is **advancing skills in the technical and communication phases of the radio art**.
+
+## From passing your exam to getting on the air
+Passing your Technician exam earns you a Certificate of Successful Completion of Examination (CSCE), which is great for your records—but it does **not** let you transmit yet. After the Volunteer Examiners file your paperwork, you receive official notification of your new license and call sign by **email from the FCC with a link to download your license grant**.
+
+What actually proves the FCC has issued your operator/primary license grant? **Seeing your license appear in the FCC Universal Licensing System (ULS) database.** The moment your call sign shows up in ULS, you can legally get on the air.
+
+When you identify your station by voice (phone), FCC rules **encourage**—but do not require—using a standard phonetic alphabet (like *Alpha, Bravo, Charlie*) so other operators copy your call sign cleanly through noise.
+
+## Sharing the airwaves fairly
+Local repeaters sit on hilltops and retransmit signals over wide areas, so two nearby repeaters on the same frequency pair would constantly step on each other. To avoid that mess, amateur operators in a local or regional area whose stations are eligible to be repeater or auxiliary stations select a **Volunteer Frequency Coordinator**. That coordinator recommends compatible transmit and receive channels for repeater and auxiliary stations.
+
+Even with coordination, amateurs share responsibility for keeping the bands usable. **Willful or malicious interference**—deliberately jamming or disrupting another station—is strictly prohibited under Part 97.
+
+## Three Part 97 definitions to know
+- **Automatically controlled HF propagation beacons:** These low-power beacons transmit continuously so operators can check band conditions. On HF, you will find them on **10 meters, between 28.200 MHz and 28.300 MHz**.
+- **Space station:** In FCC Part 97 language, a space station is any amateur station located **more than 50 km above Earth's surface**—whether it is an orbiting satellite, a high-altitude payload, or the International Space Station.
+- **RACES control operator:** The Radio Amateur Civil Emergency Service (RACES) supports government civil defense communications. Besides holding an FCC amateur license, a RACES control operator must have **certification of current enrollment by a civil defense organization**.
+
+> **Exam check:** Remember the distinction between *encouraged* and *required*: phonetic alphabets are **encouraged** on phone ID, not required—even for emergency or international contacts.
+
+# T1B
+Radio spectrum is divided into **bands** (ranges of frequencies), and your license class determines which bands, emission modes, and power levels you may use. On the exam, **phone** means voice, **CW** means Morse code, and **digital modes** (such as FT8) send computer-encoded data. Always check both the frequency and the permitted mode before you key the microphone.
+
+## Technician frequency and mode privileges
+Your Technician license unlocks full amateur privileges on all bands from **6 meters (50 MHz) and higher**, plus valuable segments on the HF bands:
+- **HF phone (voice):** Technicians have HF phone privileges on the **10-meter band only**, specifically **28.300 MHz to 28.500 MHz** (single-sideband voice). Technicians also have CW privileges on segments of 80, 40, 15, and 10 meters, and RTTY/data on 10 meters (28.000–28.300 MHz).
+- **Digital modes (such as FT8):** Technicians are authorized to use digital modes on **10 meters, 6 meters, and 2 meters** (as well as higher bands).
+- **Recognizing key VHF frequencies:** **52.525 MHz** lies in the **6-meter** band (50–54 MHz), and **146.52 MHz** lies in the **2-meter** band (144–148 MHz).
+- **CW-only VHF segments:** The bottom 100 kHz of 6 meters (**50.0 MHz to 50.1 MHz**) and the bottom 100 kHz of 2 meters (**144.0 MHz to 144.1 MHz**) are reserved exclusively for **CW only**.
+- **SSB above 50 MHz:** Single-sideband phone may be used **in at least some segment of all amateur bands above 50 MHz**.
+- **International Space Station (ISS):** **Any amateur with a Technician class or higher license** is allowed to contact the ISS on VHF bands—no extra NASA permission or General license is needed.
+
+## Staying inside band edges and respecting primary users
+A radio's frequency display only marks a single reference point, whereas a modulated signal actually spreads across a slice of spectrum. Never set your transmit frequency right on the edge of a band or sub-band for **all three** of these reasons:
+- **Calibration error** in your transmitter's frequency display.
+- **Modulation sidebands** extending beyond the band edge (for example, a 3 kHz upper-sideband signal tuned to 28.499 MHz spills out to 28.502 MHz—outside the Technician 28.500 MHz limit!).
+- **Transmitter frequency drift** as the radio warms up.
+
+Some amateur bands or segments are **secondary allocations**, meaning another radio service has primary rights there. In a secondary segment, U.S. amateurs **may encounter non-amateur stations and must avoid interfering with them**.
+
+## Power limits
+FCC rules tell us to use the minimum power necessary to complete a contact, and they also set legal ceilings measured in **Peak Envelope Power (PEP)**:
+- **Technician HF band segments:** Maximum **200 watts PEP**.
+- **Above 30 MHz (VHF/UHF and up):** Maximum **1,500 watts PEP**, except where specific band or location restrictions set a lower limit.
+
+> **Exam check:** Watch out for the band-edge question—all three causes (calibration error, sidebands, and frequency drift) apply, so "All these choices are correct" is the right answer.
+
+@ ARRL · US amateur band charts | https://www.arrl.org/graphical-frequency-allocations
+# T1C
+Your **operator license class** defines what frequencies and modes you can use, while your **call sign** identifies your station on the air. Keeping track of your license status and contact details takes only a few minutes every few years, and it protects your right to operate.
+
+## License classes, call signs, and keeping your record current
+The FCC currently issues new licenses for only three classes: **Technician**, **General**, and **Amateur Extra** (older Novice and Advanced licenses can still be renewed, but no new ones are issued).
+
+When you earn your Technician license, the FCC sequentially assigns a **Group D** call sign—two prefix letters, one digit, and three suffix letters, such as **KF1XXX** (often called a “2×3” format). If you prefer a custom call sign later, **any licensed amateur**—including a brand-new Technician—may request an eligible **vanity call sign**.
+
+One administrative rule carries serious teeth: you must keep a current mailing address and working **email address** in the FCC database. If the FCC is unable to reach you by email, the consequence can be **revocation of your station license or suspension of your operator license**.
+
+## Terms, renewals, and grace periods
+- **Normal license term:** **10 years**.
+- **When you can renew:** Starting **90 days before** your expiration date.
+- **First-time transmitting:** After passing your first exam, you may begin transmitting **as soon as your operator/station license grant appears in the FCC's ULS database**.
+- **Grace period:** If you forget to renew before expiration, you get a **2-year grace period** to renew without retaking any tests. However, **you may NOT transmit while expired during the grace period**—you must wait until the renewal is granted.
+
+## Operating internationally and at sea
+When making international contacts, FCC-licensed stations are limited to **communications incidental to the purposes of the Amateur Radio Service and remarks of a personal character**—never business or commercial messages.
+
+If you are aboard a ship or boat in **international waters**, you may operate under your U.S. license only from a **U.S.-documented vessel** and only **with the master's (captain's) permission**.
+
+> **Exam check:** Remember the numbers **10–90–2**: **10**-year license term, renew up to **90** days early, and a **2**-year grace period with **no transmitting** until renewed.
+
+# T1D
+Amateur radio is reserved for hobbyists, experimenters, and public service—not for commercial business or public entertainment. Most Part 97 content rules become intuitive once you ask two questions: *Who is this transmission meant for?* and *Is anyone making money or hiding the message?*
+
+## Broadcasting, one-way transmissions, and auxiliary stations
+The FCC defines **broadcasting** as **transmissions intended for reception by the general public**. Broadcasting by an amateur station is prohibited. However, several specialized **one-way** transmissions *are* permitted, including announcements of upcoming ham radio operating events, International Morse Code practice, propagation beacons, telemetry, and telecommand.
+
+An **auxiliary station** is another specialized one-way link: for example, **a station sending one-way transmissions between a remote repeater receiver and the main repeater transmitter**.
+
+## Prohibited content and narrow exceptions
+- **Obscene or indecent language:** **Any such language is prohibited.** The FCC does not publish an official list of banned words—just keep the airwaves clean.
+- **Hidden or obscured messages:** Transmitting messages encoded to obscure their meaning is allowed **only when transmitting control commands to space stations or model craft**. Standard open digital modes (like FT8 or packet) are fine because their encodings are publicly documented, not hidden.
+- **Music:** Transmitting music on phone is prohibited **except when incidental to an authorized retransmission of manned spacecraft communications** (for example, wake-up music played on a crewed spaceflight relay).
+- **Selling equipment:** You may announce items for sale or trade on the air **only when selling amateur radio equipment and not on a regular basis**. Regular sales or non-amateur merchandise count as prohibited commercial activity.
+- **Compensation:** As a rule, amateurs cannot be paid to operate. A specific exception allows a control operator to receive compensation **when the communication is part of classroom instruction at an educational institution**.
+- **News gathering and broadcast support:** Assuming no other means is available, amateurs may transmit information supporting broadcasting, program production, or news gathering **only when directly related to the immediate safety of human life or protection of property**.
+- **Prohibited countries:** You may contact amateurs worldwide except in **any country whose administration has notified the International Telecommunication Union (ITU) that it objects** to such communications.
+
+## Identification during tests and model control
+Whenever you make **on-the-air test transmissions** (such as tuning an antenna or testing audio), you **must identify your transmitting station**. The lone on-air exception where an amateur station may transmit without identifying is **when transmitting signals to control model craft** (telecommand).
+
+> **Exam check:** Whenever a question asks about obscured codes, music, pay, or news gathering, look for the single narrow exception—FCC rules almost never allow broad loopholes.
+
+@ FCC · prohibited transmissions and exceptions | https://www.ecfr.gov/current/title-47/section-97.113
+# T1E
+Whenever an amateur radio transmitter puts a signal on the air, the FCC wants a clear line of accountability back to a real licensed person. That person is the **control operator**: **an amateur operator designated by the station licensee to be responsible for transmissions and FCC rules compliance at that station**.
+
+## Who designates the control operator—and whose privileges apply?
+An amateur station may **never** transmit without a control operator. The **station licensee** designates who acts as the control operator (by default, the licensee is the control operator unless someone else is designated). If someone other than the station licensee is designated as control operator, **both the control operator and the station licensee** share responsibility for proper operation.
+
+Here is the golden rule of station privileges: **the class of operator license held by the control operator determines the station's transmitting frequency privileges.** Imagine an Amateur Extra friend lends you their HF transceiver, or you visit a club station whose trustee holds an Extra license. Because *you* are the control operator, the station is limited to Technician privileges. Outside of a life-or-property emergency, a Technician class licensee may **at no time** be the control operator of a station operating in an Amateur Extra Class band segment.
+
+The same logic applies to space communications: **any amateur allowed to transmit on the satellite's uplink frequency** may be the control operator of a station working through an amateur satellite or space station.
+
+## Control points and the three methods of control
+A station's **control point** is **the location at which the control operator function is performed**—not necessarily where the radio or antenna physically sits. Part 97 recognizes three ways to exercise control:
+- **Local control:** The control operator sits directly at the transmitting equipment.
+- **Remote control:** The control operator controls the station through a control link, such as **operating the station over the internet**. **Any amateur station** may be remotely controlled, as long as it meets the rules for remote links.
+- **Automatic control:** Devices perform the control functions without an operator manually keying each transmission—**repeater operation** is the classic example. Even under automatic control, the station still has a designated control operator!
+
+> **Exam check:** Don't confuse *automatic control* with *no control operator*. A repeater operates under automatic control, yet an amateur station may **never** transmit without a control operator.
+
+# T1F
+Station identification ties every over-the-air conversation back to a licensed operator, and station inspection rules keep the service accountable. Under Part 97, a station licensee must make the station and station records available for inspection **at any time upon request by an FCC representative**—no advance notice or warrant is required.
+
+## The 10-minute identification rule
+You are required to transmit your FCC-assigned call sign **at least every 10 minutes during a communication and at the end of the communication**. Notice what is *not* required: FCC rules do not require you to identify at the very beginning of a contact (though it is good practice), nor after every single brief over.
+
+During public-service events like marathons, stations often use **tactical call signs** such as “Race Headquarters” or “Aid Station 2” to make message routing easier. Tactical names never replace your legal ID—you must still give your FCC-assigned call sign **at least every 10 minutes during and at the end** of the communication.
+
+When operating a phone (voice) station:
+- You may send your call sign using either a **CW or phone emission**.
+- If you identify by phone, you **must use English** (even if the rest of your conversation is in another language).
+- If you add a self-assigned indicator (such as operating portable in another call area), you may speak the separator as **“stroke,” “slant,” or “slash”**—for example, *KL7CC stroke W3*, *KL7CC slant W3*, or *KL7CC slash W3* are all acceptable.
+
+## Repeaters, third-party traffic, and club stations
+- **Repeater stations:** A **repeater** is an amateur station that **simultaneously retransmits the signal of another amateur station on a different channel or channels**. If a repeater inadvertently retransmits communications that violate FCC rules, **the control operator of the originating station** is accountable—not the repeater owner.
+- **Third-party communications:** Defined as **a message from a control operator to another amateur station control operator on behalf of another person** (for instance, letting a friend say hello over your microphone, or passing a welfare message). Domestic third-party traffic is always allowed, but if an **unlicensed person speaks to a foreign amateur station**, **the foreign station must be in a country with which the U.S. has a third-party agreement**.
+- **Club stations:** To qualify for an FCC club station license grant, **the club must have at least four members** (and a licensed trustee, who does *not* need to be an Extra).
+
+> **Exam check:** On phone, you must identify in **English**, and you can identify using either **phone or CW**—at least every **10 minutes** and **at the end**.
+
+# T2A
+Most new Technicians make their first contacts on the 2-meter (144–148 MHz) and 70-centimeter (420–450 MHz) FM bands. Two ways of communicating dominate VHF/UHF voice: **simplex** (direct radio-to-radio) and **repeaters** (relayed from a high tower or mountaintop).
+
+## Simplex vs. repeater operation
+When a station transmits and receives on the exact same frequency, that is **simplex** operation. In the United States, the **national calling frequency for 2-meter FM simplex is 146.520 MHz**. Use it to establish contact, then move to another simplex channel if you plan a longer conversation so the calling frequency stays clear.
+
+A **repeater** listens on one frequency (its *input*) and simultaneously retransmits on another (its *output*). Your transceiver listens on the repeater's output and automatically shifts its transmitter to the repeater's input. The **repeater offset** is **the difference between a repeater's transmit and receive frequencies**:
+
+= f_tx = f_rx + offset
+
+- **2-meter band common offset:** **±600 kHz** (±0.600 MHz). For example, a repeater listed as 146.940 MHz with a −600 kHz offset means you receive on 146.940 MHz and transmit on 146.340 MHz.
+- **70-centimeter band common offset:** **±5 MHz**. For example, 444.200 MHz with a +5 MHz offset means you transmit on 449.200 MHz.
+
+Beyond the legal privileges set by the FCC, amateurs follow a **band plan**—a **voluntary guideline for using different modes or activities within an amateur band** so repeaters, simplex users, weak-signal operators, and digital stations stay out of each other's way.
+
+## Making and answering calls
+Etiquette differs slightly between repeaters and simplex:
+- **Looking for any contact on a repeater:** Say **your call sign followed by the word “listening”** (for example, *“W1AW listening”*). Avoid calling “CQ” on a repeater.
+- **Calling a specific station on a repeater:** Say **the other station's call sign first, then your own call sign** (*“K1ABC, this is W1AW”*).
+- **Calling any station on simplex (or HF):** Use the procedural signal **“CQ”**, which means **calling any station**. Repeat “CQ” a few times, followed by “this is” and your call sign, then pause to listen; repeat if needed.
+- **Answering a CQ:** Transmit **the other station's call sign followed by your call sign** (*“K1ABC, this is W1AW”*).
+
+> **Exam check:** Always put the **other station's call sign first** and **yours second** when calling someone specific or answering a CQ.
+
+# T2B
+Hearing a repeater boom into your handheld does not guarantee the repeater can hear you—or that it will open its transmitter for your signal. Knowing how repeater access, squelch, and digital talkgroups work saves hours of frustration.
+
+## Accessing analog and digital repeaters
+Your radio's **squelch** function **mutes the receiver audio when a signal is not present**, saving your ears from constant static. Repeaters use selective squelch so random noise or distant stations do not key them up:
+- **CTCSS (Continuous Tone-Coded Squelch System):** Transmits a continuous **sub-audible tone** along with your normal voice audio to open the repeater's receiver squelch.
+- **DCS (Digitally Coded Squelch):** Sends a continuous sub-audible digital code instead of a single tone.
+- **DTMF (Dual-Tone Multi-Frequency):** Uses **two simultaneous audio tones** (just like touch-tone telephone keys) to send commands to a repeater, such as linking or checking status.
+- **DMR digital repeaters:** Require a **digital color code**—an **access code programmed into your DMR transmitter to access a specific repeater**—and organize conversations using **talkgroups**. A **talkgroup** is an identifier used by DMR to organize radio traffic so listeners who want to hear one group are not bothered by unrelated traffic. You join a digital repeater's talkgroup by **programming your radio with the group's ID or code**.
+
+If you can hear a repeater's output clearly but cannot bring it up when you transmit, check **all three** common culprits: **improper transceiver offset**, **wrong CTCSS tone**, or **wrong DCS code**.
+
+Sometimes a repeater is part of a **linked repeater network**—a network where **signals received by one repeater are transmitted by all the repeaters in the network**, dramatically expanding coverage.
+
+## Using simplex, reverse, and good FM audio
+Why do VHF/UHF band plans set aside **simplex channels**? **So stations within range of each other can communicate without tying up a repeater.** To check if you can hear another repeater user directly, press your radio's **reverse** button: it temporarily swaps transmit and receive frequencies **to listen on the repeater's input frequency**.
+
+If another operator reports that your **FM audio drops out on voice peaks**, **you are talking too loudly** (causing excessive deviation that pushes your signal outside the receiver's passband). Back off the mic and speak at a normal level.
+
+## Sharing frequencies and essential Q-signals
+No amateur owns a frequency. If two stations transmitting on the same frequency interfere with each other, **the stations should negotiate continued use of the frequency** courteously. Learn these two everyday Q-signals for the exam:
+- **QRM:** You are receiving **interference from other stations** (think *M* = *man-made*).
+- **QSY:** You are **changing frequency** (think *Y* = *yield* the frequency).
+
+> **Exam check:** Don't mix up **CTCSS** (one continuous sub-audible tone to open squelch) with **DTMF** (two simultaneous audible tones for keypad commands).
+
+# T2C
+When storms knock out cell towers or a charity bike ride spans fifty miles, amateur radio operators organize into **nets** to move accurate information without chaos. Above all, remember one foundational rule: **FCC Part 97 rules ALWAYS apply**—whether you are operating under ARES, RACES, or FEMA plans.
+
+## Running and participating in a net
+In a directed net, one station serves as the **Net Control Station (NCS)**. The NCS's typical duties are to **call the net to order and direct communications between stations checking in**.
+
+As a participant, standard net practice is simple: **unless you are reporting an emergency, transmit only when directed by the Net Control Station**. Listening carefully prevents stations from talking over one another.
+
+## Passing formal traffic accurately
+In net operations, the word **“traffic”** refers to **formal messages exchanged by net stations** (often formatted as radiograms). Two parts of a formal message appear on the exam:
+- **Preamble:** Contains **information needed to track the message** (such as message number, precedence, station of origin, date, and check).
+- **Check:** The **number of words or word equivalents in the text portion of the message**. If the check says “12” and you only copied 11 words, you immediately know a word was missed and can ask for a fill.
+
+Whenever a voice message contains unusual words, street names, or difficult call signs, **spell the words using a standard phonetic alphabet** so they are copied without error. For digital email-style emergency messaging over radio links, **Winlink** relays messages using **email addresses based on amateur call signs** (such as *W1AW@winlink.org*).
+
+## ARES, RACES, and emergency privileges
+Two major public-service organizations have similar names—keep their roles distinct:
+- **ARES (Amateur Radio Emergency Service):** **A group of licensed amateurs who have voluntarily registered their qualifications and equipment for communications duty in the public service.** ARES is sponsored by the ARRL and requires no government agency certification.
+- **RACES (Radio Amateur Civil Emergency Service):** **An FCC Part 97 amateur radio service for civil defense communications during national emergencies.** Unlike ARES, **RACES requires certification by a civil defense agency**.
+
+Are amateurs ever permitted to transmit outside their license class's frequency privileges? **Yes, but ONLY in situations involving the immediate safety of human life or protection of property** (when normal communication systems are unavailable, per 47 CFR § 97.403). Training drills and routine exercises never qualify for this exception.
+
+> **Exam check:** **ARES** = volunteer public service; **RACES** = Part 97 civil defense requiring **civil defense agency certification**. And FCC rules **always** apply in both!
+
+@ FCC · safety of life and protection of property | https://www.ecfr.gov/current/title-47/section-97.403
+# T3A
+Radio waves travel outward in all directions, bouncing off buildings, hills, and the upper atmosphere. Understanding how those waves combine, align, and interact with obstacles explains why moving your handheld two feet can rescue a scratchy repeater signal.
+
+## Multipath propagation and fading
+On VHF and UHF, a signal often reaches your antenna along two or more paths—one direct, and others reflected off nearby buildings or vehicles. Because the reflected paths are slightly longer, the waves arrive slightly out of step. At one spot they line up and **reinforce** each other; move just a few feet (about half a wavelength—around 3 feet on 2 meters) and peak meets trough, **canceling** the signal. That is why VHF signal strengths sometimes vary dramatically when you move an antenna only a few feet.
+
+This **multipath propagation** causes two classic symptoms:
+- **Picket fencing:** Rapid flutter on **mobile signals** as a moving vehicle drives through alternating peaks and nulls.
+- **Higher data error rates:** On digital transmissions, multipath delays blur overlapping symbols, so **error rates are likely to increase**.
+
+You can also turn reflections to your advantage! If buildings or hills block your direct line of sight to a distant repeater while using a directional antenna, **try aiming toward a path that reflects signals to the repeater** (such as a tall building or hillside).
+
+## Polarization and the ionosphere
+On a direct line-of-sight VHF or UHF path, both stations should match antenna orientation. **Cross-polarization** (for example, one antenna vertical and the other horizontal) **reduces received signal strength**. Local FM repeaters customarily use vertical polarization (matching mobile whips), while **long-distance CW and SSB contacts on VHF and UHF normally use horizontal polarization**.
+
+On HF bands, long-distance waves bounce off **the ionosphere**—the upper region of the atmosphere that reflects (refracts) HF radio waves back to Earth. Ionospheric travel scrambles a wave's orientation so it arrives **elliptically polarized**. The practical payoff? **Either vertically or horizontally polarized antennas may be used for transmission or reception** on ionospheric paths. Because ionospheric waves also arrive along shifting multiple paths, **random combining of signals from different paths** causes irregular fading.
+
+## Foliage and weather effects
+Higher frequencies have much shorter wavelengths, making them far more sensitive to physical obstacles:
+- **Vegetation:** Absorbs **UHF and microwave** signals, leading to poor reception of weak signals through dense trees.
+- **Precipitation (rain, snow):** Decreases range at **microwave frequencies**.
+- **10-meter and 6-meter bands:** Because their wavelengths are much longer (6–10 meters), **fog and rain have little effect** on them.
+
+> **Exam check:** Remember **horizontal** for weak-signal VHF/UHF CW and SSB, **vertical** for local FM repeaters, and **either** for HF ionospheric signals (elliptical polarization).
+
+# T3B
+Every radio signal is an **electromagnetic wave** made of two tightly linked components: **an electric field and a magnetic field**. Those two fields oscillate **at right angles (90°)** to each other, and both are perpendicular to the direction the wave travels. The orientation of the **electric field** defines the wave's **polarization** (vertical electric field = vertical polarization; horizontal electric field = horizontal polarization).
+
+## Speed, frequency, and wavelength
+In free space (vacuum or open air), **all radio frequencies travel at the exact same velocity**: **the speed of light**, approximately **300,000,000 meters per second** (3 × 10⁸ m/s). Whether you are transmitting on HF, VHF, UHF, or microwaves, the wave races forward at the same speed.
+
+Because the speed is fixed, **frequency** (how many wave crests pass per second) and **wavelength** (the physical distance from one crest to the next) move in opposite directions: **wavelength gets shorter as frequency increases**. You can convert frequency to approximate wavelength in meters with one simple formula:
+
+= Wavelength (meters) = 300 / Frequency (MHz)
+
+Let's try two quick examples:
+- At **150 MHz**: 300 ÷ 150 = **2 meters** (this is why the 144–148 MHz band is called the **2-meter band**).
+- At **450 MHz**: 300 ÷ 450 ≈ **0.67 meters** (roughly **70 centimeters**, the nickname for the 420–450 MHz band).
+
+That explains why amateur radio bands are identified both by frequency and by **their approximate wavelength in meters**.
+
+## The three frequency ranges to memorize
+Each major radio range spans one neat factor-of-ten decade:
+- **HF (High Frequency):** **3 to 30 MHz**
+- **VHF (Very High Frequency):** **30 to 300 MHz**
+- **UHF (Ultra High Frequency):** **300 to 3000 MHz**
+
+Notice how easy that pattern is: start at 3 MHz and multiply by 10 for each step!
+
+> **Exam check:** Never pick “magnetic field” for polarization—**electric field** orientation always defines polarization. And never pick “microwaves travel faster”—**all radio frequencies travel at the same speed in free space**.
+
+# T3C
+Why can a 10-meter HF signal cross an ocean while a 70-centimeter UHF handheld struggles to reach ten miles? The answer comes down to how different frequencies interact with Earth's atmosphere and ionosphere.
+
+## Line of sight, the radio horizon, and atmospheric bending
+On VHF and UHF, simplex signals normally stop not far past the horizon because **UHF (and most VHF) signals are usually not propagated by the ionosphere**—they punch straight through into space. By contrast, **long-distance ionospheric propagation is far more common on HF**.
+
+Even without the ionosphere, VHF and UHF signals reach slightly farther than you can see: the **radio horizon is more distant than the visual horizon because the atmosphere refracts (bends) radio waves slightly** toward Earth.
+
+Two additional lower-atmosphere effects help VHF and UHF signals bend past local obstacles:
+- **Knife-edge diffraction:** Allows radio signals to bend slightly **beyond sharp obstructions** such as mountain ridges or building edges.
+- **Tropospheric ducting:** Caused by **temperature inversions in the atmosphere** (a warm layer trapping cooler air beneath it), acting like a natural waveguide that regularly carries VHF and UHF signals **approximately 300 miles** over the horizon.
+
+## Special VHF openings and the ionosphere
+Even though VHF usually stays local, three exciting natural phenomena periodically bounce VHF signals hundreds or thousands of miles:
+- **Sporadic E:** Patches of intense ionization in the E region produce **occasional strong signals beyond the radio horizon on 10, 6, and 2 meters** (especially in late spring and summer).
+- **Meteor scatter:** Burning meteors leave brief ionized trails that reflect short signal bursts; **6 meters** is the band best suited for meteor scatter.
+- **Auroral backscatter:** Geomagnetic storms ionize curtains over the poles that bounce VHF signals back with a **distorted, characteristic raspy sound**.
+
+## Sunspots and the F region
+High up in the ionosphere, the **F region** is energized by ultraviolet radiation from the sun. During the **peak of the 11-year sunspot cycle**, ionization grows dense enough that both **6 and 10 meters** can support long-distance F-region communication. For the **10-meter band**, the best time for long-distance F-region propagation is **from dawn to shortly after sunset during periods of high sunspot activity**.
+
+> **Exam check:** Match each clue to its cause: **temperature inversions** → tropospheric ducting (~300 miles); **raspy/distorted VHF** → aurora; **meteor scatter** → 6 meters; **10, 6, and 2 m strong DX** → Sporadic E.
+
+# T4A
+Setting up an amateur station means connecting three separate systems cleanly: **DC power**, **RF feed lines and meters**, and **audio/control interfaces** for digital modes or Morse code.
+
+## Powering a mobile or portable station
+A typical **50-watt output mobile FM transceiver** is much less than 100% efficient, so it draws far more than 50 watts of DC power when transmitting. An appropriate power supply rating is **13.8 volts at 12 amperes** (13.8 V × 12 A ≈ 166 W—plenty of headroom).
+
+When wiring DC power:
+- Use **short, heavy-gauge wires** to **minimize voltage drop when transmitting** (since heavy transmit current across thin wire resistance `ΔV = I × R` starves the radio of voltage).
+- In a vehicle, connect the mobile transceiver's **negative power return at the 12-volt battery chassis ground**—not through a random mounting bracket or power-plug shell.
+
+For portable battery operation, estimate runtime with a straightforward division:
+
+= Runtime (hours) = Battery Capacity (Ah) / Average Current Draw (A)
+
+For example, a 12 Ah battery feeding an average draw of 2 A will run for about **6 hours**. Remember to use the *average* current (balancing higher transmit draw with lower receive draw), not just peak power.
+
+## RF meters, bonding, and accessories
+- **Where to install an RF power or SWR meter:** Always **in the feed line, between the transmitter and antenna**.
+- **How to choose an accessory SWR meter:** Check **the frequency and power level** at which you will make measurements (an HF-only meter will read inaccurately at 440 MHz, and a low-power meter can burn out at 100 W).
+- **RF bonding:** To bond station equipment together at RF, **flat copper strap** is preferred because its wide surface area gives low RF impedance (better than salvaged coax braid or steel wire).
+- **Electronic keyer:** A device that **assists in manual sending of Morse code** (forming crisp, evenly timed dots and dashes from a paddle).
+- **Digital mode hotspot:** A compact local transceiver/computer gateway that provides nearby transceivers with **communication with a digital voice or data network** (such as DMR, D-STAR, or System Fusion over the internet).
+
+## Connecting a computer for digital modes (like FT8)
+A computer-to-radio interface for digital modes uses three signals: **receive audio**, **transmit audio**, and **transmitter keying (PTT)**. Think of audio flowing in a loop—outputs always feed inputs:
+- **Transceiver audio output (speaker connector)** → **Computer audio input (“line in”)** so the FT8 software can hear incoming signals.
+- **Computer audio output (“line out”)** → **Transceiver audio input (mic/data in)** so the software's audio tones are transmitted.
+- **Transmitter keying** (via USB/CAT or a PTT line) tells the radio when to transmit.
+
+> **Exam check:** For digital wiring, remember **output goes to input**: computer **“line in”** connects to the transceiver **speaker connector**!
+
+# T4B
+Modern transceivers pack dozens of buttons and menus into a small faceplate, but every exam question in this section comes down to knowing which control fixes which everyday symptom.
+
+## Tuning, scanning, and squelch
+- **Entering a frequency:** Use the **keypad or the VFO (Variable Frequency Oscillator) knob**.
+- **Scanning:** On an FM transceiver, the scanning function **tunes through a range of frequencies to check for activity**.
+- **Hearing a weak FM signal:** Normally squelch silences static when no signal is present, but a very weak signal may not be strong enough to break through. To hear it, **set the squelch threshold so that receiver output audio is on all the time** (fully open squelch).
+
+## Clearing up distorted or off-pitch voices
+Notice the crucial difference between FM and SSB when a station is slightly off frequency:
+- **FM slightly off frequency:** **The audio becomes distorted** (it does *not* change pitch!).
+- **SSB slightly off frequency:** The voice sounds **too high or too low in pitch** (like Donald Duck or Darth Vader). If a station replies to your CQ slightly off frequency, adjust your **RIT (Receiver Incremental Tuning) or Clarifier**—it shifts *only* your receive frequency without moving your transmitter.
+- **Your own SSB transmission sounds distorted:** Check your microphone level—**excessive microphone gain on SSB causes distorted transmitted audio** (clipping and splatter).
+
+## Receiver filter bandwidths
+Multimode transceivers let you switch between wide and narrow receiver filters. Why is that useful? **It permits noise or interference reduction by selecting a bandwidth matching the mode.** A narrower filter blocks adjacent stations and cuts background noise—as long as it stays wide enough for the signal you want. For **SSB voice reception**, **2400 Hz** provides the best signal-to-noise ratio (500 Hz or 1000 Hz would chop off speech intelligibility, while 5000 Hz lets in extra noise).
+
+## Programming digital voice radios (DMR and D-STAR)
+- **DMR code plug:** Configuration data loaded onto your radio (usually from a computer) containing frequencies, color codes, and contacts **to access repeaters and talkgroups**.
+- **Selecting a DMR group:** To talk with a specific group of stations on a DMR transceiver, **enter the group's identification code** (talkgroup ID).
+- **D-STAR setup:** Before transmitting on a **D-STAR** digital transceiver, you must program **your call sign** into the radio.
+
+> **Exam check:** Match the symptom to the control: **off-pitch SSB** → **RIT / Clarifier**; **weak FM hidden by squelch** → **open squelch so audio stays on**; **best SSB filter** → **2400 Hz**.
+
+# T5A
+Think of electricity like water flowing through a pipe: pressure pushes the flow, the flow delivers power to turn a waterwheel, and friction in the pipe opposes the movement. Learning the exact names and units for these basic quantities is the foundation for all radio electronics.
+
+## The four core quantities and their units
+- **Voltage (measured in volts, V):** Electrical potential difference—the “push.” **A difference in voltage causes electron flow.**
+- **Current (measured in amperes, A):** **The flow of electrons in an electric circuit.** (One ampere equals one coulomb of charge passing a point each second.)
+- **Power (measured in watts, W):** **The rate at which electrical energy is used** (or transferred).
+- **Frequency (measured in hertz, Hz):** **The number of times per second that an alternating current makes a complete cycle.**
+
+## Conductors, insulators, and resistance
+Why do copper, aluminum, and silver carry electricity so easily? **Metals are good conductors because they have many free electrons** that can drift from atom to atom when a voltage is applied. By contrast, materials whose electrons are tightly bound block current flow—**glass** is a classic example of a **good electrical insulator** (unlike sea water, stainless steel, or graphite, all of which conduct electricity).
+
+**Resistance** (measured in ohms, Ω) opposes the flow of current and converts electrical energy into heat. Does resistance only affect DC? No! **Resistance opposes direct current (DC), alternating current (AC), and RF current alike.**
+
+## DC vs. AC
+- **Direct current (DC)** flows steadily in a single direction (like current from a battery).
+- **Alternating current (AC)** is **current that alternates between positive and negative directions**—it does not merely pulse between positive and zero! Radio-frequency (RF) signals are simply AC reversing direction thousands, millions, or billions of times per second.
+
+> **Exam check:** Watch the AC wording trap: current that pulses between positive and zero is pulsating *DC*, not AC. True **alternating current** reverses between **positive and negative directions**.
+
+# T5B
+In amateur radio you constantly jump between huge frequencies (billions of hertz) and tiny capacitances (trillionths of a farad). **Metric prefixes** shift the decimal point in neat steps of three zeros, while **decibels (dB)** express power increases and losses as simple additions.
+
+## Metric prefix ladder
+Each step up or down on this ladder moves the decimal point by **3 places** (a factor of 1,000):
+- **Giga (G):** × 1,000,000,000 (10⁹) — e.g., **2425 MHz = 2.425 GHz**
+- **Mega (M):** × 1,000,000 (10⁶) — e.g., **28400 kHz = 28.400 MHz**
+- **kilo (k):** × 1,000 (10³) — e.g., **1 kilovolt = 1,000 volts**; **1,500,000 Hz = 1500 kHz**; **3.525 MHz = 3525 kHz**
+- *(Base unit: volts, amps, watts, hertz, farads)*
+- **milli (m):** ÷ 1,000 (10⁻³) — e.g., **1.5 A = 1500 mA**; **3000 mA = 3 A**; **500 mW = 0.5 W**
+- **micro (µ):** ÷ 1,000,000 (10⁻⁶) — e.g., **1 microvolt = one one-millionth of a volt**
+- **nano (n):** ÷ 1,000,000,000 (10⁻⁹)
+- **pico (p):** ÷ 1,000,000,000,000 (10⁻¹²) — two steps below micro, so **1,000,000 pF = 1 µF**
+
+A quick sanity check prevents every conversion mistake: **going to a smaller unit makes the number bigger** (1.5 A → 1500 mA); **going to a bigger unit makes the number smaller** (500 mW → 0.5 W).
+
+## Decibels (dB) for power ratios
+Decibels compare output power to input power on a logarithmic scale:
+
+= Gain (dB) = 10 × log₁₀(P_out / P_in)
+
+You do not even need a calculator for the exam—just memorize three golden rules and combine them by addition:
+- **Double the power (×2) ≈ +3 dB** → Increasing from **5 W to 10 W** is **+3 dB**.
+- **Halve the power (÷2) ≈ −3 dB** → Cutting power in half twice (÷4) is −3 dB + (−3 dB) = **−6 dB**. Decreasing from **12 W to 3 W** (one-fourth) is **−6 dB**.
+- **Multiply power by 10 (×10) = +10 dB** → Increasing from **20 W to 200 W** is **+10 dB**.
+
+Because dB values add when stages are chained together, a 10× boost (+10 dB) followed by doubling (+3 dB) equals a 20× boost (+13 dB).
+
+> **Exam check:** Memorize the three exam dB pairs: **5 W → 10 W = +3 dB**, **12 W → 3 W = −6 dB**, and **20 W → 200 W = +10 dB**.
+
+# T5C
+Resistors burn electrical energy as heat, whereas capacitors and inductors temporarily store energy and hand it back to the circuit. Understanding those two properties—plus impedance and DC power—prepares you for antennas, filters, and power supplies.
+
+## Capacitance, inductance, and impedance
+- **Capacitance:** The **ability to store energy in an electric field**, measured in **farads (F)** (typically microfarads µF or picofarads pF in radios).
+- **Inductance:** The **ability to store energy in a magnetic field**, measured in **henries (H)** (typically millihenries mH or microhenries µH).
+- **Impedance:** **The opposition to AC current flow**, measured in **ohms (Ω)**. Impedance combines ordinary resistance with the frequency-dependent opposition (reactance) of capacitors and inductors.
+
+## Watch your capitalization!
+Case matters in metric abbreviations, and the exam tests two specific frequency symbols:
+- **Kilohertz = `kHz`** (lowercase `k`, uppercase `H`, lowercase `z`).
+- **Megahertz = `MHz`** (uppercase `M`, uppercase `H`, lowercase `z`—a lowercase `mHz` would mean *millihertz*, a billion times smaller!).
+
+## Calculating DC electrical power
+In a DC circuit, electrical power equals current multiplied by voltage. Notice that the exam uses **E** (for *electromotive force*) for voltage:
+
+= P = I × E       I = P / E       E = P / I
+
+Here **P** is power in watts, **I** is current in amperes, and **E** is voltage in volts. Think of the memory word **PIE** (`P = I × E`)! Let's work through all three exam-style calculations:
+- **13.8 V DC at 10 A:** `P = 10 × 13.8 = 138 watts`.
+- **12 V DC at 2.5 A:** `P = 2.5 × 12 = 30 watts`.
+- **120 W at 12 V DC (find current):** `I = 120 / 12 = 10 amperes`.
+
+> **Exam check:** Easy mnemonics: **C**apacitor = **E**lectric field (**Farad**); **I**nductor = **M**agnetic field (**Henry**); impedance = opposition to **AC** (**Ohm**); power = **P = I × E**.
+
+# T5D
+**Ohm's Law** is the single most useful equation in electronics. It relates voltage (**E**, in volts), current (**I**, in amperes), and resistance (**R**, in ohms) in any simple resistive circuit.
+
+## The three forms of Ohm’s Law
+Picture a triangle with **E** on top and **I** and **R** side-by-side on the bottom. Cover the letter you want to find, and the remaining two letters show the formula:
+
+= E = I × R       I = E / R       R = E / I
+
+Let's practice all three directions with numbers straight from the exam style:
+- **Finding resistance (`R = E / I`):**
+  - 90 V and 3 A → `R = 90 / 3 = 30 ohms`.
+  - 12 V and 1.5 A → `R = 12 / 1.5 = 8 ohms`.
+  - 12 V and 4 A → `R = 12 / 4 = 3 ohms`.
+- **Finding current (`I = E / R`):**
+  - 120 V across 80 Ω → `I = 120 / 80 = 1.5 amperes`.
+  - 200 V across 100 Ω → `I = 200 / 100 = 2 amperes`.
+  - 240 V across 24 Ω → `I = 240 / 24 = 10 amperes`.
+- **Finding voltage (`E = I × R`):**
+  - 0.5 A through 2 Ω → `E = 0.5 × 2 = 1 volt`.
+  - 1 A through 10 Ω → `E = 1 × 10 = 10 volts`.
+  - 2 A through 10 Ω → `E = 2 × 10 = 20 volts`.
+
+Always double-check with common sense: raising resistance at the same voltage *lowers* current; raising voltage across the same resistance *raises* current.
+
+## Series vs. parallel circuits
+Every basic circuit connects components in one of two patterns:
+- **Series circuit:** Components are chained end-to-end along a single path. Because electrons have nowhere else to go, **the current is always the same through all components** (while the total voltage divides among them).
+- **Parallel circuit:** Components sit side-by-side across the exact same two terminals. Because every branch touches the same two nodes, **the voltage is always the same across all components** (while the total current splits among the branches).
+
+> **Exam check:** Remember **S-I / P-V**: **S**eries = same current (**I**); **P**arallel = same voltage (**V**).
+# T6A
+Open almost any radio or power supply and you will see the same core passive parts: resistors, capacitors, inductors, switches, and batteries. Knowing what each component is made of and what it does makes schematics and troubleshooting click into place.
+
+## Resistors, potentiometers, capacitors, and inductors
+- **Resistor:** An electrical component that **opposes the flow of current in a DC circuit** (and AC circuits too), limiting current and dropping voltage.
+- **Potentiometer:** A variable resistor with a sliding contact (wiper) that **controls resistance**. Because it smoothly dials signal level up or down, it is often used as an **adjustable volume control**.
+- **Capacitor:** Constructed from **conductive surfaces (plates) separated by an insulator (dielectric)**, a capacitor **stores energy in an electric field**.
+- **Inductor:** Typically constructed as a **coil of wire**, an inductor **stores energy in a magnetic field** whenever current flows through it.
+
+## Switches: poles and throws
+Switches are named by counting **poles** (how many independent circuits they switch) and **throws** (how many destinations each pole can connect to):
+- **SPST (Single-Pole Single-Throw):** Opens or closes a **single circuit** (a simple on/off switch). **Component 3 in Figure T-2** is an SPST switch.
+- **SPDT (Single-Pole Double-Throw):** Switches **a single circuit between one of two other circuits** (like choosing between Antenna A and Antenna B).
+
+## Rechargeable vs. single-use batteries
+Battery chemistry determines whether a cell can be safely recharged:
+- **Rechargeable chemistries:** **Nickel-metal hydride (NiMH)**, **lithium-ion (Li-ion)**, **lead-acid**, and **nickel-cadmium (NiCd)**.
+- **Not rechargeable (primary cell):** **Carbon-zinc**—designed for a single discharge and then disposal.
+
+> **Exam check:** Remember the two switch drawings and meanings: **SPST** = simple on/off (Figure T-2, component 3); **SPDT** = one circuit switched between two choices.
+
+@ OpenStax · charging and discharging an RC circuit | https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits
+# T6B
+Passive components like resistors and capacitors cannot amplify a signal on their own. **Semiconductors**—diodes and transistors—are the active devices that steer current one way, switch circuits electronically, and boost weak signals.
+
+## Diodes and LEDs
+A **diode** is an electronic component that **allows current to flow in only one direction**. Its two electrodes are the **anode** (positive side for forward current) and **cathode** (negative side). On a physical diode package, the **cathode lead is often marked with a stripe**.
+
+Before a forward-biased diode starts conducting strongly, it requires a small **forward voltage drop** (roughly 0.3 V for germanium or Schottky diodes, ~0.7 V for silicon diodes, and ~1.8–3.3 V for LEDs). The key exam takeaway: **forward voltage drop is lower in some diode types than in others**.
+
+A **light-emitting diode (LED)** emits light when **forward current** flows through it (typically with a series resistor to keep the current at a safe level).
+
+## Transistors and amplifier gain
+A **transistor** can consist of **three regions of semiconductor material** (such as N-P-N or P-N-P). Because a small input voltage or current controls a much larger current drawn from a power supply, a transistor can both:
+- Act as an **electronic switch** (turning loads on and off with no moving parts), and
+- Provide **power gain** (boosting a weak radio signal—something passive parts like resistors or transformers cannot do).
+
+Know the two main transistor families and their three electrode names:
+- **Bipolar junction transistor (BJT):** **Emitter, base, collector**.
+- **Field-effect transistor (FET):** **Gate, drain, source** (*FET* stands for **Field Effect Transistor**).
+
+In amplifiers, the term **gain** can mean **all three** output-to-input ratios: **voltage gain** (output voltage ÷ input voltage), **current gain** (output current ÷ input current), or **power gain** (output power ÷ input power).
+
+> **Exam check:** Keep the electrode names straight: **Diode** = anode & cathode (stripe marks cathode); **BJT** = emitter, base, collector; **FET** = gate, drain, source.
+
+@ OpenStax · semiconductor junctions and transistors | https://openstax.org/books/university-physics-volume-3/pages/9-7-semiconductor-devices
+# T6C
+An electrical diagram drawn using standard component symbols is called a **schematic**. What does a schematic accurately represent? **Component connections**—how the parts are wired together electrically. It does *not* show physical wire lengths or what the components physically look like.
+
+Below are every numbered part in the three official exam schematics (**Figures T-1, T-2, and T-3**, shown at the bottom of this page). Practice identifying each symbol by shape—not just by its number!
+
+## Figure T-1: Simple transistor lamp switch
+Trace the circuit from left to right and top to bottom:
+- **Component 1:** **Resistor** (zigzag line limiting base current).
+- **Component 2:** **Transistor** (NPN bipolar junction transistor inside a circle; its arrow on the emitter points outward).
+- **Component 3:** **Lamp** (loop filament inside a bulb outline).
+- **Component 4:** **Battery** (alternating long and short parallel lines—multi-cell DC source).
+- **Component 5:** **Ground symbol** (three slanted lines).
+
+## Figure T-2: Regulated DC power supply
+Follow energy left to right from wall power to the DC output:
+- **Component 1:** AC power input/plug.
+- **Component 2:** Fuse.
+- **Component 3:** **Single-pole single-throw (SPST) switch**.
+- **Component 4:** **Transformer** (two coils facing each other across parallel core lines).
+- **Component 5:** Diode (rectifier—triangle pointing to a bar).
+- **Component 6:** **Capacitor** (two separated plates—one curved to show a polarized filter capacitor).
+- **Component 7:** Fixed resistor (limits current to the LED).
+- **Component 8:** **Light-emitting diode (LED)** (diode symbol with outward-pointing light arrows).
+- **Component 9:** **Variable resistor** (resistor zigzag with an adjustable sliding arrow/wiper).
+- **Component 10:** Zener diode (bent cathode bar, regulates output voltage).
+
+## Figure T-3: Antenna matching network (tuner)
+- **Component 1:** RF input terminal.
+- **Component 2:** Variable capacitor (two parallel plates with a diagonal arrow through them).
+- **Component 3:** **Variable inductor** (coiled loops with an adjustable tap arrow).
+- **Component 4:** **Antenna** (inverted triangle/fork symbol at the top right).
+
+> **Exam check:** Notice how arrows change meaning: **two small arrows pointing outward** from a diode mean light (**LED**), while an **arrow crossing or tapping** a resistor, capacitor, or coil means it is **variable** (adjustable).
+
+# T6D
+Once you recognize individual parts, you can spot the functional blocks built from them inside power supplies, receivers, and tuners.
+
+## Power-supply building blocks
+Trace how a linear DC power supply turns 120 V wall power into steady 13.8 V DC for a radio:
+- **Transformer:** **Changes 120 V AC power to a lower AC voltage** (step-down) using coupled magnetic windings.
+- **Rectifier:** **Changes alternating current (AC) into a varying direct current (DC) signal** (using one or more diodes).
+- **Filter capacitor:** Smooths the pulsing DC into a steadier voltage.
+- **Regulator:** **Controls the amount of voltage from a power supply**, holding the output steady even as the radio's current draw changes.
+
+## Tuned circuits and active control
+- **Resonant (tuned) circuit:** Made by combining **an inductor and a capacitor in series or parallel**. Energy sloshes back and forth between the capacitor's electric field and the inductor's magnetic field at a specific resonant frequency:
+
+= f₀ = 1 / (2π √(LC))
+
+- **Transistor as a current controller:** In **Figure T-1**, the function of **component 2** (the transistor) is to **control the flow of current** through the lamp.
+- **Relay:** An **electrically-controlled switch** (an electromagnet pulls mechanical switch contacts open or closed, letting a small signal switch heavy power or RF).
+- **Integrated circuit (IC):** A device that **combines several semiconductors and other components into one package**.
+
+## Shielding and indicators
+- **Shielded wire:** Uses a conductive braid or foil wrapper around the signal wire **to prevent coupling of unwanted signals to or from the wire** (keeping RF out of microphone audio and preventing interference).
+- **Meter:** **Displays an electrical quantity as a numeric value** (volts, amps, watts, etc.).
+- **LED:** Commonly used as a **visual indicator** (such as a power-on or transmit light).
+
+> **Exam check:** Don't confuse **transformer** (AC to lower/higher AC) with **rectifier** (AC to varying DC) or **regulator** (holds DC voltage steady).
+
+# T7A
+A **transceiver** is a device that **combines a receiver and a transmitter** in one unit. Even the most sophisticated software-defined or superheterodyne transceiver relies on a handful of classic signal-processing stages.
+
+## Receiver performance: sensitivity vs. selectivity
+Two words sound almost alike on the exam—keep them crystal clear:
+- **Sensitivity:** The ability of a receiver to **detect the presence of a weak signal**.
+- **Selectivity:** The ability of a receiver to **discriminate between multiple signals** (rejecting an adjacent station so you only hear the one you tuned).
+
+## Frequency generation and conversion
+- **Oscillator:** A circuit that **generates a signal at a specific frequency**.
+- **Variable Frequency Oscillator (VFO):** Sets the transceiver's **receive and transmit frequency**.
+- **Mixer:** **Converts a signal from one frequency to another** by combining an incoming signal with a local oscillator signal to produce sum and difference frequencies. (For example, mixing 146.0 MHz with a 135.3 MHz oscillator produces a 10.7 MHz intermediate frequency.)
+- **Transverter:** A device that **converts the RF input and output of a transceiver to another band**—for instance, letting a 10-meter transceiver operate on 2 meters or microwave bands.
+
+## Transmitter stages and controls
+- **Modulation:** **Combining speech (or other information) with an RF carrier signal** so the radio wave carries your voice.
+- **PTT (Push-To-Talk) input:** **Switches the transceiver from receive to transmit when grounded.**
+- **RF power amplifier:** Added to the output of a transceiver **to increase the transmitted output power**.
+- **SSB vs. CW-FM switch on a VHF power amplifier:** **Sets the amplifier for proper operation in the selected mode** (for example, configuring linear biasing and transmit/receive relay hold time for SSB versus CW/FM). It does *not* change the mode of your transmitter!
+
+> **Exam check:** Quick memory pair: **Sensitivity** = *sense* a weak signal; **Selectivity** = *select* one signal out of many.
+
+# T7B
+Radio frequency interference (RFI) and distorted transmit audio are among the most practical problems new hams encounter. Good troubleshooting follows a calm, logical sequence: check your own rig first, find where the unwanted signal enters, and apply the right fix.
+
+## What causes RFI—and how to solve neighbor complaints
+Radio frequency interference can be caused by **all three** of these mechanisms: **fundamental overload** (your strong normal signal overwhelming a nearby device), **harmonics** (unwanted multiples of your transmit frequency), and **spurious emissions** (unwanted off-frequency signals).
+
+Use this troubleshooting playbook:
+- **A neighbor reports radio or TV interference:** Your very first step is to **make sure your station is functioning properly and does not cause interference to your own radio or television when tuned to the same channel**.
+- **An AM or FM broadcast radio picks up your transmissions:** Usually **the receiver is unable to reject strong signals outside the AM or FM band** (fundamental overload). To reduce interference to a non-amateur over-the-air receiver, **block the amateur signal with a filter at the antenna input of the affected receiver**.
+- **Non-fiber-optic cable TV interference:** The first step is to **make sure all TV feed line coaxial connectors are installed properly** (loose shields let RF leak straight into the cable).
+- **A nearby commercial FM station interferes with your 2-meter transceiver:** Install a **band-reject filter** (notch filter) to block the strong broadcast FM frequencies before they reach your receiver.
+- **A device in a neighbor's home interferes with your amateur station:** Take **all three** steps: **work with your neighbor to identify the offending device**, **politely inform them that FCC rules prohibit devices that cause harmful interference**, and **make sure your own station meets good amateur practice**.
+
+## Troubleshooting transmit audio and power
+- **FM handheld or mobile is over-deviating:** **Talk farther away from the microphone** (don't shout into it!).
+- **Distorted or unintelligible FM repeater audio:** Could be **any of three** problems—**your transmitter is slightly off frequency**, **you are speaking too loudly or too close to the microphone**, or **you are in a bad location**.
+- **RF feedback distorting voice transmissions:** **Add a clip-on ferrite “choke” to the microphone cable** to stop transmitted RF from feeding back into the transmitter's audio circuits.
+- **Unexpected low RF power output from a solid-state transceiver:** A prime suspect is **high SWR** (the radio automatically cuts power to protect itself).
+
+> **Exam check:** Know which filter goes where: **filter at the affected receiver's antenna input** stops fundamental overload on a neighbor's radio; a **band-reject filter** protects your 2-meter rig from a local commercial FM station.
+
+# T7C
+Before transmitting over the air—or whenever an antenna suddenly misbehaves—three tools tell you what is happening in your RF chain: a **dummy load**, an **antenna analyzer**, and a **directional wattmeter (SWR meter)**.
+
+## Dummy loads and antenna analyzers
+- **Dummy load:** Its primary purpose is **to prevent transmitting signals over the air when making tests**. A typical RF dummy load consists of **a 50-ohm non-inductive resistor mounted on a heat sink**, converting transmitter RF safely into heat instead of radio waves.
+- **Antenna analyzer:** A low-power test instrument used **to determine if an antenna is resonant at the desired operating frequency** (measuring impedance and SWR without needing your station transmitter).
+
+## Understanding Standing Wave Ratio (SWR)
+When a feed line delivers RF power to an antenna whose impedance does not match the cable's characteristic impedance (usually 50 Ω), part of the wave reflects back toward the transmitter. You can measure SWR with a **directional wattmeter** (which compares forward and reflected power):
+
+= |Γ| = √(P_ref / P_fwd)       SWR = (1 + |Γ|) / (1 − |Γ|)
+
+For example, if forward power is 25 W and reflected power is 1 W, `|Γ| = √(1/25) = 0.2`, giving `SWR = 1.2 / 0.8 = 1.5:1`.
+- **1:1 SWR:** Indicates a **perfect impedance match** between the antenna and the feed line.
+- **4:1 SWR:** Indicates an **impedance mismatch** (high reflected power).
+- **Transmitter protection:** Most solid-state transmitters automatically reduce output power as SWR climbs **to protect the RF output amplifier transistors** from excessive voltage and heat.
+
+## Feed-line loss and coax care
+What happens to RF power lost inside a feed line? **It is converted into heat.** Two construction and maintenance details directly affect coax health:
+- **Foam-dielectric vs. solid-dielectric coax:** Foam dielectric uses air bubbles in the insulation, giving it **less loss per foot** than solid-dielectric cable of the same size.
+- **Moisture and sunlight:** **Moisture contamination** is a primary cause of coaxial cable failure. Outdoor coax needs an **ultraviolet-resistant outer jacket** because **UV light can damage the jacket and allow water to enter the cable**.
+
+> **Exam check:** Remember **50-ohm non-inductive resistor on a heat sink** for a dummy load, **1:1** = perfect match, **4:1** = mismatch, and **foam dielectric** = less loss per foot.
+
+# T7D
+A **multimeter** is your everyday electronics diagnostic tool—it measures **voltage and resistance** (as well as current, though *not* RF impedance, reactance, or signal strength). Connecting it correctly keeps both your circuit and your meter safe.
+
+## Voltmeters, ammeters, and ohmmeters
+- **Voltmeter:** Measures **electric potential (voltage)** and is connected **in parallel** across the component or power source.
+- **Ammeter:** Measures **electric current** and is connected **in series** so the circuit's current flows right through the meter.
+- **Ohmmeter:** Measures resistance **by applying a small current and measuring the resulting voltage** (using Ohm's Law internally).
+
+Two critical ohmmeter habits prevent costly mistakes:
+- **Always power off the circuit first:** When measuring in-circuit resistance, **ensure that the circuit is not powered** (and discharge capacitors). **Attempting to measure voltage while on the resistance setting can damage a multimeter!**
+- **Testing a large discharged capacitor:** Connect an ohmmeter across a large, discharged capacitor and you will see **increasing resistance with time**. At first the empty capacitor accepts the meter's charging current (looking like low resistance); as it fills up, charging current tapers off and the displayed resistance climbs toward infinity.
+
+## Soldering basics
+Good electrical joints are mechanical and metallurgical bonds made with proper electronics solder:
+- **Never use acid-core solder** for radio or electronic work—its corrosive flux eats away wires and circuit boards. Use **rosin-core** electronics solder instead (whether lead-tin or lead-free tin-copper).
+- **Spotting a cold solder joint:** A properly heated tin-lead solder joint looks bright and smooth. A **cold tin-lead solder joint** has a **rough or lumpy surface**, often caused by too little heat or moving the wire before the solder solidifies.
+
+> **Exam check:** **Volt**meter = **parallel**; **Am**meter = **series**; **Ohm**meter = **power OFF**, applies a **small current** and measures voltage.
+
+# T8A
+Every radio transmission starts with a carrier wave and shapes it with information. The method you choose—**CW, SSB, FM/PM, or TV**—determines both how well weak signals get through and how much spectrum (bandwidth) your signal uses.
+
+## Amplitude modulation (AM) and Single Sideband (SSB)
+When speech modulates a carrier's amplitude, it creates the carrier plus two mirror-image sidebands (upper and lower). **Single sideband (SSB) is a form of amplitude modulation** that strips away the carrier and one duplicate sideband, putting all your transmitter power into a single slim slice of spectrum.
+- **Why SSB excels at weak signals:** Compared to FM, **SSB signals have narrower bandwidth** (about **3 kHz** for voice), allowing the receiver to use a tight filter that shuts out noise. That is why **SSB** is the voice mode commonly used for **long-distance (weak-signal) contacts on VHF and UHF**.
+- **Which sideband?** **Upper sideband (USB)** is normally used for **10-meter HF, VHF, and UHF** single-sideband communications.
+
+## Frequency and phase modulation (FM / PM)
+**FM or PM** is commonly used for **VHF and UHF voice repeaters** and for **VHF packet radio transmissions**. FM sounds crisp and quiet when signals are strong, and it is easy to tune—but it has one classic trade-off compared to SSB: **only one signal can be received at a time** (the stronger signal captures the receiver and hides a weaker station on the same frequency).
+
+## Signal bandwidths from narrowest to widest
+Memorize these four exam benchmark bandwidths in order:
+- **CW (Morse code):** **150 Hz** — **narrowest bandwidth** of all common modes.
+- **SSB voice:** Approximately **3 kHz**.
+- **VHF repeater FM voice:** **Between 10 and 15 kHz**.
+- **AM fast-scan television:** Approximately **6 MHz**.
+
+> **Exam check:** Notice how dramatically bandwidth grows: **CW (150 Hz)** → **SSB (3 kHz)** → **FM voice (10–15 kHz)** → **AM fast-scan TV (6 MHz)**.
+
+# T8B
+With a handheld radio and a small directional antenna, any Technician can bounce signals off an orbiting **amateur radio satellite**. Most amateur satellites fly in **LEO (Low Earth Orbit)**, circling Earth with an orbital period of **around 100 minutes** and passing overhead for roughly 10–15 minutes at a time.
+
+## Modes, bands, and satellite beacons
+Amateur satellites commonly support **SSB, FM, and CW/data** depending on the spacecraft. Many operate cross-band so they can listen and transmit simultaneously: **U/V mode** means **the uplink (Earth to satellite) is in the 70-centimeter UHF band and the downlink (satellite to Earth) is in the 2-meter VHF band**.
+
+Most satellites also transmit a **satellite beacon**—a signal containing **status information**, typically **health and status telemetry** (such as battery voltage and temperature). **Anyone**—licensed or not, with no encryption key—is permitted to receive telemetry from an amateur radio satellite.
+
+## Tracking passes, Doppler shift, and spin fading
+To know when a satellite will rise and where to aim your antenna, load its orbital **Keplerian elements** into a satellite tracking program. Tracking software provides **all three** essential pass outputs:
+- **Maps showing the real-time position** of the satellite's track over Earth.
+- **Time, azimuth (compass direction), and elevation** of the start, maximum altitude, and end of the pass.
+- **Apparent frequency** of the transmission, including **Doppler shift**.
+
+**Doppler shift** is **an observed change in signal frequency caused by relative motion between the satellite and the Earth station**—just like a passing siren sounds higher as it approaches and lower as it moves away:
+
+= Δf ≈ ± f × (v / c)
+
+As the satellite approaches, the received frequency shifts higher; as it recedes, it shifts lower. Meanwhile, as the spacecraft tumbles or rotates in orbit, its antennas turn relative to yours, causing **spin fading** (periodic signal fluctuations caused by **rotation of the satellite and its antennas**).
+
+## Good satellite power etiquette
+A satellite shares its receiver and transmitter power among everyone trying to use it. Using **excessive effective radiated power (ERP) on an uplink risks blocking access by other users**. On a **linear transponder** satellite, how do you know your uplink power is just right? Listen to your own return signal: **your signal strength on the downlink should be about the same as the satellite's beacon**.
+
+> **Exam check:** Remember **U/V = Up on UHF (70 cm), Down on VHF (2 m)**; **Keplerian elements** go *in* to tracking software; **anyone** may receive satellite telemetry.
+
+# T8C
+Beyond everyday conversations, amateur radio offers hands-on hobbies ranging from radio detective work to competitive sprinting and worldwide internet-linked repeater networks.
+
+## Radio direction finding and hidden transmitter hunts
+When someone is jamming a repeater or an electrical appliance is blanketing the band with static, hams locate the source using **radio direction finding (RDF)**—the method used **to locate sources of noise interference or jamming**.
+
+Operators also practice this skill for fun in **hidden transmitter hunts** (“fox hunts”). The key piece of gear for a hidden transmitter hunt is **a directional antenna**, which lets you take bearings from multiple spots and triangulate the hidden signal.
+
+## Contesting and grid locators
+**Contesting** is an operating activity focused on **contacting as many stations as possible during a specified period**. Good contesting etiquette is crisp and efficient: **send only the minimum information needed for proper identification and the contest exchange**—no extra chatter or unnecessary repeats.
+
+Many VHF/UHF contests and digital modes exchange a **grid locator** (Maidenhead grid square, such as `FN31`), which is **a letter-number designator assigned to a geographic location**.
+
+## Connecting radios through the internet
+Several systems bridge local RF coverage across the globe using **VoIP (Voice over Internet Protocol)**—**a method of delivering voice communications over the internet using digital techniques**:
+- **Gateway:** An amateur radio station that **connects other amateur stations to the internet**.
+- **IRLP (Internet Radio Linking Project):** **A technique to connect amateur radio systems, such as repeaters, via the internet.** Over the air, you command and access IRLP nodes using **DTMF (Dual-Tone Multi-Frequency)** keypad tones.
+- **EchoLink:** A protocol that **enables an amateur station to transmit through a repeater without using a radio to initiate the transmission** (using a computer or smartphone app). Before using EchoLink, you must **register your call sign and provide proof of license** so only licensed amateurs can key repeaters.
+
+> **Exam check:** Distinguish **IRLP** (connects repeaters via internet; accessed over the air with **DTMF**) from **EchoLink** (lets you transmit through a repeater **without a radio** after registering your call sign and license proof).
+
+# T8D
+Digital radio lets computers exchange text, maps, voice, and ultra-weak signals that human ears could never copy. **Packet radio**, **IEEE 802.11 (Wi-Fi)**, and **FT8** are all examples of digital communications modes.
+
+## Packet radio, ARQ, and APRS
+In **packet radio**, data is chopped into tidy blocks (packets). Packet transmissions include **all three** of these built-in features:
+- A **header** containing the **call sign of the station to which the information is being sent**.
+- A **checksum** that permits **error detection**.
+- **ARQ (Automatic Repeat Request)** in case of error—an **error correction method in which the receiving station detects errors and sends a request for retransmission**.
+
+**APRS (Automatic Packet Reporting System)** builds on packet radio to provide **real-time tactical digital communications in conjunction with a map showing the locations of stations**. APRS can transmit **GPS position data, text messages, and weather data** (all three!).
+
+## Modern digital voice, weak-signal modes, and mesh networks
+- **PSK:** Stands for **Phase Shift Keying** (conveying digital symbols by shifting the carrier's phase).
+- **FT8:** **A digital mode capable of low signal-to-noise operation**, making contacts far below the audible noise floor.
+- **WSJT-X software suite:** Supports **Earth-Moon-Earth (EME)** moonbounce, **weak-signal propagation beacons (WSPR)**, and **meteor scatter** (as well as FT8).
+- **DMR (Digital Mobile Radio):** **A technique for time-multiplexing two digital voice signals on a single 12.5 kHz repeater channel** (two simultaneous conversations on one narrow channel!).
+- **Amateur radio mesh network:** **An amateur-radio data network using commercial Wi-Fi equipment with modified firmware** (operating on amateur allocations for high-speed emergency or local networking).
+
+## Two classic acronyms for comparison
+- **CW:** Simply **another name for a Morse code transmission** (Continuous Wave).
+- **NTSC:** **An analog fast-scan color TV signal** (the traditional North American analog broadcast television standard still used in amateur television).
+
+> **Exam check:** Watch for “All these choices are correct” in T8D—it applies to **digital modes** (Packet, IEEE 802.11, FT8), **APRS data** (GPS, text, weather), **packet features** (checksum, header, ARQ), and **WSJT-X activities** (EME, beacons, meteor scatter).
+
+# T9A
+An antenna is the bridge between electrical currents in your feed line and radio waves flying through space. Its physical size sets its resonant frequency, its orientation sets its **polarization** (**the orientation of the electric field**), and its shape determines where your signal goes.
+
+## Wavelength, resonant length, and antenna loading
+An antenna radiates most efficiently when its length matches a neat fraction of a wavelength—typically a half-wave dipole or a quarter-wave vertical:
+
+= Half-wave dipole ≈ λ / 2       Quarter-wave vertical ≈ λ / 4
+
+On the **2-meter band** (λ ≈ 2 meters ≈ 79 inches), a quarter-wave is roughly 20 inches—slightly shorter in metal wire due to end effects, which is why a **19-inch-long vertical antenna is a resonant quarter-wave on 2 meters**.
+
+Remember how length and frequency trade off: **shortening a dipole increases its resonant frequency** (shorter antenna = shorter wavelength = higher frequency). If you need an antenna to be physically shorter than a full quarter-wave (such as on a car roof or handheld), you can use **antenna loading**—**electrically lengthening the antenna by inserting inductors (coils) in the radiating elements**.
+
+## Handheld trade-offs
+Convenience comes at a cost on portable rigs:
+- A handheld radio's **short flexible (“rubber duck”) antenna** has **low efficiency** compared to a full-sized quarter-wave whip.
+- Using a handheld VHF transceiver **inside a vehicle** without an external antenna suffers **reduced signal strength due to the shielding effect of the vehicle's metal body**.
+
+## Radiation patterns and antenna gain
+**Antenna gain** does not create new energy out of thin air; it is **the increase in signal strength in a specified direction compared to a reference antenna** (by focusing energy where you want it instead of wasting it elsewhere).
+- **Half-wave dipole:** Radiates the strongest signal **broadside to the antenna** (perpendicular to the wire, with weak nulls off the ends).
+- **5/8-wavelength mobile whip:** Compared to a 1/4-wave whip on VHF or UHF, a 5/8-wave whip flattens the radiation toward the horizon, giving it **more gain**.
+- **Beam antenna:** **An antenna that concentrates signals in one direction.** Among common exam antennas (5/8-wave vertical, isotropic, J-pole, and Yagi), the **Yagi** offers the **greatest gain**.
+
+> **Exam check:** **Shorten** a dipole → **higher** resonant frequency. **19-inch 2m whip** = **quarter-wave**. Highest gain = **Yagi**. Strongest dipole signal = **broadside**.
+
+# T9B
+The feed line carries RF energy between your transceiver and your antenna. **Coaxial cable** is the most common feed line in amateur radio—not because it is cheapest or lowest-loss, but because **it is easy to use and requires few special installation considerations**. The most common characteristic impedance for amateur coax is **50 ohms**.
+
+## Coaxial cable loss and choosing the right cable
+Every feed line loses some signal as heat, and **as the frequency of a signal increases, coaxial cable loss increases**. Compare three common choices:
+- **RG-58 vs. RG-213:** Thicker **RG-213 cable has less loss at a given frequency** than skinny RG-58.
+- **Lowest loss of all:** **Air-insulated hardline** has the **lowest loss** among common amateur feed lines.
+
+Beyond the cable itself, **all three** of these problems add feed-line loss: **water intrusion into coaxial connectors**, **high SWR**, and **multiple connectors in the line**.
+
+## Connectors and weatherproofing
+- **PL-259 connectors:** **Commonly used at HF and VHF frequencies** (they are *not* watertight and are not ideal at high UHF/microwave).
+- **Type N connectors:** **Most suitable as an RF connector for frequencies above 400 MHz** (maintaining a clean 50-ohm impedance at UHF and microwave).
+- **Outdoor weather protection:** **PL-259, BNC, and Type N** connectors should **all** be carefully taped (weatherproofed) when used outdoors so moisture cannot wick into the coax.
+
+## SWR and antenna tuners
+**Standing Wave Ratio (SWR)** is **a measure of how well a load (antenna) is matched to a transmission line**. When an antenna's impedance drifts away from 50 Ω, an **antenna tuner (antenna coupler)** steps in: its major function is **to match the antenna system impedance to the transceiver's output impedance** so the radio sees a friendly 50-ohm load.
+
+If your SWR meter starts jumping around unpredictably while transmitting, look for the classic mechanical fault: **erratic changes in SWR are caused by a loose connection in the antenna or feed line**.
+
+> **Exam check:** **Coax is popular** because it is *easy to use*; **PL-259** = HF/VHF; **Type N** = above **400 MHz**; **tape all three** (PL-259, BNC, Type N) outdoors; **erratic SWR** = loose connection.
+
+# T0A
+Electrical safety in an amateur station protects you against two distinct dangers: **electric shock** (current flowing through your body) and **fire or burns** (excessive fault current heating wires or batteries).
+
+## How electricity injures the body—and how to prevent shock
+Electrical current flowing through the human body poses **all three** of these health hazards: **heating body tissue**, **disrupting the electrical functions of cells** (such as the heart's rhythm), and **causing involuntary muscle contractions** (preventing you from letting go).
+
+Guard against electrical shock at your station with **all three** standard precautions:
+- Use **three-wire cords and plugs** for all AC-powered equipment.
+- Connect all AC-powered station equipment to a **common safety ground**.
+- Ensure all **high-voltage DC capacitors are fully discharged** before working inside equipment. Remember that **charge stored in filter capacitors** remains a shock hazard inside a power supply **immediately after turning it off**!
+
+When measuring high voltages with a voltmeter, always **ensure that the voltmeter and its leads are rated for use at the voltages being measured**.
+
+## AC wiring, fuses, and batteries
+- **US 120 V AC wire color:** In a three-wire 120 V AC cable, **black insulation indicates the hot conductor** (white = neutral, green/bare = equipment ground).
+- **Fuses and breakers:** A fuse's purpose is **to remove power in case of an overload**. Always install a fuse or circuit breaker **in series with the hot conductor only** (so opening the fuse disconnects dangerous hot voltage from the gear). Never replace a 5-ampere fuse with a 20-ampere fuse—**excessive current could cause a fire** before the oversized fuse blows!
+- **Storage batteries:** Even though 12 volts will not shock your dry hands, a 12-volt storage battery without internal protection can dump hundreds of amps into a short circuit: **shorting the terminals can cause burns, fire, or an explosion** (since heating grows as `I²R`). Also, **rapidly charging or discharging an unprotected battery** creates a hazard of **overheating or out-gassing** (venting explosive hydrogen or toxic gases).
+
+## Lightning protection and ground bonding
+- **Coaxial lightning arresters:** Install them **on a grounded panel near where feed lines enter the building** (never at the transceiver output or AC panel).
+- **External ground rods:** **Bond all external ground rods or earth connections together with heavy wire or conductive strap** so lightning surges cannot create dangerous voltage differences between separate grounds.
+
+> **Exam check:** US 120 V AC **black = hot**; fuse goes **in series with hot only**; 12 V battery short = **burns, fire, or explosion**; rapid charge/discharge = **overheating or out-gassing**.
+
+# T0B
+Even when your radio is unplugged, installing antennas and climbing towers involves heavy structures, heights, and lethal overhead power lines. Treat every mast and wire with strict respect.
+
+## Staying clear of overhead power lines
+Whenever you put up an antenna or tower, the #1 rule is to **look for and stay clear of any overhead electrical wires**.
+- **Minimum safe distance from a power line:** Site every antenna **far enough away that if the antenna falls, no part of it can come within 10 feet of the power wires**. (For example, a 24-foot mast needs more than 34 feet of clearance from power lines in every direction.)
+- **Utility poles:** **Never attach an antenna to a utility pole**—**the antenna could contact high-voltage power lines**.
+
+## Safe tower climbing and hardware
+- **Never climb alone:** Under what circumstances is it safe to climb a tower without a helper or observer? **Never!**
+- **Required climbing gear and habits:** Climbing an antenna tower requires **all three**: **sufficient training on safe tower climbing techniques**, **wearing an approved climbing harness**, and **using appropriate tie-off to the tower at all times**.
+- **Crank-up towers:** **Must NOT be climbed unless the tower is retracted, or mechanical safety locking devices have been installed** (never trust a winch cable alone!).
+- **Guy-line turnbuckles:** Thread a **safety wire through a turnbuckle** used to tension guy lines to **prevent loosening of the turnbuckle from vibration**.
+
+## Tower lightning grounding
+Who establishes grounding requirements for an amateur radio tower or antenna? **Local electrical codes** (not FCC Part 97 or FAA rules). Follow these lightning grounding practices:
+- **Ground rods:** Drive **separate eight-foot ground rods for each tower leg, bonded to the tower and to each other**.
+- **Ground wire routing:** Ensure connections are **short and direct**, and **avoid sharp bends** (lightning surges have high-frequency components that resist going around sharp right-angle bends or loops!).
+
+> **Exam check:** Remember **10 feet** clearance even if fallen; **NEVER** climb without a helper; **short, direct, no sharp bends** for lightning ground wires; **local electrical codes** govern tower grounding.
+
+@ OSHA · communication tower hazards | https://www.osha.gov/communication-towers
+# T0C
+Unlike X-rays, gamma rays, or nuclear radiation, **radio signals are non-ionizing radiation**. How does RF radiation differ from ionizing radiation? **RF radiation does not have sufficient energy to cause chemical changes in cells and damage DNA.** Even so, high-intensity RF fields can heat body tissue, and **touching an antenna during a transmission can cause an RF burn to the skin**.
+
+## Factors that determine RF exposure
+The FCC sets **Maximum Permissible Exposure (MPE)** limits to prevent unsafe heating. Exposure near an amateur antenna depends on **all three** of these factors:
+- **Frequency and power level** of the RF field.
+- **Distance** from the antenna to a person (doubling distance cuts far-field power density to one-fourth!).
+- **Radiation pattern** of the antenna (where the antenna focuses its energy).
+
+**Why do exposure limits vary with frequency?** Because **the human body absorbs more RF energy at some frequencies than at others** (human body height resonates right in the VHF range!). Among the exam's bands (3.5 MHz, 50 MHz, 440 MHz, and 1296 MHz), **50 MHz (6 meters) has the lowest maximum permissible exposure limit**.
+
+## Duty cycle and time averaging
+FCC limits evaluate *time-averaged* exposure (over 6 minutes for controlled/amateur environments or 30 minutes for uncontrolled/public areas). During the averaging time, **duty cycle** is defined as **the percentage of time that a transmitter is transmitting**.
+
+Duty cycle is critical because **it affects the average exposure to radiation** (not peak exposure):
+- If your duty cycle drops from **100% to 50%** (transmitting only half the time), your average exposure is cut in half—so the **allowable power density increases by a factor of 2**.
+
+## Ensuring your station complies with FCC limits
+Who is responsible for ensuring that no person is exposed to RF energy above FCC limits? **The station licensee.** You can determine compliance using **any of three** acceptable methods:
+- **Calculation based on FCC OET Bulletin 65** (including online calculators like ARRL's).
+- **Calculation based on computer modeling.**
+- **Measurement of field strength using calibrated equipment.**
+
+To reduce RF exposure around your station, **relocate antennas** farther from living spaces or walkways (moving the transmitter indoors does not change the antenna's field!). Finally, keep your station compliant over time by **re-evaluating the station whenever an item in the transmitter or antenna system is changed**.
+
+> **Exam check:** **50 MHz** = lowest MPE; **100% → 50% duty cycle** = allowable power density **× 2**; **non-ionizing** = cannot alter cell chemistry/DNA; **station licensee** is responsible and must **re-evaluate** after any TX or antenna change.
+
+@ FCC · radiofrequency exposure limits | https://www.ecfr.gov/current/title-47/section-1.1310

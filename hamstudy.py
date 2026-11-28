@@ -1,6 +1,7 @@
 """Native desktop reader and practice sessions for HamStudy."""
 
 import json
+import os
 import random
 import re
 import tkinter as tk
@@ -10,7 +11,7 @@ from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from lessons import BASE_PDF, LESSONS, PASS_RULE, POOL, SECTIONS
+from lessons import BASE_PDF, LESSONS, PASS_RULE, POOL, SECTIONS, SOURCE_TITLES
 
 PAPER = "#fbfaf5"
 INK = "#182f31"
@@ -24,6 +25,32 @@ WHITE = "#ffffff"
 DATA = Path(__file__).resolve().parent / "data"
 LETTERS = "ABCD"
 REVISED = {"T1C01", "T5A05", "T7A09", "T0A10"}
+
+BOOK_URL = "https://www.kb6nu.com/wp-content/uploads/2026/09/2026-no-nonsense-tech-study-guide-v2-pdf.pdf"
+# Printed pages in Dan Romanchik's September 2026 revision. PDF pages include five front pages.
+BOOK_PAGES = {
+    "T1A": 116, "T1B": 118, "T1C": 120, "T1D": 123, "T1E": 126, "T1F": 129,
+    "T2A": 98, "T2B": 98, "T2C": 106, "T3A": 43, "T3B": 40, "T3C": 44,
+    "T4A": 91, "T4B": 94, "T5A": 4, "T5B": 16, "T5C": 14, "T5D": 11,
+    "T6A": 21, "T6B": 27, "T6C": 31, "T6D": 37, "T7A": 82, "T7B": 85,
+    "T7C": 61, "T7D": 88, "T8A": 65, "T8B": 110, "T8C": 113, "T8D": 70,
+    "T9A": 52, "T9B": 57, "T0A": 73, "T0B": 76, "T0C": 79,
+}
+
+
+def textbook_url(printed_page=1):
+    folder = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
+    copy = folder / "hamstudy" / "2026-no-nonsense-tech-study-guide-v2.pdf"
+    url = copy.as_uri() if copy.is_file() else BOOK_URL
+    return f"{url}#page={printed_page + 5}"
+
+
+def load_chapters():
+    chapters = {}
+    for block in (DATA / "guide.txt").read_text(encoding="utf-8").split("\n# "):
+        group, content = block.removeprefix("# ").split("\n", 1)
+        chapters[group] = [line for line in content.splitlines() if line]
+    return chapters
 
 
 def load_groups():
@@ -69,7 +96,7 @@ class Document(tk.Frame):
     def __init__(self, parent):
         super().__init__(parent, bg=PAPER)
         self.text = tk.Text(self, wrap="word", bg=PAPER, fg=INK, relief="flat",
-                            highlightthickness=0, padx=24, pady=14, cursor="arrow",
+                            highlightthickness=0, padx=34, pady=18, cursor="arrow",
                             width=1, height=1, borderwidth=0, spacing3=5)
         scroll = ttk.Scrollbar(self, command=self.text.yview)
         self.text.configure(yscrollcommand=scroll.set)
@@ -77,8 +104,17 @@ class Document(tk.Frame):
         self.text.pack(fill="both", expand=True)
         for tag, style in {
             "title": dict(font="Heading", spacing3=12),
-            "section": dict(font="Subheading", spacing1=12, spacing3=8),
-            "body": dict(font="Reading", spacing2=4, spacing3=12),
+            "section": dict(font="Subheading", foreground=TEAL, spacing1=18, spacing3=7),
+            "body": dict(font="Reading", spacing2=5, spacing3=11, rmargin=24),
+            "bold": dict(font="ReadingBold"),
+            "bullet": dict(font="Reading", lmargin1=16, lmargin2=32, rmargin=24,
+                           spacing2=4, spacing3=6),
+            "tip": dict(font="Reading", foreground=INK, background="#f1efe2",
+                        lmargin1=14, lmargin2=14, rmargin=24, spacing1=8,
+                        spacing2=4, spacing3=10),
+            "equation": dict(font="Reading", foreground=INK, background=PALE,
+                             lmargin1=14, lmargin2=14, rmargin=24, spacing1=8,
+                             spacing2=4, spacing3=10),
             "meta": dict(font="SmallBold", foreground=MUTED, spacing3=6),
             "good": dict(font="SmallBold", foreground=TEAL),
             "bad": dict(font="SmallBold", foreground="#933c23"),
@@ -86,6 +122,7 @@ class Document(tk.Frame):
             "wrong_mark": dict(font="Reading", foreground="#933c23"),
         }.items():
             self.text.tag_configure(tag, **style)
+        self.text.tag_raise("bold")
         self.images = []
         self.controls = []
 
@@ -98,6 +135,35 @@ class Document(tk.Frame):
 
     def line(self, value, tag="body"):
         self.text.insert("end", value + "\n", tag)
+
+    def rich_line(self, value, tag="body"):
+        parts = re.split(r"(\*\*[^*]+\*\*)", value)
+        for part in parts:
+            if not part:
+                continue
+            if part.startswith("**") and part.endswith("**"):
+                self.text.insert("end", part[2:-2], (tag, "bold"))
+            else:
+                self.text.insert("end", part, (tag,))
+        self.text.insert("end", "\n", (tag,))
+
+    def render_lines(self, lines):
+        for line in lines:
+            if not line:
+                continue
+            if line.startswith("## "):
+                self.line(line[3:], "section")
+            elif line.startswith("= "):
+                self.rich_line(line[2:], "equation")
+            elif line.startswith("- "):
+                self.rich_line("•  " + line[2:], "bullet")
+            elif line.startswith("> "):
+                self.rich_line(line[2:], "tip")
+            elif line.startswith("@ "):
+                label, url = line[2:].split(" | ", 1)
+                self.link(label, url)
+            else:
+                self.rich_line(line, "body")
 
     def embed(self, widget):
         self.controls.append(widget)
@@ -133,9 +199,10 @@ def setup_fonts(root):
             break
     # Keep named fonts alive for as long as the Tk interpreter uses them.
     root.study_fonts = [
-        font.Font(name="Heading", family=serif, size=25, weight="bold"),
+        font.Font(name="Heading", family=serif, size=22, weight="bold"),
         font.Font(name="Subheading", family=sans, size=13, weight="bold"),
-        font.Font(name="Reading", family=serif, size=15),
+        font.Font(name="Reading", family=serif, size=14),
+        font.Font(name="ReadingBold", family=serif, size=14, weight="bold"),
         font.Font(name="SmallBold", family=sans, size=10, weight="bold"),
         font.Font(name="LinkFont", family=sans, size=10, underline=True),
     ]
@@ -149,6 +216,8 @@ class Library:
         root.configure(bg=PAPER)
         setup_fonts(root)
         self.groups = load_groups()
+        self.chapters = load_chapters()
+        self.textbook_pages = json.loads((DATA / "textbook-pages.json").read_text(encoding="utf-8"))
 
         header = tk.Frame(root, bg=INK, padx=20, pady=12)
         header.pack(fill="x")
@@ -175,6 +244,8 @@ class Library:
             self.section_list.insert("", "end", iid=code, text=f"{code}   {label}")
         self.section_list.pack(fill="both", expand=True)
         self.section_list.bind("<<TreeviewSelect>>", self.select_section)
+        button(rail, "Full Technician textbook  ↗",
+               lambda: webbrowser.open(textbook_url())).pack(fill="x", pady=(0, 6))
         button(rail, "Official question pool  ↗", lambda: webbrowser.open(POOL)).pack(fill="x")
 
         pane = tk.Frame(root, bg=PAPER)
@@ -217,21 +288,34 @@ class Library:
         self.scope_box.configure(values=[f"Lesson {group}", f"Section {section}"])
         self.scope_box.current(0)
         self.set_length()
+        self.read_lesson(in_depth=False)
+
+    def read_lesson(self, in_depth):
+        group = self.group
         title, body, sources = LESSONS[group]
+        opening, *chapter = self.chapters[group]
         doc = self.doc
         doc.clear()
-        doc.line(f"{group}    /    {SECTIONS[section]}", "meta")
+        doc.line(f"{group}    /    {SECTIONS[group[:2]]}", "meta")
         doc.line(title, "title")
-        doc.line(body)
-        doc.line("References", "section")
+        if in_depth:
+            doc.embed(button(doc.text, "← Essentials", lambda: self.read_lesson(False)))
+            doc.render_lines([opening, *chapter])
+        else:
+            doc.rich_line(opening)
+            doc.render_lines(body.splitlines())
+            doc.embed(button(doc.text, "Read in depth  →", lambda: self.read_lesson(True),
+                             primary=True))
+        doc.line("Sources and further reading", "section")
+        page = BOOK_PAGES[group]
+        doc.link(f"KB6NU · Technician study guide, p. {page}", textbook_url(page))
         doc.link(f"NCVEC · {group} question pool", pool_page(self.groups[group][0]))
         for url in sources:
-            host = urlsplit(url).hostname.removeprefix("www.")
-            topic = urlsplit(url).path.rsplit("/", 1)[-1]
-            if host == "openstax.org":
-                label = "OpenStax · " + topic.replace("-", " ")
-            else:
-                label = host + " · " + group + " reference"
+            label = SOURCE_TITLES.get(url)
+            if label is None:
+                address = urlsplit(url)
+                topic = address.path.rsplit("/", 1)[-1].replace("-", " ")
+                label = f"{address.hostname} · {topic}"
             doc.link(label, url)
         if group in {"T6A", "T6C", "T6D"}:
             doc.line("Schematic figures", "section")
@@ -398,9 +482,12 @@ class Attempt:
                 item = tk.Radiobutton(doc.text, text=f"{letter}.   {option}", value=letter,
                                       variable=self.choice, command=self.choose, bg=PAPER, fg=INK,
                                       activebackground=PALE, selectcolor=WHITE, anchor="w",
-                                      justify="left", wraplength=510, padx=8, pady=5)
+                                      justify="left", wraplength=640, padx=8, pady=6,
+                                      font="Reading")
                 doc.embed(item)
         if self.graded:
+            page = self.library.textbook_pages[q["id"]]
+            doc.link(f"Read the explanation · KB6NU, p. {page}", textbook_url(page))
             doc.link("NCVEC · official answer key", pool_page(q))
             if q["id"] in REVISED:
                 doc.link("NCVEC · revised wording", POOL)

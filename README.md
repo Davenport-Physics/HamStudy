@@ -1,12 +1,14 @@
 # HamStudy
 
-Open **HamStudy** from the Applications menu. Select a study section on the left, then a lesson tab such as **T3A**. Use the references beneath the reading to open the original sources. Schematic questions display their figures inline.
+Open **HamStudy** from the Applications menu. Select a study section on the left, then a lesson tab such as **T3A**. Each of the 35 lessons opens with the essentials. Choose **Read in depth** for the physical model or operating rule, worked examples, and further reading. The equations state their variables and assumptions. For a physics-first route, start with T5A–T5D (circuits and units), then T3B (waves), T9A–T9B (antennas and feed lines), and T7C (measurements). Schematic questions display their figures inline.
 
 To practice what you read, choose **Lesson** or **Section** at the bottom, set the question count, and select **Start quiz**. Select **Practice exam** for a full exam. Use **Previous** to revisit an answer. **Submit for grading** shows the score and opens the answer review. Each review includes the official key and a shortcut to the matching lesson.
 
 During a practice exam, **Skip question** leaves the current question unanswered and moves on. At the end, the exam summary lets you revisit skipped questions before submitting. Each answer you leave blank earns zero points and appears as **Skipped** in the results.
 
-Lessons, questions, figures, and grading work offline. External references open in your web browser. Attempts last for the current session.
+**Full Technician textbook** opens Dan Romanchik’s *No Nonsense Technician Class License Study Guide*, revision 2.0, for July 2026 through June 2030. The book link in each lesson opens the corresponding topic. After grading, **Read the explanation** opens the printed page covering that particular question. The printed page is also shown for PDF viewers that open at the cover. [Author’s guide and download](https://www.kb6nu.com/study-guides/)
+
+The in-app study guide, questions, schematics and grading work offline. This installation also has a personal offline copy of the author’s PDF. On other installations the textbook links open the author’s PDF online. To use a personal download offline on Linux, save the same revision as `hamstudy/2026-no-nonsense-tech-study-guide-v2.pdf` under `$XDG_DATA_HOME` (normally `~/.local/share`). External references open in your browser. Attempts last for the current session.
 
 The application entry point is `hamstudy.py`. It runs with uv and Python 3.10 or later with Tk support.
 
