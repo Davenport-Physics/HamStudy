@@ -1,0 +1,19 @@
+# HamStudy
+
+Open **HamStudy** from the Applications menu. Select a study section on the left, then a lesson tab such as **T3A**. Use the references beneath the reading to open the original sources. Schematic questions display their figures inline.
+
+To practice what you read, choose **Lesson** or **Section** at the bottom, set the question count, and select **Start quiz**. Select **Practice exam** for a full exam. Use **Previous** to revisit an answer. **Submit for grading** shows the score and opens the answer review. Each review includes the official key and a shortcut to the matching lesson.
+
+During a practice exam, **Skip question** leaves the current question unanswered and moves on. At the end, the exam summary lets you revisit skipped questions before submitting. Each answer you leave blank earns zero points and appears as **Skipped** in the results.
+
+Lessons, questions, figures, and grading work offline. External references open in your web browser. Attempts last for the current session.
+
+The application entry point is `hamstudy.py`. It runs with uv and Python 3.10 or later with Tk support.
+
+## Exam and sources
+
+The practice exam draws one question from each of the 35 NCVEC groups. Passing requires 26 correct answers. The app preserves the published choice order and answer key. [NCVEC syllabus and pool](https://ncvec.org/index.php/2026-2030-technician-question-pool) · [47 CFR § 97.503](https://www.ecfr.gov/current/title-47/section-97.503)
+
+The bundled public-domain pool covers July 1, 2026 through June 30, 2030. The 409 questions and keys were extracted from the December 18, 2025 release. The four stem corrections of February 19, 2026 were applied to T1C01, T5A05, T7A09, and T0A10. The answer source links point to the original PDF page, with an additional errata link for those four questions. ARRL listed no withdrawn Technician questions when checked on November 27, 2026. This is a bundled snapshot. [Original NCVEC PDF](https://ncvec.org/downloads/TECH_2026/2026-2030%20Technician%20Pool%20and%20Syllabus%20Public%20Release%20Dec%2018%202025.pdf) · [Revision notice](https://www.arrl.org/news/ncvec-question-pool-committee-issues-revision-to-2026-2030-technician-pool) · [Withdrawn questions](https://www.arrl.org/withdrawn-questions)
+
+The three local schematic images are rendered from the NCVEC figure booklet. Each of the 35 introductory lessons links to its pool group and supplies additional references for the physical models and worked examples. [Official figures](https://ncvec.org/downloads/TECH_2026/2026-2030%20Technician%20Pool%203%20Diagrams.pdf)
