@@ -47,13 +47,14 @@ def ensure_qt_python():
 
 ensure_qt_python()
 
-from PySide6.QtCore import Qt, QTimer  # noqa: E402
-from PySide6.QtGui import QFont, QFontDatabase, QKeySequence, QPixmap, QShortcut  # noqa: E402
+from PySide6.QtCore import QPoint, Qt, QTimer  # noqa: E402
+from PySide6.QtGui import QColor, QFont, QFontDatabase, QKeySequence, QPixmap, QShortcut  # noqa: E402
 from PySide6.QtWidgets import (  # noqa: E402
     QApplication,
     QButtonGroup,
     QComboBox,
     QFrame,
+    QGraphicsDropShadowEffect,
     QHBoxLayout,
     QLabel,
     QListWidget,
@@ -82,6 +83,11 @@ from agent_context import (  # noqa: E402
     resolve_agent_binary,
     summary_context,
     write_context,
+)
+from history_notes import (  # noqa: E402
+    NOTES_BY_ID,
+    ContextNote,
+    annotate_inline_html,
 )
 from lessons import BASE_PDF, LESSONS, PASS_RULE, POOL, SECTIONS, SOURCE_TITLES  # noqa: E402
 from qt_terminal import TERM_BAR_BG, TERM_BG, TERM_FG, TerminalPane  # noqa: E402
@@ -155,22 +161,6 @@ def pick_font_family(candidates: tuple[str, ...], fallback: str) -> str:
         if name in available:
             return name
     return fallback
-
-
-def format_inline_html(text: str) -> str:
-    """Convert **bold** and *italic* inline markers to safe HTML."""
-    parts = re.split(r"(\*\*[^*]+\*\*|\*[^*\n]+\*)", text)
-    out = []
-    for part in parts:
-        if not part:
-            continue
-        if part.startswith("**") and part.endswith("**"):
-            out.append(f"<b>{html.escape(part[2:-2])}</b>")
-        elif part.startswith("*") and part.endswith("*") and len(part) > 2:
-            out.append(f"<i>{html.escape(part[1:-1])}</i>")
-        else:
-            out.append(html.escape(part))
-    return "".join(out)
 
 
 def make_button(label: str, callback, *, primary: bool = False, obj_name: str | None = None):
@@ -458,6 +448,45 @@ QSplitter::handle {{
 QSplitter::handle:hover {{
     background-color: {TEAL};
 }}
+
+QFrame#ContextPopover {{
+    background-color: {WHITE};
+    border: 1px solid #b6cbc1;
+    border-left: 4px solid {TEAL};
+    border-radius: 8px;
+}}
+
+QLabel#PopoverTitle {{
+    font-family: "{sans}", sans-serif;
+    font-size: 11pt;
+    font-weight: 700;
+    color: {INK};
+}}
+
+QLabel#PopoverSubtitle {{
+    font-family: "{sans}", sans-serif;
+    font-size: 9.2pt;
+    font-weight: 600;
+    color: {TEAL};
+}}
+
+QLabel#PopoverBody {{
+    font-family: "{serif}", serif;
+    font-size: 10.5pt;
+    color: {INK};
+}}
+
+QFrame#PopoverDetails {{
+    background-color: #f4f7f5;
+    border: 1px solid #d7e3dd;
+    border-radius: 6px;
+}}
+
+QLabel#PopoverDetailText {{
+    font-family: "{sans}", sans-serif;
+    font-size: 9.2pt;
+    color: {INK};
+}}
 """
 
 
@@ -510,16 +539,203 @@ class ChoiceCard(QFrame):
         super().mousePressEvent(event)
 
 
+class RichLabel(QLabel):
+    """Selectable rich-text label that reports hover positions on inline history terms."""
+
+    def __init__(self, on_note_hover=None, parent=None):
+        super().__init__(parent)
+        self._on_note_hover = on_note_hover
+        self._last_pos = QPoint(0, 0)
+        self._active_note: str | None = None
+        self.setMouseTracking(True)
+        self.setOpenExternalLinks(False)
+        self.linkHovered.connect(self._handle_link_hovered)
+        self.linkActivated.connect(self._handle_link_activated)
+
+    def mouseMoveEvent(self, event):
+        self._last_pos = event.position().toPoint()
+        super().mouseMoveEvent(event)
+
+    def leaveEvent(self, event):
+        if self._active_note is not None:
+            self._active_note = None
+            if self._on_note_hover is not None:
+                self._on_note_hover(None, self, self._last_pos)
+        super().leaveEvent(event)
+
+    def _handle_link_hovered(self, href: str):
+        if href.startswith("note:"):
+            note_id = href[5:]
+            self._active_note = note_id
+            if self._on_note_hover is not None:
+                self._on_note_hover(note_id, self, self._last_pos)
+        else:
+            if self._active_note is not None:
+                self._active_note = None
+                if self._on_note_hover is not None:
+                    self._on_note_hover(None, self, self._last_pos)
+
+    def _handle_link_activated(self, href: str):
+        if href.startswith("note:"):
+            note_id = href[5:]
+            self._active_note = note_id
+            if self._on_note_hover is not None:
+                self._on_note_hover(note_id, self, self._last_pos)
+        elif href.startswith(("http://", "https://", "file://")):
+            webbrowser.open(href)
+
+
+class ContextPopover(QFrame):
+    """Wayland-safe floating in-window hover card for verified term history and sources."""
+
+    def __init__(self, parent: QWidget):
+        super().__init__(parent)
+        self.setObjectName("ContextPopover")
+        self.setMaximumWidth(460)
+        self.setMinimumWidth(310)
+        self.hide()
+
+        shadow = QGraphicsDropShadowEffect(self)
+        shadow.setBlurRadius(22)
+        shadow.setOffset(0, 5)
+        shadow.setColor(QColor(24, 47, 49, 55))
+        self.setGraphicsEffect(shadow)
+
+        self._current_note_id: str | None = None
+        self._hide_timer = QTimer(self)
+        self._hide_timer.setSingleShot(True)
+        self._hide_timer.setInterval(260)
+        self._hide_timer.timeout.connect(self.hide_now)
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(14, 12, 14, 12)
+        layout.setSpacing(6)
+
+        self.title_lbl = QLabel()
+        self.title_lbl.setObjectName("PopoverTitle")
+        self.title_lbl.setWordWrap(True)
+        layout.addWidget(self.title_lbl)
+
+        self.subtitle_lbl = QLabel()
+        self.subtitle_lbl.setObjectName("PopoverSubtitle")
+        self.subtitle_lbl.setWordWrap(True)
+        layout.addWidget(self.subtitle_lbl)
+
+        self.body_lbl = QLabel()
+        self.body_lbl.setObjectName("PopoverBody")
+        self.body_lbl.setWordWrap(True)
+        self.body_lbl.setTextFormat(Qt.TextFormat.RichText)
+        self.body_lbl.setTextInteractionFlags(
+            Qt.TextInteractionFlag.TextSelectableByMouse
+            | Qt.TextInteractionFlag.TextSelectableByKeyboard
+        )
+        layout.addWidget(self.body_lbl)
+
+        self.details_card = QFrame()
+        self.details_card.setObjectName("PopoverDetails")
+        d_layout = QVBoxLayout(self.details_card)
+        d_layout.setContentsMargins(10, 8, 10, 8)
+        d_layout.setSpacing(4)
+        self.details_lbl = QLabel()
+        self.details_lbl.setObjectName("PopoverDetailText")
+        self.details_lbl.setWordWrap(True)
+        self.details_lbl.setTextFormat(Qt.TextFormat.RichText)
+        self.details_lbl.setTextInteractionFlags(
+            Qt.TextInteractionFlag.TextSelectableByMouse
+            | Qt.TextInteractionFlag.TextSelectableByKeyboard
+        )
+        d_layout.addWidget(self.details_lbl)
+        self.details_card.hide()
+        layout.addWidget(self.details_card)
+
+        self.sources_box = QVBoxLayout()
+        self.sources_box.setContentsMargins(0, 4, 0, 0)
+        self.sources_box.setSpacing(2)
+        layout.addLayout(self.sources_box)
+
+    def show_note(self, note: ContextNote, anchor: QWidget, local_pos: QPoint):
+        self._hide_timer.stop()
+        if self._current_note_id != note.id:
+            self._current_note_id = note.id
+            self.title_lbl.setText(note.title)
+            self.subtitle_lbl.setText(note.subtitle)
+            self.body_lbl.setText(
+                f'<div style="line-height: 148%;">{html.escape(note.explanation)}</div>'
+            )
+            if note.details:
+                items = "".join(
+                    f'<div style="margin: 2px 0; line-height: 142%;">'
+                    f'<span style="color:{TEAL}; font-weight:700;">•</span>  '
+                    f'{html.escape(line)}</div>'
+                    for line in note.details
+                )
+                self.details_lbl.setText(items)
+                self.details_card.show()
+            else:
+                self.details_card.hide()
+            while self.sources_box.count():
+                item = self.sources_box.takeAt(0)
+                widget = item.widget()
+                if widget is not None:
+                    widget.hide()
+                    widget.setParent(None)
+                    widget.deleteLater()
+            for label, url in note.sources:
+                btn = make_button(
+                    f"{label}  ↗", lambda u=url: webbrowser.open(u), obj_name="LinkBtn"
+                )
+                btn.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
+                self.sources_box.addWidget(btn)
+
+        self.adjustSize()
+        parent = self.parentWidget()
+        if parent is not None:
+            pt = anchor.mapTo(parent, local_pos)
+            max_w = min(460, max(310, parent.width() - 24))
+            w = min(max_w, max(310, self.sizeHint().width()))
+            self.setFixedWidth(w)
+            self.adjustSize()
+            h = self.sizeHint().height()
+            margin = 12
+            x = max(margin, min(pt.x() - 18, parent.width() - w - margin))
+            y = pt.y() + 18
+            if y + h > parent.height() - margin:
+                y = max(margin, pt.y() - h - 14)
+            y = max(margin, min(y, parent.height() - h - margin))
+            self.move(x, y)
+        self.show()
+        self.raise_()
+
+    def schedule_hide(self):
+        self._hide_timer.start()
+
+    def hide_now(self):
+        self._hide_timer.stop()
+        self._current_note_id = None
+        self.hide()
+
+    def enterEvent(self, event):
+        self._hide_timer.stop()
+        super().enterEvent(event)
+
+    def leaveEvent(self, event):
+        self.schedule_hide()
+        super().leaveEvent(event)
+
+
 class Document(QScrollArea):
     """Scrollable, reflowing editorial document with selectable text, controls, and figures."""
 
-    def __init__(self, sans: str, serif: str):
+    def __init__(self, sans: str, serif: str, on_note_hover=None):
         super().__init__()
         self.setObjectName("DocScroll")
         self.setWidgetResizable(True)
         self.setFrameShape(QFrame.Shape.NoFrame)
         self.sans = sans
         self.serif = serif
+        self._on_note_hover = on_note_hover
+        self._linked_ids: set[str] | None = None
+        self._section_code = ""
 
         self.canvas = QWidget()
         self.canvas.setObjectName("DocCanvas")
@@ -529,7 +745,9 @@ class Document(QScrollArea):
         self.layout.addStretch(1)
         self.setWidget(self.canvas)
 
-    def clear(self):
+    def clear(self, *, section_code: str = "", enable_notes: bool = False):
+        self._section_code = section_code
+        self._linked_ids = set() if enable_notes else None
         while self.layout.count():
             item = self.layout.takeAt(0)
             widget = item.widget()
@@ -559,12 +777,15 @@ class Document(QScrollArea):
         top_pad: int = 0,
         bottom_pad: int = 0,
     ) -> QLabel:
-        lbl = QLabel()
+        lbl = RichLabel(self._on_note_hover) if rich else QLabel()
         lbl.setWordWrap(True)
-        lbl.setTextInteractionFlags(
+        flags = (
             Qt.TextInteractionFlag.TextSelectableByMouse
             | Qt.TextInteractionFlag.TextSelectableByKeyboard
         )
+        if rich:
+            flags |= Qt.TextInteractionFlag.LinksAccessibleByMouse
+        lbl.setTextInteractionFlags(flags)
         font = QFont(family)
         font.setPointSizeF(size)
         font.setBold(bold)
@@ -583,15 +804,31 @@ class Document(QScrollArea):
 
     def line(self, value: str, style: str = "body"):
         if style == "title":
+            content = annotate_inline_html(
+                value, linked_ids=self._linked_ids, section_code=self._section_code
+            )
             self._add(
                 self._make_label(
-                    value, family=self.serif, size=21, bold=True, bottom_pad=4
+                    content, family=self.serif, size=21, bold=True, rich=True, bottom_pad=4
                 )
             )
         elif style == "section":
+            content = annotate_inline_html(
+                value,
+                linked_ids=self._linked_ids,
+                section_code=self._section_code,
+                text_color=TEAL,
+            )
             self._add(
                 self._make_label(
-                    value, family=self.sans, size=13, color=TEAL, bold=True, top_pad=12, bottom_pad=2
+                    content,
+                    family=self.sans,
+                    size=13,
+                    color=TEAL,
+                    bold=True,
+                    rich=True,
+                    top_pad=12,
+                    bottom_pad=2,
                 )
             )
         elif style == "meta":
@@ -609,14 +846,17 @@ class Document(QScrollArea):
                 self._make_label(value, family=self.sans, size=10.5, color="#933c23", bold=True)
             )
         else:
+            content = annotate_inline_html(
+                value, linked_ids=self._linked_ids, section_code=self._section_code
+            )
             self._add(
-                self._make_label(
-                    html.escape(value), family=self.serif, size=13.5, rich=True
-                )
+                self._make_label(content, family=self.serif, size=13.5, rich=True)
             )
 
     def rich_line(self, value: str, style: str = "body"):
-        inner = format_inline_html(value)
+        inner = annotate_inline_html(
+            value, linked_ids=self._linked_ids, section_code=self._section_code
+        )
         if style == "bullet":
             row = QWidget()
             row_layout = QHBoxLayout(row)
@@ -650,10 +890,16 @@ class Document(QScrollArea):
             f'<span style="font-family:\'{self.sans}\'; font-weight:700; color:{marker_color};">'
             f"{html.escape(marker)}</span>"
         )
-        rest_html = html.escape(f"  {option}{suffix}")
+        option_html = annotate_inline_html(
+            option, linked_ids=self._linked_ids, section_code=self._section_code
+        )
+        suffix_html = html.escape(suffix)
         self._add(
             self._make_label(
-                marker_html + rest_html, family=self.serif, size=13.5, rich=True
+                f"{marker_html}  {option_html}{suffix_html}",
+                family=self.serif,
+                size=13.5,
+                rich=True,
             )
         )
 
@@ -794,6 +1040,8 @@ class HamStudyWindow(QMainWindow):
         self.splitter.setChildrenCollapsible(False)
         root_layout.addWidget(self.splitter, 1)
 
+        self.popover = ContextPopover(self)
+
         self.stack = QStackedWidget()
         self.library_page = self._build_library_page()
         self.attempt_page = self._build_attempt_page()
@@ -813,7 +1061,24 @@ class HamStudyWindow(QMainWindow):
         shortcut.setContext(Qt.ShortcutContext.ApplicationShortcut)
         shortcut.activated.connect(lambda: self.term_toggle.setChecked(not self.term_toggle.isChecked()))
 
+        esc_shortcut = QShortcut(QKeySequence(Qt.Key.Key_Escape), self)
+        esc_shortcut.setContext(Qt.ShortcutContext.WindowShortcut)
+        esc_shortcut.activated.connect(self.popover.hide_now)
+
         self.show_group(self.group)
+
+    def _on_note_hover(self, note_id: str | None, anchor: QWidget, local_pos: QPoint):
+        if note_id is None:
+            self.popover.schedule_hide()
+            return
+        note = NOTES_BY_ID.get(note_id)
+        if note is not None:
+            self.popover.show_note(note, anchor, local_pos)
+
+    def resizeEvent(self, event):
+        if hasattr(self, "popover"):
+            self.popover.hide_now()
+        super().resizeEvent(event)
 
     def _build_library_page(self) -> QWidget:
         page = QWidget()
@@ -868,7 +1133,8 @@ class HamStudyWindow(QMainWindow):
         self.tabs_layout.addStretch(1)
         pane_layout.addWidget(tabs_container)
 
-        self.library_doc = Document(self.sans, self.serif)
+        self.library_doc = Document(self.sans, self.serif, on_note_hover=self._on_note_hover)
+        self.library_doc.verticalScrollBar().valueChanged.connect(lambda _v: self.popover.hide_now())
         pane_layout.addWidget(self.library_doc, 1)
 
         footer = QWidget()
@@ -919,7 +1185,8 @@ class HamStudyWindow(QMainWindow):
         bar_layout.addWidget(self.attempt_status_lbl)
         layout.addWidget(bar)
 
-        self.attempt_doc = Document(self.sans, self.serif)
+        self.attempt_doc = Document(self.sans, self.serif, on_note_hover=self._on_note_hover)
+        self.attempt_doc.verticalScrollBar().valueChanged.connect(lambda _v: self.popover.hide_now())
         layout.addWidget(self.attempt_doc, 1)
 
         nav_container = QWidget()
@@ -1027,12 +1294,13 @@ class HamStudyWindow(QMainWindow):
         self.count_spin.setValue(min(maximum, 10))
 
     def read_lesson(self, in_depth: bool):
+        self.popover.hide_now()
         self.in_depth = in_depth
         group = self.group
         title, body, sources = LESSONS[group]
         opening, *chapter = self.chapters[group]
         doc = self.library_doc
-        doc.clear()
+        doc.clear(section_code=group[:2], enable_notes=True)
         doc.line(f"{group}    /    {SECTIONS[group[:2]]}", "meta")
         doc.line(title, "title")
 
@@ -1190,13 +1458,14 @@ class HamStudyWindow(QMainWindow):
         self._show_attempt_question()
 
     def _show_exam_summary(self):
+        self.popover.hide_now()
         st = self.attempt_state
         self._clear_attempt_nav()
         skipped = [i for i, ans in enumerate(st["answers"]) if not ans]
         self.attempt_status_lbl.setText("Before grading")
 
         doc = self.attempt_doc
-        doc.clear()
+        doc.clear(enable_notes=False)
         doc.line("Exam summary", "title")
         doc.line(f"{len(st['questions']) - len(skipped)} of {len(st['questions'])} answered", "section")
         if skipped:
@@ -1247,6 +1516,7 @@ class HamStudyWindow(QMainWindow):
         )
 
     def _show_attempt_question(self):
+        self.popover.hide_now()
         st = self.attempt_state
         self._clear_attempt_nav()
         q = st["questions"][st["index"]]
@@ -1255,7 +1525,7 @@ class HamStudyWindow(QMainWindow):
         current_ans = st["answers"][st["index"]]
 
         doc = self.attempt_doc
-        doc.clear()
+        doc.clear(section_code=q["id"][:2], enable_notes=graded)
 
         if graded:
             score = n - len(st["missed"])
