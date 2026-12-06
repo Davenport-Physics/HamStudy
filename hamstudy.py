@@ -24,6 +24,7 @@ WHITE = "#ffffff"
 
 DATA = Path(__file__).resolve().parent / "data"
 LETTERS = "ABCD"
+GALLERY_SECTION = "T6"
 REVISED = {"T1C01", "T5A05", "T7A09", "T0A10"}
 
 BOOK_URL = "https://www.kb6nu.com/wp-content/uploads/2026/09/2026-no-nonsense-tech-study-guide-v2-pdf.pdf"
@@ -62,6 +63,15 @@ def load_groups():
 
 def pool_page(question):
     return f"{BASE_PDF}#page={question['page']}"
+
+
+def load_gallery():
+    """Component families for the T6 gallery: photo, working principle and video per part."""
+    return json.loads((DATA / "components.json").read_text(encoding="utf-8"))
+
+
+def video_url(video):
+    return f"https://www.youtube.com/watch?v={video['id']}"
 
 
 def make_exam(groups):
@@ -120,15 +130,23 @@ class Document(tk.Frame):
             "bad": dict(font="SmallBold", foreground="#933c23"),
             "right_mark": dict(font="Reading", foreground=TEAL),
             "wrong_mark": dict(font="Reading", foreground="#933c23"),
+            "row": dict(spacing3=10),
+            "watch": dict(font="LinkFont", foreground=TEAL, rmargin=24, spacing1=2, spacing3=4),
+            "credit": dict(font="Credit", foreground=MUTED, rmargin=24, spacing3=14),
         }.items():
             self.text.tag_configure(tag, **style)
         self.text.tag_raise("bold")
         self.images = []
         self.controls = []
+        self.hotspots = []
 
     def clear(self):
         self.text.configure(state="normal")
         self.text.delete("1.0", "end")
+        for tag in self.hotspots:
+            self.text.tag_delete(tag)
+        self.hotspots.clear()
+        self.text.configure(cursor="arrow")
         self.controls.clear()
         self.images.clear()
         self.text.yview_moveto(0)
@@ -170,6 +188,40 @@ class Document(tk.Frame):
         self.text.window_create("end", window=widget)
         self.text.insert("end", "\n")
 
+    def button_row(self, buttons):
+        """Buttons side by side, wrapping onto further lines like words."""
+        start = self.text.index("end-1c")
+        for widget in buttons:
+            self.controls.append(widget)
+            self.text.window_create("end", window=widget, padx=2, pady=2)
+        self.text.insert("end", "\n")
+        self.text.tag_add("row", start, "end-1c")
+
+    def hotspot(self, start, action):
+        """Make everything inserted since index `start` open `action` when clicked."""
+        tag = f"hotspot{len(self.hotspots)}"
+        self.hotspots.append(tag)
+        self.text.tag_add(tag, start, "end-1c")
+        self.text.tag_bind(tag, "<Button-1>", lambda _: action())
+        self.text.tag_bind(tag, "<Enter>", lambda _: self.text.configure(cursor="hand2"))
+        self.text.tag_bind(tag, "<Leave>", lambda _: self.text.configure(cursor="arrow"))
+
+    def photo(self, path, action):
+        """An inline photograph that runs `action` when clicked."""
+        image = tk.PhotoImage(file=str(path))
+        self.images.append(image)
+        start = self.text.index("end-1c")
+        self.text.image_create("end", image=image, pady=4)
+        self.hotspot(start, action)
+        self.text.insert("end", "\n")
+
+    def text_link(self, value, url, tag):
+        """A link drawn as text, so a long title wraps instead of running off the page."""
+        start = self.text.index("end-1c")
+        self.text.insert("end", value + "  ↗", tag)
+        self.hotspot(start, lambda: webbrowser.open(url))
+        self.text.insert("end", "\n", tag)
+
     def link(self, title, url):
         link = tk.Button(self.text, text=title + "  ↗", command=lambda: webbrowser.open(url),
                          relief="flat", anchor="w", cursor="hand2", fg=TEAL, bg=PAPER,
@@ -205,6 +257,7 @@ def setup_fonts(root):
         font.Font(name="ReadingBold", family=serif, size=14, weight="bold"),
         font.Font(name="SmallBold", family=sans, size=10, weight="bold"),
         font.Font(name="LinkFont", family=sans, size=10, underline=True),
+        font.Font(name="Credit", family=sans, size=9),
     ]
 
 
@@ -217,6 +270,8 @@ class Library:
         setup_fonts(root)
         self.groups = load_groups()
         self.chapters = load_chapters()
+        self.gallery = load_gallery()
+        self.family = 0
         self.textbook_pages = json.loads((DATA / "textbook-pages.json").read_text(encoding="utf-8"))
 
         header = tk.Frame(root, bg=INK, padx=20, pady=12)
@@ -273,7 +328,8 @@ class Library:
             if code != self.group[:2]:
                 self.show_group(next(g for g in self.groups if g.startswith(code)))
 
-    def show_group(self, group):
+    def set_group(self, group, gallery=False):
+        """Point the section rail, lesson tabs and quiz scope at one lesson group."""
         self.group = group
         section = group[:2]
         self.section_list.selection_set(section)
@@ -284,11 +340,63 @@ class Library:
         for code in self.groups:
             if code.startswith(section):
                 button(self.tabs, code, lambda g=code: self.show_group(g),
-                       primary=code == group).pack(side="left", padx=(0, 4))
+                       primary=code == group and not gallery).pack(side="left", padx=(0, 4))
+        if section == GALLERY_SECTION:
+            button(self.tabs, "Component gallery", self.open_gallery,
+                   primary=gallery).pack(side="left", padx=(12, 0))
         self.scope_box.configure(values=[f"Lesson {group}", f"Section {section}"])
         self.scope_box.current(0)
         self.set_length()
+
+    def show_group(self, group):
+        self.set_group(group)
         self.read_lesson(in_depth=False)
+
+    def families_for(self, group):
+        return [i for i, entry in enumerate(self.gallery) if group in entry["lessons"]]
+
+    def open_gallery(self):
+        """Open the gallery where it was left, or at a family the current lesson covers."""
+        covering = self.families_for(self.group)
+        self.show_gallery(self.family if self.family in covering or not covering else covering[0])
+
+    def show_gallery(self, family):
+        """Photo, working principle and video for every part in one component family."""
+        self.family = family
+        entry = self.gallery[family]
+        lessons = entry["lessons"]
+        self.set_group(self.group if self.group in lessons else lessons[0], gallery=True)
+        doc = self.doc
+        doc.clear()
+        doc.line(f"{GALLERY_SECTION}    /    {SECTIONS[GALLERY_SECTION]}    /    Component gallery", "meta")
+        doc.line(entry["family"], "title")
+        doc.button_row(button(doc.text, other["family"], lambda i=index: self.show_gallery(i),
+                              primary=index == family)
+                       for index, other in enumerate(self.gallery))
+        doc.render_lines(entry["about"])
+        doc.line("Select a photo or its Watch link to open a video about that part.", "meta")
+        for part in entry["parts"]:
+            video, photo = part["video"], part["photo"]
+            watch = lambda v=video: webbrowser.open(video_url(v))
+            doc.line(part["name"], "section")
+            doc.photo(DATA / "components" / f"{part['id']}.png", watch)
+            doc.render_lines(part["text"])
+            doc.text_link(f"Watch  ·  {video['title']}  ·  {video['channel']}  ({video['length']})",
+                          video_url(video), "watch")
+            doc.text_link(f"Photo  ·  {photo['author']}  ·  {photo['license']}  ·  Wikimedia Commons",
+                          photo["source"], "credit")
+        doc.finish()
+
+    def gallery_links(self, group):
+        """Shortcuts from a lesson to the component families it covers."""
+        families = self.families_for(group)
+        if not families:
+            return
+        doc = self.doc
+        doc.line("See the real parts", "section")
+        doc.line("Photos, how each type works, and a video for every component in this lesson.")
+        doc.button_row(button(doc.text, self.gallery[index]["family"] + "  →",
+                              lambda i=index: self.show_gallery(i)) for index in families)
 
     def read_lesson(self, in_depth):
         group = self.group
@@ -306,6 +414,7 @@ class Library:
             doc.render_lines(body.splitlines())
             doc.embed(button(doc.text, "Read in depth  →", lambda: self.read_lesson(True),
                              primary=True))
+        self.gallery_links(group)
         doc.line("Sources and further reading", "section")
         page = BOOK_PAGES[group]
         doc.link(f"KB6NU · Technician study guide, p. {page}", textbook_url(page))
