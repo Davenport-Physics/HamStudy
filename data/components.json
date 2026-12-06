@@ -1,0 +1,1215 @@
+[
+ {
+  "family": "Resistors",
+  "lessons": [
+   "T6A"
+  ],
+  "about": [
+   "Every resistor opposes current and turns the energy it holds back into heat. What changes from type to type is whether the resistance is fixed, set by hand, or set by temperature, light or voltage."
+  ],
+  "parts": [
+   {
+    "id": "fixed-resistor",
+    "name": "Fixed resistor",
+    "text": [
+     "A thin film of carbon or metal is coated on a ceramic rod and cut into a spiral track. The longer and narrower the track, the more it **opposes current**, and the energy it holds back leaves as heat. Its value stays the same whatever the rest of the circuit does.",
+     "- **Spot it:** A small cylinder with a wire at each end and colored bands that give its value in ohms.",
+     "> **Exam check:** The component that **opposes the flow of current in a DC circuit** is a **resistor** (T6A01). It is component 1 in Figure T-1 (T6C02)."
+    ],
+    "video": {
+     "id": "DYcLFHgVCn0",
+     "title": "How Resistor Work - Unravel the Mysteries of How Resistors Work!",
+     "channel": "The Engineering Mindset",
+     "length": "28:23"
+    },
+    "photo": {
+     "author": "Evan-Amos",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Electronic-Axial-Lead-Resistors-Array.jpg"
+    }
+   },
+   {
+    "id": "wirewound-resistor",
+    "name": "Wirewound power resistor",
+    "text": [
+     "Resistance wire, usually a nickel-chromium alloy, is wound on a ceramic core and sealed in cement or an aluminum case. The thick wire and large surface shed far more heat than a film resistor can, so it handles many watts. The winding is also a coil, which adds unwanted inductance at radio frequencies.",
+     "- **Spot it:** A chunky white ceramic block or a gold finned metal body, often bolted to the chassis.",
+     "> **Exam check:** A dummy load needs a **non-inductive** 50-ohm resistor on a heat sink (T7C03), so an ordinary wirewound resistor is the wrong choice for one."
+    ],
+    "video": {
+     "id": "Zgn-iJXT-Mw",
+     "title": "Wirewound Resistors: The Secret to High Power & Precision",
+     "channel": "ElectronicsNotes",
+     "length": "5:14"
+    },
+    "photo": {
+     "author": "Retired electrician",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:BPR56_5W_wirewound_resistors.jpg"
+    }
+   },
+   {
+    "id": "smd-resistor",
+    "name": "Surface-mount chip resistor",
+    "text": [
+     "The same idea as a film resistor, made flat: a resistive film is printed on a tiny ceramic chip between two metal end caps and trimmed by laser to its value. With no wire leads it has very little stray inductance, which suits radio-frequency circuits.",
+     "- **Spot it:** A black rectangle a few millimeters long soldered flat to a circuit board. A code such as 102 means 10 followed by two zeros: 1,000 ohms."
+    ],
+    "video": {
+     "id": "pKOxVmEa6ec",
+     "title": "SMD Resistor Coding Explained",
+     "channel": "ALL ABOUT ELECTRONICS",
+     "length": "7:11"
+    },
+    "photo": {
+     "author": "oomlout",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:1_kiloohm_SMD_0603_resistor_(cropped).jpg"
+    }
+   },
+   {
+    "id": "potentiometer",
+    "name": "Potentiometer",
+    "text": [
+     "A resistive track shaped as an arc has a terminal at each end, and a sliding contact called the **wiper** rides along it as you turn the shaft. Moving the wiper changes how much of the track lies between it and each end, so the **resistance** changes smoothly. Using all three terminals makes an adjustable voltage divider.",
+     "- **Spot it:** A round body with a shaft for a knob and three terminals in a row. The volume knob on a radio turns one.",
+     "> **Exam check:** A **potentiometer** is often used as an adjustable **volume control** (T6A02), and the parameter it controls is **resistance** (T6A03). Component 9 in Figure T-2 is a **variable resistor** (T6C08)."
+    ],
+    "video": {
+     "id": "Xb-MZMoUtcQ",
+     "title": "How Potentiometer Works - Unravel the Mysteries of How potentiometers Work!",
+     "channel": "The Engineering Mindset",
+     "length": "18:12"
+    },
+    "photo": {
+     "author": "Evan-Amos",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Electronic-Component-Potentiometer.jpg"
+    }
+   },
+   {
+    "id": "trimmer-potentiometer",
+    "name": "Trimmer potentiometer",
+    "text": [
+     "A miniature potentiometer adjusted with a screwdriver instead of a knob. It is set once during alignment, for example to calibrate a meter, and then left alone. Multi-turn versions use a worm screw, so many turns of the screw move the wiper a short distance for fine adjustment.",
+     "- **Spot it:** A small blue or yellow box, or an open disc, on the circuit board with a screw slot on top or on one side."
+    ],
+    "video": {
+     "id": "7oGShetoUDE",
+     "title": "Multi turn trimpot trimmer potentiometer component introduction by electronzap learning electronics",
+     "channel": "electronzap",
+     "length": "6:54"
+    },
+    "photo": {
+     "author": "Junkyardsparkle",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:12_board_mounted_potentiometers.jpg"
+    }
+   },
+   {
+    "id": "thermistor",
+    "name": "Thermistor",
+    "text": [
+     "A bead of metal-oxide ceramic whose resistance changes strongly with temperature. In the common **NTC** type, heat frees more charge carriers, so resistance falls as it warms. In a **PTC** type, resistance rises steeply once it gets hot. A circuit reads the resistance to measure temperature, or uses the part to limit a surge of current.",
+     "- **Spot it:** A small glass bead or colored disc with two leads. Battery packs and power amplifiers use one to sense overheating."
+    ],
+    "video": {
+     "id": "g683mTSZ2i0",
+     "title": "How Thermistors Work - The Learning Circuit",
+     "channel": "element14 presents",
+     "length": "8:13"
+    },
+    "photo": {
+     "author": "Ansgar Hellwig",
+     "license": "CC BY-SA 2.0 de",
+     "source": "https://commons.wikimedia.org/wiki/File:NTC_bead.jpg"
+    }
+   },
+   {
+    "id": "photoresistor",
+    "name": "Photoresistor (LDR)",
+    "text": [
+     "A zigzag track of cadmium sulfide, a semiconductor, sits under a clear window. Light striking it frees electrons, so its resistance drops from millions of ohms in the dark to a few hundred ohms in bright light.",
+     "- **Spot it:** A flat disc with a wavy line across its face. Night lights and automatic display dimmers use one."
+    ],
+    "video": {
+     "id": "2fvXW4OEWLE",
+     "title": "What is an LDR? (Light Dependant Resistor) - Electronics Basics 26",
+     "channel": "Simply Electronics",
+     "length": "3:31"
+    },
+    "photo": {
+     "author": "Nevit Dilmen",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:LDR_1480405_6_7_HDR_Enhancer_1.jpg"
+    }
+   },
+   {
+    "id": "varistor",
+    "name": "Varistor (MOV)",
+    "text": [
+     "A disc of zinc-oxide grains pressed between two metal plates. At normal voltage the boundaries between grains block current and the part is nearly an open circuit. Above its rated voltage those boundaries break down and it suddenly conducts heavily, **clamping a voltage spike** and absorbing its energy as heat. It is wired across the power line, in parallel with whatever it protects.",
+     "- **Spot it:** A colored disc, larger than a ceramic capacitor, at the AC input of a power supply and inside surge-protector strips."
+    ],
+    "video": {
+     "id": "j6nQZggypF4",
+     "title": "What is a Varistor? - A Galco TV Tech Tip | Galco",
+     "channel": "GalcoTV",
+     "length": "2:54"
+    },
+    "photo": {
+     "author": "Michael Schmid",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Varistor_S14K385_photo.jpg"
+    }
+   }
+  ]
+ },
+ {
+  "family": "Capacitors",
+  "lessons": [
+   "T6A"
+  ],
+  "about": [
+   "Every capacitor is two conductive surfaces separated by an insulator, called the dielectric, and it stores energy in the electric field between them. The dielectric material sets the size, the voltage rating and what the capacitor is good for.",
+   "> **Exam check:** A **capacitor** stores energy in an **electric field** (T6A04) and consists of **conductive surfaces separated by an insulator** (T6A05)."
+  ],
+  "parts": [
+   {
+    "id": "ceramic-capacitor",
+    "name": "Ceramic capacitor",
+    "text": [
+     "Metal electrodes are fired onto a ceramic dielectric. A disc type has one layer; a multilayer chip stacks hundreds of thin layers to pack more capacitance into a tiny block. Ceramic capacitors have very little internal inductance, so they work well at radio frequencies and sit beside chips to carry noise to ground. They are not polarized.",
+     "- **Spot it:** A small tan or blue disc on two leads, or a tiny unmarked tan chip on a circuit board."
+    ],
+    "video": {
+     "id": "-NUSOc8qiYc",
+     "title": "Understanding Ceramic Capacitors: Disc Ceramic MLCC SMT #capacitors #ceramiccapacitors",
+     "channel": "ElectronicsNotes",
+     "length": "5:02"
+    },
+    "photo": {
+     "author": "Evan-Amos",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Electronic-Component-Ceramic-Capacitor.jpg"
+    }
+   },
+   {
+    "id": "electrolytic-capacitor",
+    "name": "Aluminum electrolytic capacitor",
+    "text": [
+     "Two strips of aluminum foil are rolled up with paper soaked in a conductive liquid, the electrolyte. The dielectric is an extremely thin oxide layer grown on one foil, which gives a very large capacitance in a small can. That oxide survives only with voltage applied in one direction, so the part is **polarized**: connected backwards it can overheat and burst.",
+     "- **Spot it:** A cylindrical can with a stripe marking the negative lead. The large ones in a power supply are the **filter capacitors** that smooth rectified DC.",
+     "> **Exam check:** Component 6 in Figure T-2 is a **capacitor** (T6C06). Right after a power supply is switched off, the hazard is **charge stored in filter capacitors** (T0A11)."
+    ],
+    "video": {
+     "id": "MAP-VA1m-A4",
+     "title": "Electrolytic Capacitors: Comprehensive Overview, Teardown, and Experiments",
+     "channel": "DENKI OTAKU",
+     "length": "16:31"
+    },
+    "photo": {
+     "author": "Elcap",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Electrolytic_capacitors-P1090328.JPG"
+    }
+   },
+   {
+    "id": "tantalum-capacitor",
+    "name": "Tantalum capacitor",
+    "text": [
+     "A pellet of sintered tantalum powder forms one plate, an oxide layer on its huge internal surface is the dielectric, and a solid electrolyte is the other plate. It packs stable capacitance into a small volume and has no liquid to dry out. It is polarized and tolerates reverse or excess voltage badly, often failing as a short circuit.",
+     "- **Spot it:** A small rounded bead or a rectangular chip. Its marking shows the **positive** end, the opposite of an aluminum electrolytic."
+    ],
+    "video": {
+     "id": "xlvqUts9H9c",
+     "title": "EEVblog #33 1of2 - Capacitor Tutorial (Electrolytic, Tantalum, & Plastic Film)",
+     "channel": "EEVblog",
+     "length": "10:00"
+    },
+    "photo": {
+     "author": "Elcap, Jens Both",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Tantal-P1100196c.jpg"
+    }
+   },
+   {
+    "id": "film-capacitor",
+    "name": "Film capacitor",
+    "text": [
+     "A thin plastic film, polyester or polypropylene, is the dielectric, with metal foil or a metal coating as the plates, wound into a roll or stacked. It is stable, low in loss and not polarized, and it withstands high voltage and AC. The cost is bulk: it is large for its capacitance.",
+     "- **Spot it:** A rectangular box or a glossy dipped lozenge with two leads. Used in audio stages, filters and across the AC line to suppress interference."
+    ],
+    "video": {
+     "id": "2v8zBj7_sxg",
+     "title": "How to choose the right capacitor type for a circuit?! || Film vs. Ceramic vs. Electrolytic",
+     "channel": "GreatScott!",
+     "length": "12:17"
+    },
+    "photo": {
+     "author": "Elcap, Jens Both",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Wiki-Folkos-P1090317-1.jpg"
+    }
+   },
+   {
+    "id": "mica-capacitor",
+    "name": "Silver mica capacitor",
+    "text": [
+     "Thin sheets of the mineral mica are coated with silver and stacked. Mica is an exceptionally stable, low-loss insulator, so the capacitance hardly drifts with temperature or frequency. That precision suits oscillators, filters and transmitter tuned circuits at radio frequencies.",
+     "- **Spot it:** A glossy brown or tan dipped rectangle with two leads, usually a few picofarads to a few nanofarads."
+    ],
+    "video": {
+     "id": "c1r81TuzJ9c",
+     "title": "#1531 Domino Mica Capacitor Teardown",
+     "channel": "IMSAI Guy",
+     "length": "3:51"
+    },
+    "photo": {
+     "author": "Mataresephotos",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Silver_mica_capacitors.jpg"
+    }
+   },
+   {
+    "id": "variable-capacitor",
+    "name": "Variable (tuning) capacitor",
+    "text": [
+     "One set of metal plates, the stator, is fixed. A second set, the rotor, turns on a shaft so that the plates mesh without touching, with air as the dielectric. Turning the shaft changes the overlapping plate area and therefore the capacitance. Paired with a coil, it sets the resonant frequency of a tuned circuit.",
+     "- **Spot it:** Interleaved fan-shaped aluminum plates on a shaft. It is the tuning control in older receivers and sits behind the knobs of a manual antenna tuner.",
+     "> **Exam check:** Component 2 in Figure T-3 is a variable capacitor. A **capacitor** combined with an **inductor**, in series or parallel, makes a resonant circuit (T6D08, T6D11)."
+    ],
+    "video": {
+     "id": "jBppw6Rwhu4",
+     "title": "Variable Capacitors: How They Work, How to Measure, and What Goes Wrong",
+     "channel": "TheElectroBench",
+     "length": "14:44"
+    },
+    "photo": {
+     "author": "Ulfbastel",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Variable_Capacitor.jpg"
+    }
+   },
+   {
+    "id": "trimmer-capacitor",
+    "name": "Trimmer capacitor",
+    "text": [
+     "A tiny variable capacitor adjusted with a screwdriver. Turning the screw rotates one small plate over another, or squeezes plates together, to change the capacitance by a few picofarads. It is set once to bring an oscillator or filter exactly onto frequency.",
+     "- **Spot it:** A small round or square part with a screw slot in the center, often next to a crystal or coil."
+    ],
+    "video": {
+     "id": "hFXdAdUnPt0",
+     "title": "Trimmer capacitors explained",
+     "channel": "ReedSwitch Tube",
+     "length": "7:28"
+    },
+    "photo": {
+     "author": "KVK2005",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Trimmer_ceramic_capacitors.jpg"
+    }
+   },
+   {
+    "id": "supercapacitor",
+    "name": "Supercapacitor",
+    "text": [
+     "Instead of a solid dielectric, charge is stored in a layer only molecules thick where porous carbon electrodes meet an electrolyte. The enormous surface area gives capacitances of whole farads, thousands of times more than an electrolytic, but only at a few volts per cell.",
+     "- **Spot it:** A coin-shaped cell or a small can marked in farads (F) and about 2.7 V or 5.5 V. It keeps clocks and memory alive when the power is off."
+    ],
+    "video": {
+     "id": "6FG6JRHGFyQ",
+     "title": "How Supercapacitors Work - A step by step guide",
+     "channel": "EV-Tech Explained",
+     "length": "6:56"
+    },
+    "photo": {
+     "author": "Elcap",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Polarit%C3%A4t-EDLC-P1070160.JPG"
+    }
+   }
+  ]
+ },
+ {
+  "family": "Inductors and transformers",
+  "lessons": [
+   "T6A",
+   "T6D"
+  ],
+  "about": [
+   "An inductor is a coil of wire that stores energy in the magnetic field around it whenever current flows. It opposes changes in current, so it passes DC easily and resists higher frequencies more and more. A transformer is two or more coils sharing one magnetic field.",
+   "> **Exam check:** An **inductor** stores energy in a **magnetic field** (T6A06) and is typically constructed as **a coil of wire** (T6A07)."
+  ],
+  "parts": [
+   {
+    "id": "air-core-inductor",
+    "name": "Air-core inductor",
+    "text": [
+     "A coil of wire with nothing but air inside it. Current through the turns creates a magnetic field, and a changing current induces a voltage that opposes the change. With no core to saturate or absorb power it stays efficient at high power and high frequency, though it needs many turns for a large inductance.",
+     "- **Spot it:** A self-supporting spring of bare or enameled wire, or wire wound on a plastic form. Used in transmitter output filters, antenna tuners and antenna loading coils.",
+     "> **Exam check:** Antenna loading means electrically lengthening an antenna by **inserting inductors** in the radiating elements (T9A02)."
+    ],
+    "video": {
+     "id": "KSylo01n5FY",
+     "title": "Inductors Explained - The basics how inductors work working principle",
+     "channel": "The Engineering Mindset",
+     "length": "10:20"
+    },
+    "photo": {
+     "author": "MetaNest",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Air_core_inductor.jpg"
+    }
+   },
+   {
+    "id": "toroidal-inductor",
+    "name": "Toroidal inductor",
+    "text": [
+     "Wire is wound through a doughnut-shaped core of ferrite or powdered iron. The core multiplies the inductance, so far fewer turns are needed, and its closed ring keeps nearly all of the magnetic field inside. That self-shielding stops the coil from coupling to nearby parts.",
+     "- **Spot it:** A ring wrapped with enameled copper wire. The paint color on the core identifies its material."
+    ],
+    "video": {
+     "id": "Lx2g-fVe8Ds",
+     "title": "How Toroids Work (#896)",
+     "channel": "David Casler Ask Dave",
+     "length": "12:34"
+    },
+    "photo": {
+     "author": "Peripitus",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Toroidal_inductor.jpg"
+    }
+   },
+   {
+    "id": "rf-choke",
+    "name": "RF choke",
+    "text": [
+     "An inductor chosen to **block radio-frequency current while letting DC or audio pass**. Its opposition to current rises with frequency, so it can feed power to a stage without letting RF leak back along the supply wire.",
+     "- **Spot it:** A molded choke looks like a fat resistor with colored bands. Others are a small drum of fine wire."
+    ],
+    "video": {
+     "id": "8nMorH3UKzg",
+     "title": "Understanding RF Chokes for Antennas",
+     "channel": "COASTAL WAVES & WIRES",
+     "length": "8:51"
+    },
+    "photo": {
+     "author": "Retired electrician",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:EC24_miniature_axial_inductors.jpg"
+    }
+   },
+   {
+    "id": "ferrite-bead",
+    "name": "Ferrite bead and clip-on choke",
+    "text": [
+     "A sleeve of ferrite slipped over a wire or cable. At radio frequencies the ferrite makes the wire act as a lossy inductor and turns unwanted RF current into a little heat, while DC and audio pass untouched. On a cable it mainly stops current flowing along the outside of the shield.",
+     "- **Spot it:** The lump molded near the end of a USB or monitor cable, or a hinged plastic shell that snaps around a cable.",
+     "> **Exam check:** Adding a **clip-on ferrite choke** to the microphone cable can eliminate distorted voice transmissions caused by your own signal feeding back into the transmitter (T7B11)."
+    ],
+    "video": {
+     "id": "HrlkEQvvxUA",
+     "title": "What are Ferrite Cores and How do I use one?",
+     "channel": "Trenton Bennett",
+     "length": "3:33"
+    },
+    "photo": {
+     "author": "Karl-Martin Skontorp",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ferrite_clamp-on.jpg"
+    }
+   },
+   {
+    "id": "variable-inductor",
+    "name": "Variable (roller) inductor",
+    "text": [
+     "A coil turns on a shaft while a small wheel rolls along the wire and makes contact at any point. Turning the crank changes how many turns are in the circuit, which varies the inductance continuously. Smaller radios vary a coil by screwing a ferrite slug in and out of it instead.",
+     "- **Spot it:** A large open coil with a rolling contact and a turns counter, inside a manual antenna tuner.",
+     "> **Exam check:** Component 3 in Figure T-3 is a **variable inductor** (T6C10)."
+    ],
+    "video": {
+     "id": "wO2R5nsq4DU",
+     "title": "Using A Roller Inductor Style Antenna Tuner",
+     "channel": "RadioHamGuy",
+     "length": "18:38"
+    },
+    "photo": {
+     "author": "HBD20",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Rollspule.jpg"
+    }
+   },
+   {
+    "id": "power-transformer",
+    "name": "Power transformer",
+    "text": [
+     "Two windings are wrapped around a laminated iron core. AC in the primary winding sets up a changing magnetic field in the core, which induces a voltage in the secondary. The ratio of turns sets the ratio of voltages: fewer secondary turns gives a lower voltage. The windings are not electrically connected, so it also isolates equipment from the wall supply. It works only on AC.",
+     "- **Spot it:** A heavy block of stacked steel plates with copper windings, the heaviest part of a linear power supply.",
+     "> **Exam check:** A **transformer** changes 120 V AC power to a lower AC voltage (T6D06). It is component 4 in Figure T-2 (T6C09)."
+    ],
+    "video": {
+     "id": "UchitHGF4n8",
+     "title": "How does a Transformer work  - Working Principle electrical engineering",
+     "channel": "The Engineering Mindset",
+     "length": "6:30"
+    },
+    "photo": {
+     "author": "Raimond Spekking",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Philips_N4422_without_background.png"
+    }
+   },
+   {
+    "id": "balun",
+    "name": "Balun and RF transformer",
+    "text": [
+     "A transformer built for radio frequencies, usually a few turns on a ferrite ring. A balun connects a **bal**anced antenna, such as a dipole, to **un**balanced coaxial cable, and its turns ratio can change the impedance as well: a 4:1 balun makes a 200-ohm antenna look like 50 ohms. A choke balun simply stops RF from flowing on the outside of the coax shield.",
+     "- **Spot it:** A weatherproof box at the antenna feed point with a coax socket and two wire terminals, containing a wound ferrite ring."
+    ],
+    "video": {
+     "id": "utgfXWC6SH8",
+     "title": "Baluns & Ununs - Understanding Their Role in Antenna Building",
+     "channel": "COASTAL WAVES & WIRES",
+     "length": "9:26"
+    },
+    "photo": {
+     "author": "Giorgio Brida",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:T200A2.jpg"
+    }
+   }
+  ]
+ },
+ {
+  "family": "Switches and relays",
+  "lessons": [
+   "T6A",
+   "T6D"
+  ],
+  "about": [
+   "A switch opens or closes a path for current. **Poles** count how many separate circuits it switches, and **throws** count how many positions each pole can connect to."
+  ],
+  "parts": [
+   {
+    "id": "toggle-switch",
+    "name": "Toggle switch",
+    "text": [
+     "A lever flips a spring-loaded metal contact so that it snaps firmly from one position to the other. An **SPST** toggle has two terminals and simply opens or closes one circuit. An **SPDT** toggle has three: the center terminal connects to one side or the other.",
+     "- **Spot it:** A metal lever on a threaded bushing. Count the terminals underneath: two for SPST, three for SPDT, six for DPDT. The one pictured has nine, for three poles.",
+     "> **Exam check:** An **SPDT** switch switches a single circuit between one of two other circuits (T6A08). Component 3 in Figure T-2 is a **single-pole single-throw** switch (T6A09)."
+    ],
+    "video": {
+     "id": "wR1G2RamHj4",
+     "title": "How Switches Work - SPST - SPDT - DPST - DPDT - Simply Put",
+     "channel": "Simply Put",
+     "length": "10:34"
+    },
+    "photo": {
+     "author": "SparkFun Electronics",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Toggle_Switch_-_3PDT.jpg"
+    }
+   },
+   {
+    "id": "slide-switch",
+    "name": "Slide switch",
+    "text": [
+     "A small knob slides a metal bridge along a row of fixed contacts, connecting the center terminal to one neighbor or the other. Most are SPDT or DPDT.",
+     "- **Spot it:** A small rectangular body with a sliding nub, used as the power switch on many handheld devices."
+    ],
+    "video": {
+     "id": "-P-9rpuRp5Y",
+     "title": "What are Slide Switches?",
+     "channel": "E-Switch, Inc",
+     "length": "1:55"
+    },
+    "photo": {
+     "author": "Lucasbosch",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Salecom_T80-STS-13-A12C1R-EH_sliding_switch.jpg"
+    }
+   },
+   {
+    "id": "pushbutton-switch",
+    "name": "Push-button switch",
+    "text": [
+     "Pressing the button pushes a contact, often a small metal dome, against two terminals. A **momentary** button stays connected only while you hold it; a **latching** one stays in until pressed again. Normally-open types close when pressed, and normally-closed types open.",
+     "- **Spot it:** A square tactile button on a circuit board, or a round button on a panel. A radio's push-to-talk (PTT) button is a momentary switch.",
+     "> **Exam check:** A transceiver's **PTT input** switches it from receive to transmit when grounded (T7A07), which is exactly what the button does."
+    ],
+    "video": {
+     "id": "1dEljwIePos",
+     "title": "HOW DOES IT WORK? WHY DOES IT CLICK? Looking Inside A Tactile Momentary Push Button Switch",
+     "channel": "The LabOtomy",
+     "length": "2:50"
+    },
+    "photo": {
+     "author": "Mattia Luigi Nappi",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Tactile_switch_micro_button.png"
+    }
+   },
+   {
+    "id": "rotary-switch",
+    "name": "Rotary switch",
+    "text": [
+     "A shaft turns a wiper that connects one common terminal to one of many contacts arranged in a circle, so one pole can have many throws. Stacking several wafers on the same shaft switches several circuits at once.",
+     "- **Spot it:** A knob that clicks through numbered positions: the band switch on older radios and the range selector on a multimeter."
+    ],
+    "video": {
+     "id": "IR_wY8aQ_J0",
+     "title": "What is a rotary switch? Tutorial on how to use a basic rotary switch.",
+     "channel": "ecologicaltime",
+     "length": "6:30"
+    },
+    "photo": {
+     "author": "Retired electrician",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:RCL371_series_rotary_switch_03.jpg"
+    }
+   },
+   {
+    "id": "dip-switch",
+    "name": "DIP switch",
+    "text": [
+     "A row of tiny independent SPST switches in one package the same shape as a chip. Each one is set on or off to configure a circuit, for example to choose an address or an option.",
+     "- **Spot it:** A small block with a row of numbered sliders, soldered to a circuit board."
+    ],
+    "video": {
+     "id": "kOZJs1Dd4-c",
+     "title": "What are DIP Switches?",
+     "channel": "E-Switch, Inc",
+     "length": "2:22"
+    },
+    "photo": {
+     "author": "Raimond Spekking",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Nedap_ESD1_-_printer_controller_-_DIP_switch_-_all_off-91979.jpg"
+    }
+   },
+   {
+    "id": "reed-switch",
+    "name": "Reed switch",
+    "text": [
+     "Two springy iron-alloy strips, the reeds, are sealed in a glass tube with a tiny gap between their tips. A nearby magnet magnetizes the reeds so that they attract each other and touch, closing the circuit. Take the magnet away and they spring apart.",
+     "- **Spot it:** A slim glass capsule with a lead at each end. Used in door sensors and, wrapped in a coil, as a fast reed relay."
+    ],
+    "video": {
+     "id": "uCYTTKwsM0g",
+     "title": "Inside the Reed Switch: How a Tiny Magnet Changes Everything",
+     "channel": "ElectronicsNotes",
+     "length": "5:12"
+    },
+    "photo": {
+     "author": "André Karwath",
+     "license": "CC BY-SA 2.5",
+     "source": "https://commons.wikimedia.org/wiki/File:Reed_switch_(aka).jpg"
+    }
+   },
+   {
+    "id": "relay",
+    "name": "Relay",
+    "text": [
+     "A coil of wire on an iron core becomes an electromagnet when current flows. It pulls a hinged iron armature that moves switch contacts, and a spring returns them when the current stops. A small control current can therefore switch a much larger current or an RF path, with no electrical connection between the two.",
+     "- **Spot it:** A sealed plastic box on a circuit board that clicks audibly, pictured with its cover removed to show the coil and contacts. Radios use relays to switch the antenna between the receiver and the transmitter.",
+     "> **Exam check:** A **relay** is an **electrically-controlled switch** (T6D02)."
+    ],
+    "video": {
+     "id": "n594CkrP6xE",
+     "title": "How Relays Work - Basic working principle  electronics engineering  electrician amp",
+     "channel": "The Engineering Mindset",
+     "length": "14:02"
+    },
+    "photo": {
+     "author": "Raimond Spekking",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Delta_Electronics_DPS-350FB_A_-_board_1_-_OEG_SDT-SS-112M_-_case_removed-3045.jpg"
+    }
+   }
+  ]
+ },
+ {
+  "family": "Batteries",
+  "lessons": [
+   "T6A"
+  ],
+  "about": [
+   "A battery turns chemical energy into electrical energy. Two different electrode materials react through an electrolyte so that electrons are pushed out of one terminal and return at the other. In a rechargeable cell, forcing current backwards reverses the reaction; in a single-use cell it does not.",
+   "> **Exam check:** **NiMH, lithium-ion, lead-acid and NiCd** are all rechargeable (T6A10). **Carbon-zinc** is not (T6A11)."
+  ],
+  "parts": [
+   {
+    "id": "carbon-zinc-battery",
+    "name": "Carbon-zinc battery",
+    "text": [
+     "The zinc can is the negative electrode and is slowly eaten away as the cell discharges. A carbon rod in the center collects current from a paste of manganese dioxide, with a mildly acidic chloride paste as the electrolyte. The reaction cannot usefully be reversed, so the cell is used once and discarded.",
+     "- **Spot it:** The cheapest AA, C, D and 9 V batteries, labeled “heavy duty” or “general purpose”. Each cell gives 1.5 V.",
+     "> **Exam check:** **Carbon-zinc** is the battery chemistry that is **not rechargeable** (T6A11)."
+    ],
+    "video": {
+     "id": "WQpbkSfqeas",
+     "title": "Zinc Carbon Batteries: How Do They Work?",
+     "channel": "Electrical4U",
+     "length": "3:02"
+    },
+    "photo": {
+     "author": "星空マニア",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:%E4%B8%80%E8%88%AC%E7%9A%84%E3%81%AA%E3%83%9E%E3%83%B3%E3%82%AC%E3%83%B3%E4%B9%BE%E9%9B%BB%E6%B1%A0.JPG"
+    }
+   },
+   {
+    "id": "alkaline-battery",
+    "name": "Alkaline battery",
+    "text": [
+     "Powdered zinc reacts with manganese dioxide through an alkaline electrolyte, potassium hydroxide. The powder offers far more reacting surface than a zinc can, so an alkaline cell stores several times the energy of a carbon-zinc cell and delivers more current. Standard alkaline cells are also single-use.",
+     "- **Spot it:** The everyday AA, AAA and 9 V battery. Each cell gives 1.5 V when fresh and falls steadily as it is used."
+    ],
+    "video": {
+     "id": "PXNKkcB0pI4",
+     "title": "How Batteries Work - Battery electricity working principle",
+     "channel": "The Engineering Mindset",
+     "length": "19:01"
+    },
+    "photo": {
+     "author": "Aney",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Alkali_battery_5.jpg"
+    }
+   },
+   {
+    "id": "nimh-battery",
+    "name": "Nickel-metal hydride (NiMH) battery",
+    "text": [
+     "The positive electrode is a nickel compound and the negative is a metal alloy that absorbs hydrogen. Charging drives hydrogen into the alloy and discharging releases it, a cycle that can be repeated hundreds of times.",
+     "- **Spot it:** Rechargeable AA and AAA cells and many handheld radio packs. Each cell gives 1.2 V, so a pack needs more cells than alkaline for the same voltage.",
+     "> **Exam check:** **Nickel-metal hydride** is rechargeable (T6A10)."
+    ],
+    "video": {
+     "id": "BkBuDbfuhxM",
+     "title": "How Nickel Metal Hydride battery works | Working principle",
+     "channel": "Owl WiS",
+     "length": "4:04"
+    },
+    "photo": {
+     "author": "Ashley Pomeroy",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Eneloop_6420.jpg"
+    }
+   },
+   {
+    "id": "nicd-battery",
+    "name": "Nickel-cadmium (NiCd) battery",
+    "text": [
+     "Nickel and cadmium electrodes work in an alkaline electrolyte. The cell tolerates heavy discharge currents, cold and rough treatment, but it holds less energy than NiMH and contains toxic cadmium, so it must be recycled.",
+     "- **Spot it:** Older power-tool, calculator and handheld radio packs at 1.2 V per cell, now largely replaced by NiMH and lithium-ion.",
+     "> **Exam check:** **Nickel-cadmium** is rechargeable (T6A10)."
+    ],
+    "video": {
+     "id": "NVC9TwW11wg",
+     "title": "Nickel Cadmium Battery Working | NiCad Battery",
+     "channel": "Owl WiS",
+     "length": "2:24"
+    },
+    "photo": {
+     "author": "Raimond Spekking",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Privileg_PR_57_NC_-_Nickel%E2%80%93cadmium_batteries_by_Saft-4042.jpg"
+    }
+   },
+   {
+    "id": "lithium-ion-battery",
+    "name": "Lithium-ion battery",
+    "text": [
+     "Lithium ions shuttle between a graphite negative electrode and a metal-oxide positive electrode through an organic electrolyte: into the graphite on charge, back out on discharge. It stores far more energy for its weight than the other types and gives about 3.6 V per cell. It needs a protection circuit, because overcharging, over-discharging or a short circuit can cause overheating and fire.",
+     "- **Spot it:** Cylindrical cells such as the 18650 and 21700, flat pouches in phones, and nearly every modern handheld radio pack.",
+     "> **Exam check:** **Lithium-ion** is rechargeable (T6A10). Rapidly charging or discharging an unprotected battery risks **overheating or out-gassing** (T0A10)."
+    ],
+    "video": {
+     "id": "G5McJw4KkG8",
+     "title": "How do Lithium-ion Batteries Work?",
+     "channel": "Branch Education",
+     "length": "9:30"
+    },
+    "photo": {
+     "author": "Sevenethics",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:18650_and_21700_lithium_ion_battery_cell.jpg"
+    }
+   },
+   {
+    "id": "lifepo4-battery",
+    "name": "Lithium iron phosphate (LiFePO4) battery",
+    "text": [
+     "A lithium-ion variant with an iron-phosphate positive electrode. It stores somewhat less energy than other lithium-ion cells but is much more stable when abused and survives thousands of charge cycles. Four cells in series give about 12.8 V, a close match for a radio designed for 13.8 V.",
+     "- **Spot it:** A plastic-cased 12 V pack with a built-in battery management system. It is a popular lightweight replacement for lead-acid in portable stations."
+    ],
+    "video": {
+     "id": "Ip_fXzXdwF4",
+     "title": "LiFePo4 Batteries for Portable Ham Radio - My Practical Experience",
+     "channel": "COASTAL WAVES & WIRES",
+     "length": "8:56"
+    },
+    "photo": {
+     "author": "HasanAbuarja",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:12V_200Ah_lithium_iron_phosphate_battery.jpg"
+    }
+   },
+   {
+    "id": "lead-acid-battery",
+    "name": "Lead-acid battery",
+    "text": [
+     "Plates of lead dioxide and spongy lead sit in sulfuric acid. Discharging turns both plates into lead sulfate and weakens the acid; charging reverses it. Each cell gives about 2.1 V, so six in series make a 12 V battery. It is heavy but cheap and delivers very large currents.",
+     "- **Spot it:** Car batteries, and sealed gel or AGM blocks in backup power supplies.",
+     "> **Exam check:** **Lead-acid** is rechargeable (T6A10). Shorting the terminals of a 12-volt storage battery can cause **burns, fire, or an explosion** (T0A01)."
+    ],
+    "video": {
+     "id": "rhIRD5YVNbs",
+     "title": "How a lead-acid battery works",
+     "channel": "engineerguy",
+     "length": "4:56"
+    },
+    "photo": {
+     "author": "Dudinyúl",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:12V_VRLA_Battery.jpg"
+    }
+   }
+  ]
+ },
+ {
+  "family": "Diodes",
+  "lessons": [
+   "T6B",
+   "T6D"
+  ],
+  "about": [
+   "A diode is a junction between two kinds of semiconductor, or between a semiconductor and a metal, that lets current flow in only one direction: from **anode** to **cathode**. It conducts once the forward voltage across it passes a small threshold that depends on the type.",
+   "> **Exam check:** A **diode** allows current to flow in only one direction (T6B02). Its electrodes are the **anode and cathode** (T6B09), and the cathode lead is often marked **with a stripe** (T6B06)."
+  ],
+  "parts": [
+   {
+    "id": "rectifier-diode",
+    "name": "Rectifier diode",
+    "text": [
+     "A junction of P-type and N-type silicon. With the anode about 0.7 V more positive than the cathode, the junction conducts; with the voltage reversed, it blocks. A rectifier diode has a large junction to carry an ampere or more, and uses that one-way action to turn AC into pulsing DC.",
+     "- **Spot it:** A black cylinder with a silver or white **stripe at the cathode end**, such as the 1N4001 to 1N4007 series.",
+     "> **Exam check:** A **rectifier** changes an alternating current into a varying direct current signal (T6D01). In Figure T-2 that job is done by diode 5."
+    ],
+    "video": {
+     "id": "Fwj_d3uO5g8",
+     "title": "Diodes Explained - The basics how diodes work working principle pn junction",
+     "channel": "The Engineering Mindset",
+     "length": "11:32"
+    },
+    "photo": {
+     "author": "Nevit Dilmen",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:1N4007_Diode_1480378_79_80_HDR_Enhancer_cr.jpg"
+    }
+   },
+   {
+    "id": "signal-diode",
+    "name": "Small-signal diode",
+    "text": [
+     "The same P-N junction made very small. A tiny junction has little capacitance, so it switches in billionths of a second and can follow radio-frequency signals, but it carries only about a fifth of an ampere. It is used to detect signals, to switch them and to protect inputs.",
+     "- **Spot it:** A small orange glass bead with a black band at the cathode, such as the 1N4148 or 1N914."
+    ],
+    "video": {
+     "id": "l9VcLy9rABk",
+     "title": "Back to Basics - Signal Diodes",
+     "channel": "Gadgetboy",
+     "length": "9:04"
+    },
+    "photo": {
+     "author": "Mister rf",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:1N4148_IPRS.jpg"
+    }
+   },
+   {
+    "id": "schottky-diode",
+    "name": "Schottky diode",
+    "text": [
+     "Instead of two types of semiconductor, the junction is a metal against N-type silicon. That gives a **lower forward voltage drop**, roughly 0.2 to 0.4 V instead of 0.7 V, and very fast switching, so less power is wasted as heat. The trade-offs are more leakage when reverse-biased and lower voltage ratings.",
+     "- **Spot it:** It looks like an ordinary rectifier diode, for example the 1N5817 to 1N5819; only the part number tells you. Common in switching power supplies and reverse-polarity protection.",
+     "> **Exam check:** Forward voltage drop **is lower in some diode types than in others** (T6B01)."
+    ],
+    "video": {
+     "id": "bXEyCf1P0UU",
+     "title": "What is a schottky diode?",
+     "channel": "Afrotechmods",
+     "length": "6:02"
+    },
+    "photo": {
+     "author": "Steffen Maisch",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Schottky.jpg"
+    }
+   },
+   {
+    "id": "zener-diode",
+    "name": "Zener diode",
+    "text": [
+     "It behaves as an ordinary diode in the forward direction, but it is built to break down at a precise reverse voltage without damage. Once that voltage is reached, it conducts whatever current is needed to hold the voltage across it nearly constant. It is therefore wired **backwards**, with a series resistor, to make a simple voltage reference or regulator.",
+     "- **Spot it:** A small glass or black diode much like a signal diode. The part number gives its voltage, for example 5.1 V.",
+     "> **Exam check:** A **regulator** controls the amount of voltage from a power supply (T6D05). In Figure T-2, Zener diode 10 does that job."
+    ],
+    "video": {
+     "id": "XhQqtdTlRus",
+     "title": "What is a Zener Diode? - Electronics Basics 15",
+     "channel": "Simply Electronics",
+     "length": "3:37"
+    },
+    "photo": {
+     "author": "Teravolt",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Zener_Diode.JPG"
+    }
+   },
+   {
+    "id": "led",
+    "name": "Light-emitting diode (LED)",
+    "text": [
+     "A diode made from a compound semiconductor such as gallium nitride. When **forward current** flows, electrons and holes meet at the junction and release their energy as light, with the color set by the material. Its forward voltage is higher than a silicon diode's, about 1.8 to 3.3 V, and it needs a series resistor to limit the current.",
+     "- **Spot it:** A clear or colored plastic dome on two leads. The longer lead is the anode, and a flat on the rim marks the cathode.",
+     "> **Exam check:** **Forward current** causes an LED to emit light (T6B07). An **LED** is commonly used as a visual indicator (T6D07), and component 8 in Figure T-2 is a **light emitting diode** (T6C07)."
+    ],
+    "video": {
+     "id": "Yo6JI_bzUzo",
+     "title": "LED Basics",
+     "channel": "Afrotechmods",
+     "length": "4:56"
+    },
+    "photo": {
+     "author": "Nevit Dilmen",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:5mm_LED_Light-emitting_diode_Red_1480277_8_9_HDR_Intensive.jpg"
+    }
+   },
+   {
+    "id": "varactor-diode",
+    "name": "Varactor (varicap) diode",
+    "text": [
+     "Every reverse-biased diode has a region emptied of charge carriers that acts as the dielectric of a small capacitor. Raising the reverse voltage widens that region and lowers the capacitance. A varactor is made to exaggerate the effect, giving a **capacitor tuned by a voltage** with no moving parts.",
+     "- **Spot it:** It looks like a small signal diode or a tiny surface-mount part. It replaced the mechanical tuning capacitor in modern radios, and many FM transmitters use one to shift frequency with the audio."
+    ],
+    "video": {
+     "id": "icw8terKP-M",
+     "title": "#147: Basics of Varactor Diodes | Voltage Controlled Oscillator VCO Example",
+     "channel": "w2aew",
+     "length": "8:27"
+    },
+    "photo": {
+     "author": "Mister rf",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:BB139.jpg"
+    }
+   },
+   {
+    "id": "photodiode",
+    "name": "Photodiode",
+    "text": [
+     "A diode with a window that lets light reach the junction. Each photon absorbed frees an electron, so a reverse-biased photodiode passes a small current in proportion to the light falling on it. It responds far faster than a photoresistor.",
+     "- **Spot it:** A flat chip behind a clear or dark window in a small can or plastic package. It is the infrared receiver for remote controls and the sensor in optical links."
+    ],
+    "video": {
+     "id": "rNoHLOumplk",
+     "title": "What is Photodiode? | Explained its Working and Application",
+     "channel": "Automatedo",
+     "length": "7:06"
+    },
+    "photo": {
+     "author": "John Maushammer",
+     "license": "CC BY-SA 2.5",
+     "source": "https://commons.wikimedia.org/wiki/File:Photodiode-closeup.jpg"
+    }
+   },
+   {
+    "id": "bridge-rectifier",
+    "name": "Bridge rectifier",
+    "text": [
+     "Four diodes are connected in a ring. Whichever way the AC input swings, two of the diodes conduct and steer the current through the load in the same direction, so both halves of the AC cycle are used. The output is pulsing DC, which a filter capacitor then smooths.",
+     "- **Spot it:** A black block or disc with four leads marked with two AC symbols, a plus and a minus, right after the transformer in a power supply.",
+     "> **Exam check:** A **rectifier** changes an alternating current into a varying direct current signal (T6D01)."
+    ],
+    "video": {
+     "id": "RiRyzLl4Y8U",
+     "title": "Full Wave Bridge Rectifier + Capacitor filters +  half wave rectifier",
+     "channel": "The Engineering Mindset",
+     "length": "18:59"
+    },
+    "photo": {
+     "author": "155LA3",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:3PM4_diode_bridge,_IPRS_Baneasa_1988_(01).jpg"
+    }
+   }
+  ]
+ },
+ {
+  "family": "Transistors",
+  "lessons": [
+   "T6B",
+   "T6D"
+  ],
+  "about": [
+   "A transistor is a three-terminal semiconductor device in which a small signal at one terminal controls a much larger current through the other two. That lets it work as an electronic switch, or as an amplifier.",
+   "> **Exam check:** A **transistor** can be used as an electronic switch (T6B03), can consist of **three regions of semiconductor material** (T6B04), and can provide **power gain** (T6B10). In amplifiers, gain can mean voltage, current or power gain: **all these choices are correct** (T6B11)."
+  ],
+  "parts": [
+   {
+    "id": "bjt",
+    "name": "Bipolar junction transistor (BJT)",
+    "text": [
+     "Three layers of semiconductor, N-P-N or P-N-P, form the **emitter, base and collector**. A small current into the thin base layer lets a much larger current flow between collector and emitter, typically a hundred times larger. With enough base current it turns fully on like a closed switch; with none it is off.",
+     "- **Spot it:** A small black half-cylinder with three leads, such as the BC547 or 2N3904, or a tiny three-pad surface-mount part.",
+     "> **Exam check:** The electrodes of a bipolar junction transistor are the **emitter, base, collector** (T6B12). Component 2 in Figure T-1 is a **transistor** (T6C03), and its function is to **control the flow of current** (T6D10)."
+    ],
+    "video": {
+     "id": "J4oO7PT_nzQ",
+     "title": "Transistors Explained - How transistors work",
+     "channel": "The Engineering Mindset",
+     "length": "18:20"
+    },
+    "photo": {
+     "author": "Warddr",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:BC547_transistor_pinout.png"
+    }
+   },
+   {
+    "id": "jfet",
+    "name": "Junction field-effect transistor (JFET)",
+    "text": [
+     "A bar of semiconductor, the channel, runs from **source** to **drain**, with a **gate** region alongside it. Reverse voltage on the gate widens a zone with no charge carriers and squeezes the channel, reducing the current. Because the gate is a reverse-biased junction it draws almost no current: the transistor is controlled by a voltage, through its electric field.",
+     "- **Spot it:** A small metal can, as pictured, or a black plastic body, identical to a small BJT; only the part number, such as J310 or 2N5457, tells you. Favored for low-noise receiver input stages.",
+     "> **Exam check:** A **field-effect** transistor has a gate, drain, and source (T6B05). FET stands for **Field Effect Transistor** (T6B08)."
+    ],
+    "video": {
+     "id": "y-ZT7Rd-ATI",
+     "title": "What is a JFET and how does it work?",
+     "channel": "CircuitBread",
+     "length": "6:29"
+    },
+    "photo": {
+     "author": "ZCOM Zuse-Computer-Museum / Frank Zörner",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:KP303A,_KP303B_USSR.jpg"
+    }
+   },
+   {
+    "id": "mosfet",
+    "name": "MOSFET",
+    "text": [
+     "A field-effect transistor whose gate is a metal plate insulated from the channel by a very thin layer of oxide. Voltage on the gate attracts carriers that form a conducting channel between source and drain, and no gate current flows except to charge it. Fully on, a power MOSFET has a resistance of a few thousandths of an ohm, so it switches large currents with little heat.",
+     "- **Spot it:** A flat black package with a mounting hole and three leads in power circuits, and billions of microscopic ones inside every processor.",
+     "> **Exam check:** Like every field-effect transistor, its electrodes are the **gate, drain, and source** (T6B05)."
+    ],
+    "video": {
+     "id": "AwRJsze_9m4",
+     "title": "MOSFET Explained - How MOSFET Works",
+     "channel": "The Engineering Mindset",
+     "length": "20:14"
+    },
+    "photo": {
+     "author": "Retired electrician",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:IRFI9540_MOS_transistor_01.jpg"
+    }
+   },
+   {
+    "id": "power-transistor",
+    "name": "Power transistor",
+    "text": [
+     "Any transistor, BJT or MOSFET, built with a large silicon chip to carry several amperes. The chip is bonded to a metal tab or case so that waste heat can flow out into a **heat sink**; without one the chip overheats within seconds.",
+     "- **Spot it:** A metal “hat” with two pins, such as the 2N3055, or a tabbed plastic package, bolted to finned aluminum. These are the final amplifier of a transmitter and the pass transistors of a power supply.",
+     "> **Exam check:** Most solid-state transmitters reduce output power as SWR rises in order **to protect the RF output amplifier transistors** (T7C05)."
+    ],
+    "video": {
+     "id": "LC5o2jC3yaw",
+     "title": "Why Electronics Need Cooling - transistor heat sink",
+     "channel": "The Engineering Mindset",
+     "length": "12:44"
+    },
+    "photo": {
+     "author": "Mister rf",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:2N3055_bipolar_power_transistor.jpg"
+    }
+   }
+  ]
+ },
+ {
+  "family": "Building blocks",
+  "lessons": [
+   "T6D"
+  ],
+  "about": [
+   "These parts package the basic components into something that does a complete job: regulating a voltage, protecting a circuit, showing a reading, or carrying a signal cleanly."
+  ],
+  "parts": [
+   {
+    "id": "integrated-circuit",
+    "name": "Integrated circuit (IC)",
+    "text": [
+     "Transistors, diodes, resistors and capacitors are all formed together on one small chip of silicon, joined by microscopic metal tracks, and sealed in a package with pins. One chip can hold anything from a single amplifier to billions of transistors.",
+     "- **Spot it:** A black rectangle with a row of metal legs down each side, in a through-hole package or a smaller surface-mount one. A notch or dot marks pin 1.",
+     "> **Exam check:** An **integrated circuit** combines several semiconductors and other components into one package (T6D09)."
+    ],
+    "video": {
+     "id": "igVtLuqmxyM",
+     "title": "How Integrated Circuits Work - The Learning Circuit",
+     "channel": "element14 presents",
+     "length": "9:23"
+    },
+    "photo": {
+     "author": "Swift.Hg",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:NE555_DIP_%26_SOIC.jpg"
+    }
+   },
+   {
+    "id": "voltage-regulator",
+    "name": "Voltage regulator",
+    "text": [
+     "An integrated circuit that compares its output with an internal reference voltage and continually adjusts a built-in transistor to hold the output constant, whatever the input voltage or load current does, within its limits. A linear regulator gets rid of the excess voltage as heat, which is why it has a metal tab for a heat sink.",
+     "- **Spot it:** A three-lead tabbed package marked 7805 for 5 V or 7812 for 12 V: input, ground, output. Low-current versions such as the 78L05 look like a small transistor.",
+     "> **Exam check:** A **regulator** controls the amount of voltage from a power supply (T6D05)."
+    ],
+    "video": {
+     "id": "OAoEWaGtQjs",
+     "title": "Linear Voltage Regulators (LM7805) | AO #17",
+     "channel": "AddOhms",
+     "length": "6:36"
+    },
+    "photo": {
+     "author": "Christoph D",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Voltage_Regulator.png"
+    }
+   },
+   {
+    "id": "fuse",
+    "name": "Fuse",
+    "text": [
+     "A thin wire or metal strip designed to be the weakest link. If the current exceeds its rating, the strip heats, melts and opens the circuit before the wiring or equipment can overheat. It must be replaced with one of the same rating.",
+     "- **Spot it:** A small glass tube with metal end caps and a visible wire, or a colored plastic blade fuse in vehicles. Component 2 in Figure T-2 is a fuse.",
+     "> **Exam check:** A fuse removes power in case of an overload (T0A04) and goes **in series with the hot conductor only** (T0A08). Replacing a 5-ampere fuse with a 20-ampere one could let excessive current cause a fire (T0A05)."
+    ],
+    "video": {
+     "id": "gDBUqeqx5t4",
+     "title": "How Fuses and Circuit Breakers Work | Ask This Old House",
+     "channel": "This Old House",
+     "length": "3:17"
+    },
+    "photo": {
+     "author": "DeltaFalcon",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Tektronixoscilloscope442backfuse-ccbysawikipedia.jpg"
+    }
+   },
+   {
+    "id": "indicator-lamp",
+    "name": "Incandescent lamp",
+    "text": [
+     "Current heats a thin tungsten filament inside a glass bulb until it glows white-hot. It is simply a resistor run hot enough to give off light, so it works on AC or DC in either direction, but most of the energy becomes heat.",
+     "- **Spot it:** A small glass bulb with a visible filament, like the pilot light glowing behind its window in the photo. Panel and dial lamps in older equipment were this type; LEDs have mostly replaced them.",
+     "> **Exam check:** Component 3 in Figure T-1 is a **lamp** (T6C04)."
+    ],
+    "video": {
+     "id": "DIGqBb3iZPo",
+     "title": "Light bulb filament",
+     "channel": "engineerguy",
+     "length": "3:38"
+    },
+    "photo": {
+     "author": "Retired electrician",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Technics_RS-M270x_dbx_incandescent_pilot_light.jpg"
+    }
+   },
+   {
+    "id": "panel-meter",
+    "name": "Analog panel meter",
+    "text": [
+     "A coil of fine wire pivots between the poles of a permanent magnet. Current through the coil makes it twist against a hairspring, moving a pointer across a scale in proportion to the current. Added resistors turn the same movement into a voltmeter or ammeter of any range.",
+     "- **Spot it:** A window with a needle and a printed scale: the signal-strength, power and SWR meters on a radio. The one pictured reads microamperes either side of zero.",
+     "> **Exam check:** A **meter** displays an electrical quantity as a numeric value (T6D04)."
+    ],
+    "video": {
+     "id": "wbRx5cQZ8Ts",
+     "title": "#235: Basics of Analog Panel Meters | Analog meter movements | D'Arsonval",
+     "channel": "w2aew",
+     "length": "16:05"
+    },
+    "photo": {
+     "author": "Rouslan Nabioullin",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Zero-Center_Ammeter.JPG"
+    }
+   },
+   {
+    "id": "multimeter",
+    "name": "Digital multimeter",
+    "text": [
+     "An integrated circuit samples the voltage at its input and converts it to a number on the display. To measure current, it reads the voltage across a small internal resistor. To measure resistance, it passes a small known current through the part and measures the voltage that results.",
+     "- **Spot it:** A handheld box with a rotary range switch, a display and two test leads: red for positive, black for common.",
+     "> **Exam check:** A voltmeter is connected **in parallel** with the component to measure applied voltage (T7D02)."
+    ],
+    "video": {
+     "id": "TdUK6RPdIrA",
+     "title": "How to Use a Multimeter for Beginners - How to Measure Voltage, Resistance, Continuity and Amps",
+     "channel": "Ratchets And Wrenches",
+     "length": "8:08"
+    },
+    "photo": {
+     "author": "Jacek Halicki",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:2017_Cyfrowy_miernik_uniwersalny.jpg"
+    }
+   },
+   {
+    "id": "coaxial-cable",
+    "name": "Shielded and coaxial cable",
+    "text": [
+     "The signal wire is surrounded by a conductive braid or foil connected to ground. Outside interference lands on the shield instead of the signal wire, and the signal's own field is kept inside. **Coaxial cable** is a shielded cable with precisely controlled spacing between the center conductor and the shield, which gives it a fixed impedance, usually 50 ohms in amateur stations.",
+     "- **Spot it:** A round cable with a center wire, plastic insulation, a woven copper braid and an outer jacket, as in the stripped RG-213 pictured.",
+     "> **Exam check:** A reason to use **shielded wire** is to prevent coupling of unwanted signals to or from the wire (T6D03)."
+    ],
+    "video": {
+     "id": "-LgcGpXKIG4",
+     "title": "What Is Coax Cable? How Does Coaxial Cable Work? How To Test A Coax Cable: Beginners Guide.",
+     "channel": "Just4Parts",
+     "length": "10:57"
+    },
+    "photo": {
+     "author": "Appaloosa",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Rg213_1.jpg"
+    }
+   },
+   {
+    "id": "quartz-crystal",
+    "name": "Quartz crystal",
+    "text": [
+     "A thin slice of quartz sits between two metal electrodes. Quartz is piezoelectric: voltage makes it flex, and flexing makes voltage, so it rings mechanically at one extremely precise frequency set by its thickness. Electrically it behaves like a tuned circuit thousands of times sharper than a coil and capacitor, which keeps oscillators on frequency and makes narrow filters possible.",
+     "- **Spot it:** A small silver metal can with two leads, stamped with its frequency, such as 16.000 MHz."
+    ],
+    "video": {
+     "id": "OBRRbWNGn64",
+     "title": "The Secret Science of Quartz Resonators",
+     "channel": "ElectronicsNotes",
+     "length": "7:17"
+    },
+    "photo": {
+     "author": "oomlout",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:16MHZ_Crystal.jpg"
+    }
+   }
+  ]
+ }
+]
