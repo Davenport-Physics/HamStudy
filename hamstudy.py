@@ -47,7 +47,7 @@ def ensure_qt_python():
 
 ensure_qt_python()
 
-from PySide6.QtCore import QPoint, Qt, QTimer  # noqa: E402
+from PySide6.QtCore import QPoint, QRect, QSize, Qt, QTimer  # noqa: E402
 from PySide6.QtGui import QColor, QFont, QFontDatabase, QKeySequence, QPixmap, QShortcut  # noqa: E402
 from PySide6.QtWidgets import (  # noqa: E402
     QApplication,
@@ -57,6 +57,7 @@ from PySide6.QtWidgets import (  # noqa: E402
     QGraphicsDropShadowEffect,
     QHBoxLayout,
     QLabel,
+    QLayout,
     QListWidget,
     QListWidgetItem,
     QMainWindow,
@@ -78,6 +79,7 @@ from agent_context import (  # noqa: E402
     LETTERS,
     PageContext,
     default_agent_key,
+    gallery_context,
     lesson_context,
     question_context,
     resolve_agent_binary,
@@ -106,6 +108,7 @@ FOOTER_BG = "#efefe6"
 DATA = APP_DIR / "data"
 REVISED = {"T1C01", "T5A05", "T7A09", "T0A10"}
 SHORT_SECTION_TITLES = {"T6": "Electronic components", "T7": "Practical circuits"}
+GALLERY_SECTION = "T6"
 
 BOOK_URL = "https://www.kb6nu.com/wp-content/uploads/2026/09/2026-no-nonsense-tech-study-guide-v2-pdf.pdf"
 # Printed pages in Dan Romanchik's September 2026 revision. PDF pages include five front pages.
@@ -143,6 +146,15 @@ def load_groups():
 
 def pool_page(question):
     return f"{BASE_PDF}#page={question['page']}"
+
+
+def load_gallery():
+    """Component families for the T6 gallery: photo, working principle and video per part."""
+    return json.loads((DATA / "components.json").read_text(encoding="utf-8"))
+
+
+def video_url(video):
+    return f"https://www.youtube.com/watch?v={video['id']}"
 
 
 def make_exam(groups):
@@ -723,6 +735,81 @@ class ContextPopover(QFrame):
         super().leaveEvent(event)
 
 
+class FlowLayout(QLayout):
+    """Lays widgets out left to right and wraps them onto further rows, like words."""
+
+    def __init__(self, parent: QWidget | None = None, spacing: int = 6):
+        super().__init__(parent)
+        self._items = []
+        self.setContentsMargins(0, 0, 0, 0)
+        self.setSpacing(spacing)
+
+    def addItem(self, item):
+        self._items.append(item)
+
+    def count(self):
+        return len(self._items)
+
+    def itemAt(self, index):
+        return self._items[index] if 0 <= index < len(self._items) else None
+
+    def takeAt(self, index):
+        return self._items.pop(index) if 0 <= index < len(self._items) else None
+
+    def expandingDirections(self):
+        return Qt.Orientation(0)
+
+    def hasHeightForWidth(self):
+        return True
+
+    def heightForWidth(self, width):
+        return self._arrange(QRect(0, 0, width, 0), apply=False)
+
+    def setGeometry(self, rect):
+        super().setGeometry(rect)
+        self._arrange(rect, apply=True)
+
+    def sizeHint(self):
+        return self.minimumSize()
+
+    def minimumSize(self):
+        size = QSize()
+        for item in self._items:
+            size = size.expandedTo(item.minimumSize())
+        return size
+
+    def _arrange(self, rect: QRect, *, apply: bool) -> int:
+        x, y, row_height = rect.x(), rect.y(), 0
+        gap = self.spacing()
+        for item in self._items:
+            hint = item.sizeHint()
+            if x > rect.x() and x + hint.width() > rect.x() + rect.width():
+                x, y, row_height = rect.x(), y + row_height + gap, 0
+            if apply:
+                item.setGeometry(QRect(QPoint(x, y), hint))
+            x += hint.width() + gap
+            row_height = max(row_height, hint.height())
+        return y + row_height - rect.y()
+
+
+class PhotoLabel(QLabel):
+    """A photograph that runs a callback when clicked."""
+
+    def __init__(self, pixmap: QPixmap, on_click, tooltip: str = ""):
+        super().__init__()
+        self.setPixmap(pixmap)
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setToolTip(tooltip)
+        self.setStyleSheet("padding-top: 4px; padding-bottom: 2px;")
+        self.on_click = on_click
+
+    def mouseReleaseEvent(self, event):
+        inside = self.rect().contains(event.position().toPoint())
+        if event.button() == Qt.MouseButton.LeftButton and inside:
+            self.on_click()
+        super().mouseReleaseEvent(event)
+
+
 class Document(QScrollArea):
     """Scrollable, reflowing editorial document with selectable text, controls, and figures."""
 
@@ -927,10 +1014,42 @@ class Document(QScrollArea):
         else:
             self._add(widget, Qt.AlignmentFlag.AlignLeft)
 
+    def button_row(self, buttons: list[QPushButton]):
+        """Buttons side by side, wrapping onto further rows like words."""
+        row = QWidget()
+        flow = FlowLayout(row)
+        for btn in buttons:
+            flow.addWidget(btn)
+        self._add(row)
+
     def link(self, title: str, url: str):
         btn = make_button(f"{title}  ↗", lambda u=url: webbrowser.open(u), obj_name="LinkBtn")
         btn.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
         self.embed(btn)
+
+    def text_link(self, title: str, url: str, *, credit: bool = False):
+        """A link drawn as wrapping text, for titles too long for a link button."""
+        color = MUTED if credit else TEAL
+        decoration = "none" if credit else "underline"
+        anchor = (
+            f'<a href="{html.escape(url, quote=True)}" '
+            f'style="color: {color}; text-decoration: {decoration};">'
+            f"{html.escape(title)}&nbsp;&nbsp;↗</a>"
+        )
+        lbl = self._make_label(
+            anchor, family=self.sans, size=8.5 if credit else 10, color=color, rich=True
+        )
+        lbl.setTextInteractionFlags(
+            Qt.TextInteractionFlag.LinksAccessibleByMouse
+            | Qt.TextInteractionFlag.LinksAccessibleByKeyboard
+        )
+        self._add(lbl)
+
+    def photo(self, path: Path, on_click, tooltip: str = ""):
+        """An inline photograph that runs `on_click` when clicked."""
+        pix = QPixmap(str(path))
+        if not pix.isNull():
+            self.embed(PhotoLabel(pix, on_click, tooltip))
 
     def figure(self, name: str):
         path = DATA / f"{name}.png"
@@ -971,6 +1090,9 @@ class HamStudyWindow(QMainWindow):
         self.groups = load_groups()
         self.chapters = load_chapters()
         self.textbook_pages = json.loads((DATA / "textbook-pages.json").read_text(encoding="utf-8"))
+        self.gallery = load_gallery()
+        self.family = 0
+        self.in_gallery = False
         self.group = next(iter(self.groups))
         self.in_depth = False
         self.attempt_state: dict | None = None
@@ -1252,8 +1374,10 @@ class HamStudyWindow(QMainWindow):
         if code != self.group[:2]:
             self.show_group(next(g for g in self.groups if g.startswith(code)))
 
-    def show_group(self, group: str):
+    def _set_group(self, group: str, *, gallery: bool = False):
+        """Point the section rail, lesson tabs, and quiz scope at one lesson group."""
         self.group = group
+        self.in_gallery = gallery
         section = group[:2]
         self._updating_rail = True
         self.section_list.setCurrentItem(self.section_items[section])
@@ -1268,8 +1392,16 @@ class HamStudyWindow(QMainWindow):
                 widget.deleteLater()
         for code in self.groups:
             if code.startswith(section):
-                btn = make_button(code, lambda g=code: self.show_group(g), primary=(code == group))
+                btn = make_button(
+                    code, lambda g=code: self.show_group(g), primary=(code == group and not gallery)
+                )
                 self.tabs_layout.insertWidget(self.tabs_layout.count() - 1, btn)
+        if section == GALLERY_SECTION:
+            self.tabs_layout.insertSpacing(self.tabs_layout.count() - 1, 8)
+            self.tabs_layout.insertWidget(
+                self.tabs_layout.count() - 1,
+                make_button("Component gallery", self.open_gallery, primary=gallery),
+            )
 
         self._updating_scope = True
         self.scope_combo.clear()
@@ -1278,6 +1410,9 @@ class HamStudyWindow(QMainWindow):
         self.scope_combo.setCurrentIndex(0)
         self._updating_scope = False
         self._update_quiz_length()
+
+    def show_group(self, group: str):
+        self._set_group(group)
         self.read_lesson(in_depth=False)
 
     def _on_scope_changed(self, _index: int):
@@ -1314,6 +1449,7 @@ class HamStudyWindow(QMainWindow):
             doc.render_lines(body.splitlines())
             doc.embed(make_button("Read in depth  →", lambda: self.read_lesson(True), primary=True))
 
+        self._gallery_links(group)
         doc.line("Sources and further reading", "section")
         page = BOOK_PAGES[group]
         resolved_sources = [
@@ -1348,6 +1484,85 @@ class HamStudyWindow(QMainWindow):
                 textbook_page=page,
                 sources=resolved_sources,
                 figures=figures,
+            )
+        )
+
+    # --- Component gallery ---
+
+    def _families_for(self, group: str) -> list[int]:
+        return [i for i, entry in enumerate(self.gallery) if group in entry["lessons"]]
+
+    def _gallery_links(self, group: str):
+        """Shortcuts from a lesson to the component families it covers."""
+        families = self._families_for(group)
+        if not families:
+            return
+        doc = self.library_doc
+        doc.line("See the real parts", "section")
+        doc.line("Photos, how each type works, and a video for every component in this lesson.")
+        doc.button_row(
+            [
+                make_button(f"{self.gallery[i]['family']}  →", lambda i=i: self.show_gallery(i))
+                for i in families
+            ]
+        )
+
+    def open_gallery(self):
+        """Open the gallery where it was left, or at a family the current lesson covers."""
+        covering = self._families_for(self.group)
+        keep = self.family in covering or not covering
+        self.show_gallery(self.family if keep else covering[0])
+
+    def show_gallery(self, family: int):
+        """Photo, working principle, and video for every part in one component family."""
+        self.popover.hide_now()
+        self.family = family
+        entry = self.gallery[family]
+        lessons = entry["lessons"]
+        self._set_group(self.group if self.group in lessons else lessons[0], gallery=True)
+
+        doc = self.library_doc
+        doc.clear(section_code=GALLERY_SECTION, enable_notes=True)
+        section_title = SECTIONS[GALLERY_SECTION]
+        doc.line(f"{GALLERY_SECTION}    /    {section_title}    /    Component gallery", "meta")
+        doc.line(entry["family"], "title")
+        doc.button_row(
+            [
+                make_button(
+                    other["family"], lambda i=index: self.show_gallery(i), primary=(index == family)
+                )
+                for index, other in enumerate(self.gallery)
+            ]
+        )
+        doc.render_lines(entry["about"])
+        doc.line("Select a photo or its Watch link to open a video about that part.", "meta")
+
+        parts = []
+        for part in entry["parts"]:
+            video, photo = part["video"], part["photo"]
+            url = video_url(video)
+            watch = f"{video['title']}  ·  {video['channel']}  ({video['length']})"
+            image = DATA / "components" / f"{part['id']}.png"
+            doc.line(part["name"], "section")
+            doc.photo(image, lambda u=url: webbrowser.open(u), tooltip=f"Watch: {video['title']}")
+            doc.render_lines(part["text"])
+            doc.text_link(f"Watch  ·  {watch}", url)
+            doc.text_link(
+                f"Photo  ·  {photo['author']}  ·  {photo['license']}  ·  Wikimedia Commons",
+                photo["source"],
+                credit=True,
+            )
+            parts.append((part["name"], part["text"], watch, url, image))
+        doc.finish()
+
+        self._publish_context(
+            gallery_context(
+                family=entry["family"],
+                section=GALLERY_SECTION,
+                section_title=section_title,
+                lessons=lessons,
+                about=entry["about"],
+                parts=parts,
             )
         )
 
@@ -1404,6 +1619,8 @@ class HamStudyWindow(QMainWindow):
         self.setWindowTitle("HamStudy · Technician study library")
         if study_group is not None:
             self.show_group(study_group)
+        elif self.in_gallery:
+            self.show_gallery(self.family)
         else:
             self.read_lesson(self.in_depth)
 

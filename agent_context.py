@@ -118,6 +118,47 @@ def lesson_context(
     )
 
 
+def gallery_context(
+    *,
+    family: str,
+    section: str,
+    section_title: str,
+    lessons: list[str],
+    about: list[str],
+    parts: list[tuple[str, list[str], str, str, Path]],
+) -> PageContext:
+    """Snapshot of one component-gallery family: (name, lines, video, video URL, photo) per part."""
+    out = [
+        f"# HamStudy Current Page — {family} (Component gallery)",
+        "",
+        "- **View:** Component gallery (photo, working principle, and video for each part)",
+        f"- **Section:** {section} — {section_title}",
+        f"- **Component family:** {family}",
+        f"- **Related lessons:** {', '.join(lessons)}",
+        "",
+        "## Tutor Instructions",
+        "The student is browsing photographs and explanations of real electronic components. "
+        "Help them understand how each part works, how to recognize it, and where it appears "
+        "in a radio. Connect explanations back to the Technician exam material when helpful.",
+        "",
+        "## Page Content",
+        "",
+    ]
+    for line in about:
+        out.extend([line, ""])
+    for name, lines, video, video_link, photo in parts:
+        out.extend([f"### {name}", ""])
+        for line in lines:
+            out.extend([line, ""])
+        out.append(f"- Video: [{video}]({video_link})")
+        out.append(f"- Photo: `{photo.relative_to(APP_DIR)}`")
+        out.append("")
+    return PageContext(
+        label=f"Gallery · {family}",
+        markdown="\n".join(out).strip() + "\n",
+    )
+
+
 def question_context(
     *,
     attempt_title: str,
