@@ -1,30 +1,105 @@
-"""Native desktop reader and practice sessions for HamStudy."""
+"""Native Qt 6 desktop reader, practice sessions, and embedded agent terminal for HamStudy."""
 
+from collections import defaultdict
+import html
 import json
 import os
+from pathlib import Path
 import random
 import re
-import tkinter as tk
-import webbrowser
-from tkinter import font, messagebox, ttk
-from collections import defaultdict
-from pathlib import Path
+import subprocess
+import sys
 from urllib.parse import urlsplit
+import webbrowser
 
-from lessons import BASE_PDF, LESSONS, PASS_RULE, POOL, SECTIONS, SOURCE_TITLES
+
+def ensure_qt_python():
+    """Re-exec with system Python if this environment lacks PySide6 + QtWebEngine."""
+    try:
+        import PySide6.QtWebChannel  # noqa: F401
+        import PySide6.QtWebEngineWidgets  # noqa: F401
+        import PySide6.QtWidgets  # noqa: F401
+        return
+    except Exception:
+        pass
+    if sys.platform != "linux" or os.environ.get("HAMSTUDY_NO_REEXEC"):
+        raise SystemExit(
+            "HamStudy requires PySide6 (QtWidgets, QtWebEngineWidgets, QtWebChannel). "
+            "Run with system Python (/usr/bin/python3) or recreate .venv with --system-site-packages."
+        )
+    system_python = Path("/usr/bin/python3")
+    if not system_python.is_file() or system_python.resolve() == Path(sys.executable).resolve():
+        raise SystemExit("HamStudy requires PySide6 with QtWebEngineWidgets.")
+    check = subprocess.run(
+        [
+            str(system_python),
+            "-c",
+            "import PySide6.QtWidgets, PySide6.QtWebEngineWidgets, PySide6.QtWebChannel",
+        ],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    if check.returncode != 0:
+        raise SystemExit("HamStudy requires PySide6 with QtWebEngineWidgets.")
+    env = {**os.environ, "HAMSTUDY_NO_REEXEC": "1"}
+    os.execve(str(system_python), [str(system_python), *sys.argv], env)
+
+
+ensure_qt_python()
+
+from PySide6.QtCore import Qt, QTimer  # noqa: E402
+from PySide6.QtGui import QFont, QFontDatabase, QKeySequence, QPixmap, QShortcut  # noqa: E402
+from PySide6.QtWidgets import (  # noqa: E402
+    QApplication,
+    QButtonGroup,
+    QComboBox,
+    QFrame,
+    QHBoxLayout,
+    QLabel,
+    QListWidget,
+    QListWidgetItem,
+    QMainWindow,
+    QMessageBox,
+    QPushButton,
+    QRadioButton,
+    QScrollArea,
+    QSizePolicy,
+    QSpinBox,
+    QSplitter,
+    QStackedWidget,
+    QVBoxLayout,
+    QWidget,
+)
+
+from agent_context import (  # noqa: E402
+    AGENTS,
+    APP_DIR,
+    LETTERS,
+    PageContext,
+    default_agent_key,
+    lesson_context,
+    question_context,
+    resolve_agent_binary,
+    summary_context,
+    write_context,
+)
+from lessons import BASE_PDF, LESSONS, PASS_RULE, POOL, SECTIONS, SOURCE_TITLES  # noqa: E402
+from qt_terminal import TERM_BAR_BG, TERM_BG, TERM_FG, TerminalPane  # noqa: E402
 
 PAPER = "#fbfaf5"
 INK = "#182f31"
 MUTED = "#4a6260"
 TEAL = "#146257"
+TEAL_HOVER = "#1a7a6c"
 PALE = "#dcece5"
 LINE = "#c9d6ce"
 WHITE = "#ffffff"
+TIP_BG = "#f1efe2"
+FOOTER_BG = "#efefe6"
 
-
-DATA = Path(__file__).resolve().parent / "data"
-LETTERS = "ABCD"
+DATA = APP_DIR / "data"
 REVISED = {"T1C01", "T5A05", "T7A09", "T0A10"}
+SHORT_SECTION_TITLES = {"T6": "Electronic components", "T7": "Practical circuits"}
 
 BOOK_URL = "https://www.kb6nu.com/wp-content/uploads/2026/09/2026-no-nonsense-tech-study-guide-v2-pdf.pdf"
 # Printed pages in Dan Romanchik's September 2026 revision. PDF pages include five front pages.
@@ -74,80 +149,515 @@ def question_set(groups, section):
     return [q for group, pool in groups.items() if group.startswith(section) for q in pool]
 
 
-def button(parent, title, action, *, primary=False):
-    return tk.Button(
-        parent, text=title, command=action, bg=TEAL if primary else PAPER,
-        fg=WHITE if primary else INK, activebackground=PALE, activeforeground=INK,
-        relief="flat", highlightthickness=1, highlightbackground=LINE,
-        highlightcolor=TEAL, padx=12, pady=6, cursor="hand2",
-    )
+def pick_font_family(candidates: tuple[str, ...], fallback: str) -> str:
+    available = set(QFontDatabase.families())
+    for name in candidates:
+        if name in available:
+            return name
+    return fallback
 
 
-def window_size(window, width, height):
-    width = min(width, int(window.winfo_screenwidth() * .94))
-    height = min(height, int(window.winfo_screenheight() * .86))
-    window.geometry(f"{width}x{height}")
-    window.minsize(min(640, width), min(440, height))
+def format_inline_html(text: str) -> str:
+    """Convert **bold** and *italic* inline markers to safe HTML."""
+    parts = re.split(r"(\*\*[^*]+\*\*|\*[^*\n]+\*)", text)
+    out = []
+    for part in parts:
+        if not part:
+            continue
+        if part.startswith("**") and part.endswith("**"):
+            out.append(f"<b>{html.escape(part[2:-2])}</b>")
+        elif part.startswith("*") and part.endswith("*") and len(part) > 2:
+            out.append(f"<i>{html.escape(part[1:-1])}</i>")
+        else:
+            out.append(html.escape(part))
+    return "".join(out)
 
 
-class Document(tk.Frame):
-    """A scrollable, selectable document with native controls and inline figures."""
+def make_button(label: str, callback, *, primary: bool = False, obj_name: str | None = None):
+    btn = QPushButton(label)
+    btn.setObjectName(obj_name or ("PrimaryBtn" if primary else "SecondaryBtn"))
+    btn.setCursor(Qt.CursorShape.PointingHandCursor)
+    btn.clicked.connect(lambda _checked=False, cb=callback: cb())
+    return btn
 
-    def __init__(self, parent):
-        super().__init__(parent, bg=PAPER)
-        self.text = tk.Text(self, wrap="word", bg=PAPER, fg=INK, relief="flat",
-                            highlightthickness=0, padx=34, pady=18, cursor="arrow",
-                            width=1, height=1, borderwidth=0, spacing3=5)
-        scroll = ttk.Scrollbar(self, command=self.text.yview)
-        self.text.configure(yscrollcommand=scroll.set)
-        scroll.pack(side="right", fill="y")
-        self.text.pack(fill="both", expand=True)
-        for tag, style in {
-            "title": dict(font="Heading", spacing3=12),
-            "section": dict(font="Subheading", foreground=TEAL, spacing1=18, spacing3=7),
-            "body": dict(font="Reading", spacing2=5, spacing3=11, rmargin=24),
-            "bold": dict(font="ReadingBold"),
-            "bullet": dict(font="Reading", lmargin1=16, lmargin2=32, rmargin=24,
-                           spacing2=4, spacing3=6),
-            "tip": dict(font="Reading", foreground=INK, background="#f1efe2",
-                        lmargin1=14, lmargin2=14, rmargin=24, spacing1=8,
-                        spacing2=4, spacing3=10),
-            "equation": dict(font="Reading", foreground=INK, background=PALE,
-                             lmargin1=14, lmargin2=14, rmargin=24, spacing1=8,
-                             spacing2=4, spacing3=10),
-            "meta": dict(font="SmallBold", foreground=MUTED, spacing3=6),
-            "good": dict(font="SmallBold", foreground=TEAL),
-            "bad": dict(font="SmallBold", foreground="#933c23"),
-            "right_mark": dict(font="Reading", foreground=TEAL),
-            "wrong_mark": dict(font="Reading", foreground="#933c23"),
-        }.items():
-            self.text.tag_configure(tag, **style)
-        self.text.tag_raise("bold")
-        self.images = []
-        self.controls = []
+
+def build_stylesheet(sans: str, serif: str) -> str:
+    return f"""
+QMainWindow, QWidget#RootWidget {{
+    background-color: {PAPER};
+    color: {INK};
+    font-family: "{sans}", sans-serif;
+    font-size: 10pt;
+}}
+
+QWidget#HeaderBar {{
+    background-color: {INK};
+    color: {WHITE};
+}}
+
+QLabel#BrandLabel {{
+    color: {WHITE};
+    font-family: "{sans}", sans-serif;
+    font-size: 13pt;
+    font-weight: 700;
+}}
+
+QLabel#SubtitleLabel {{
+    color: #c8dcd6;
+    font-size: 10pt;
+    padding-left: 10px;
+}}
+
+QWidget#Rail {{
+    background-color: {PALE};
+    border-right: 1px solid {LINE};
+}}
+
+QLabel#RailHeading {{
+    color: {MUTED};
+    font-size: 9.5pt;
+    font-weight: 700;
+    padding: 0 6px 4px 6px;
+}}
+
+QListWidget#SectionList {{
+    background-color: transparent;
+    border: none;
+    outline: none;
+    font-size: 10pt;
+}}
+
+QListWidget#SectionList::item {{
+    color: {INK};
+    padding: 7px 10px;
+    border-radius: 6px;
+    margin: 1px 0;
+}}
+
+QListWidget#SectionList::item:hover {{
+    background-color: #cbe2d8;
+}}
+
+QListWidget#SectionList::item:selected {{
+    background-color: {TEAL};
+    color: {WHITE};
+    font-weight: 600;
+}}
+
+QWidget#LessonTabs {{
+    background-color: {PAPER};
+    border-bottom: 1px solid #e6ece7;
+}}
+
+QWidget#FooterBar {{
+    background-color: {FOOTER_BG};
+    border-top: 1px solid {LINE};
+}}
+
+QWidget#AttemptBar {{
+    background-color: #213d40;
+}}
+
+QLabel#AttemptTitle {{
+    color: {WHITE};
+    font-size: 11.5pt;
+    font-weight: 700;
+}}
+
+QLabel#AttemptStatus {{
+    color: #d3e5df;
+    font-size: 10pt;
+}}
+
+QWidget#AttemptNav {{
+    background-color: {PALE};
+    border-top: 1px solid {LINE};
+}}
+
+QScrollArea#DocScroll, QWidget#DocCanvas {{
+    background-color: {PAPER};
+    border: none;
+}}
+
+QPushButton#PrimaryBtn {{
+    background-color: {TEAL};
+    color: {WHITE};
+    border: 1px solid {TEAL};
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-weight: 600;
+}}
+
+QPushButton#PrimaryBtn:hover {{
+    background-color: {TEAL_HOVER};
+    border-color: {TEAL_HOVER};
+}}
+
+QPushButton#PrimaryBtn:disabled {{
+    background-color: #8ab3ac;
+    border-color: #8ab3ac;
+    color: #eef6f4;
+}}
+
+QPushButton#SecondaryBtn {{
+    background-color: {PAPER};
+    color: {INK};
+    border: 1px solid {LINE};
+    border-radius: 6px;
+    padding: 6px 13px;
+    font-weight: 500;
+}}
+
+QPushButton#SecondaryBtn:hover {{
+    background-color: {PALE};
+    border-color: {TEAL};
+}}
+
+QPushButton#SecondaryBtn:disabled {{
+    color: #93a6a2;
+    border-color: #d8e1dc;
+}}
+
+QPushButton#HeaderBtn {{
+    background-color: #244245;
+    color: {WHITE};
+    border: 1px solid #355a5e;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-weight: 500;
+}}
+
+QPushButton#HeaderBtn:hover {{
+    background-color: #2e5357;
+}}
+
+QPushButton#HeaderBtn:checked {{
+    background-color: {TEAL};
+    border-color: #289080;
+}}
+
+QComboBox#AgentCombo {{
+    background-color: #244245;
+    color: {WHITE};
+    border: 1px solid #355a5e;
+    border-radius: 6px;
+    padding: 4px 10px;
+    min-width: 112px;
+}}
+
+QComboBox#AgentCombo:hover {{
+    background-color: #2e5357;
+}}
+
+QComboBox#AgentCombo QAbstractItemView {{
+    background-color: {WHITE};
+    color: {INK};
+    selection-background-color: {TEAL};
+    selection-color: {WHITE};
+    border: 1px solid {LINE};
+    padding: 2px;
+}}
+
+QComboBox#ScopeCombo, QSpinBox#CountSpin {{
+    background-color: {WHITE};
+    color: {INK};
+    border: 1px solid {LINE};
+    border-radius: 5px;
+    padding: 4px 8px;
+}}
+
+QPushButton#LinkBtn {{
+    background-color: transparent;
+    color: {TEAL};
+    border: none;
+    border-radius: 4px;
+    padding: 2px 4px;
+    text-align: left;
+    font-family: "{sans}", sans-serif;
+    font-size: 10pt;
+    text-decoration: underline;
+}}
+
+QPushButton#LinkBtn:hover {{
+    background-color: {PALE};
+    color: {INK};
+}}
+
+QFrame#TipCard {{
+    background-color: {TIP_BG};
+    border-left: 3px solid #b89d5b;
+    border-radius: 5px;
+}}
+
+QFrame#EquationCard {{
+    background-color: {PALE};
+    border-left: 3px solid {TEAL};
+    border-radius: 5px;
+}}
+
+QFrame#ChoiceCard {{
+    background-color: {PAPER};
+    border: 1px solid transparent;
+    border-radius: 6px;
+}}
+
+QFrame#ChoiceCard:hover {{
+    background-color: #eef5f1;
+    border-color: {LINE};
+}}
+
+QFrame#ChoiceCard[selected="true"] {{
+    background-color: #e6f2ec;
+    border-color: {TEAL};
+}}
+
+QLabel#ChoiceText {{
+    font-family: "{serif}", serif;
+    font-size: 13.5pt;
+    color: {INK};
+    background-color: transparent;
+}}
+
+QWidget#TerminalPane {{
+    background-color: {TERM_BG};
+    border-left: 1px solid #22383b;
+}}
+
+QWidget#TerminalBar {{
+    background-color: {TERM_BAR_BG};
+    border-bottom: 1px solid #243b3e;
+}}
+
+QLabel#TerminalPill {{
+    background-color: #1f373a;
+    color: #b7dbd2;
+    border-radius: 10px;
+    padding: 3px 10px;
+    font-size: 9pt;
+    font-weight: 600;
+}}
+
+QPushButton#TermBtn {{
+    background-color: #213a3d;
+    color: {TERM_FG};
+    border: 1px solid #325256;
+    border-radius: 5px;
+    padding: 3px 10px;
+    font-size: 9.5pt;
+}}
+
+QPushButton#TermBtn:hover {{
+    background-color: #2b4b4f;
+}}
+
+QSplitter::handle {{
+    background-color: {LINE};
+    width: 5px;
+}}
+
+QSplitter::handle:hover {{
+    background-color: {TEAL};
+}}
+"""
+
+
+class ChoiceCard(QFrame):
+    """Word-wrapped clickable radio choice card for quizzes and exams."""
+
+    def __init__(self, letter: str, option: str, group: QButtonGroup, on_select):
+        super().__init__()
+        self.setObjectName("ChoiceCard")
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setProperty("selected", False)
+        self.on_select = on_select
+        self.letter = letter
+
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(10, 8, 12, 8)
+        layout.setSpacing(10)
+
+        self.radio = QRadioButton()
+        self.radio.setCursor(Qt.CursorShape.PointingHandCursor)
+        group.addButton(self.radio)
+        layout.addWidget(self.radio, 0, Qt.AlignmentFlag.AlignTop)
+
+        label = QLabel(f"{letter}.   {option}")
+        label.setObjectName("ChoiceText")
+        label.setWordWrap(True)
+        label.setTextInteractionFlags(Qt.TextInteractionFlag.NoTextInteraction)
+        layout.addWidget(label, 1)
+
+        self.radio.toggled.connect(self._on_toggled)
+
+    def _on_toggled(self, checked: bool):
+        self.setProperty("selected", checked)
+        self.style().unpolish(self)
+        self.style().polish(self)
+        if checked:
+            self.on_select(self.letter)
+
+    def set_checked_quietly(self, checked: bool):
+        self.radio.blockSignals(True)
+        self.radio.setChecked(checked)
+        self.radio.blockSignals(False)
+        self.setProperty("selected", checked)
+        self.style().unpolish(self)
+        self.style().polish(self)
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.MouseButton.LeftButton:
+            self.radio.setChecked(True)
+        super().mousePressEvent(event)
+
+
+class Document(QScrollArea):
+    """Scrollable, reflowing editorial document with selectable text, controls, and figures."""
+
+    def __init__(self, sans: str, serif: str):
+        super().__init__()
+        self.setObjectName("DocScroll")
+        self.setWidgetResizable(True)
+        self.setFrameShape(QFrame.Shape.NoFrame)
+        self.sans = sans
+        self.serif = serif
+
+        self.canvas = QWidget()
+        self.canvas.setObjectName("DocCanvas")
+        self.layout = QVBoxLayout(self.canvas)
+        self.layout.setContentsMargins(36, 22, 36, 28)
+        self.layout.setSpacing(10)
+        self.layout.addStretch(1)
+        self.setWidget(self.canvas)
 
     def clear(self):
-        self.text.configure(state="normal")
-        self.text.delete("1.0", "end")
-        self.controls.clear()
-        self.images.clear()
-        self.text.yview_moveto(0)
+        while self.layout.count():
+            item = self.layout.takeAt(0)
+            widget = item.widget()
+            if widget is not None:
+                widget.hide()
+                widget.setParent(None)
+                widget.deleteLater()
+        self.layout.addStretch(1)
+        self.verticalScrollBar().setValue(0)
 
-    def line(self, value, tag="body"):
-        self.text.insert("end", value + "\n", tag)
+    def _add(self, widget: QWidget, alignment=Qt.AlignmentFlag(0)):
+        idx = max(0, self.layout.count() - 1)
+        if alignment:
+            self.layout.insertWidget(idx, widget, 0, alignment)
+        else:
+            self.layout.insertWidget(idx, widget)
 
-    def rich_line(self, value, tag="body"):
-        parts = re.split(r"(\*\*[^*]+\*\*)", value)
-        for part in parts:
-            if not part:
-                continue
-            if part.startswith("**") and part.endswith("**"):
-                self.text.insert("end", part[2:-2], (tag, "bold"))
-            else:
-                self.text.insert("end", part, (tag,))
-        self.text.insert("end", "\n", (tag,))
+    def _make_label(
+        self,
+        content: str,
+        *,
+        family: str,
+        size: float,
+        color: str = INK,
+        bold: bool = False,
+        rich: bool = False,
+        top_pad: int = 0,
+        bottom_pad: int = 0,
+    ) -> QLabel:
+        lbl = QLabel()
+        lbl.setWordWrap(True)
+        lbl.setTextInteractionFlags(
+            Qt.TextInteractionFlag.TextSelectableByMouse
+            | Qt.TextInteractionFlag.TextSelectableByKeyboard
+        )
+        font = QFont(family)
+        font.setPointSizeF(size)
+        font.setBold(bold)
+        font.setStyleStrategy(QFont.StyleStrategy.PreferAntialias)
+        lbl.setFont(font)
+        lbl.setStyleSheet(
+            f"color: {color}; padding-top: {top_pad}px; padding-bottom: {bottom_pad}px;"
+        )
+        if rich:
+            lbl.setTextFormat(Qt.TextFormat.RichText)
+            lbl.setText(f'<div style="line-height: 152%;">{content}</div>')
+        else:
+            lbl.setTextFormat(Qt.TextFormat.PlainText)
+            lbl.setText(content)
+        return lbl
 
-    def render_lines(self, lines):
+    def line(self, value: str, style: str = "body"):
+        if style == "title":
+            self._add(
+                self._make_label(
+                    value, family=self.serif, size=21, bold=True, bottom_pad=4
+                )
+            )
+        elif style == "section":
+            self._add(
+                self._make_label(
+                    value, family=self.sans, size=13, color=TEAL, bold=True, top_pad=12, bottom_pad=2
+                )
+            )
+        elif style == "meta":
+            self._add(
+                self._make_label(
+                    value, family=self.sans, size=9.5, color=MUTED, bold=True, top_pad=4
+                )
+            )
+        elif style == "good":
+            self._add(
+                self._make_label(value, family=self.sans, size=10.5, color=TEAL, bold=True)
+            )
+        elif style == "bad":
+            self._add(
+                self._make_label(value, family=self.sans, size=10.5, color="#933c23", bold=True)
+            )
+        else:
+            self._add(
+                self._make_label(
+                    html.escape(value), family=self.serif, size=13.5, rich=True
+                )
+            )
+
+    def rich_line(self, value: str, style: str = "body"):
+        inner = format_inline_html(value)
+        if style == "bullet":
+            row = QWidget()
+            row_layout = QHBoxLayout(row)
+            row_layout.setContentsMargins(10, 0, 0, 0)
+            row_layout.setSpacing(10)
+            dot = self._make_label("•", family=self.serif, size=13.5, color=TEAL, bold=True)
+            dot.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
+            text = self._make_label(inner, family=self.serif, size=13.5, rich=True)
+            row_layout.addWidget(dot, 0, Qt.AlignmentFlag.AlignTop)
+            row_layout.addWidget(text, 1)
+            self._add(row)
+        elif style == "tip":
+            card = QFrame()
+            card.setObjectName("TipCard")
+            c_layout = QVBoxLayout(card)
+            c_layout.setContentsMargins(14, 10, 14, 10)
+            c_layout.addWidget(self._make_label(inner, family=self.serif, size=13, rich=True))
+            self._add(card)
+        elif style == "equation":
+            card = QFrame()
+            card.setObjectName("EquationCard")
+            c_layout = QVBoxLayout(card)
+            c_layout.setContentsMargins(14, 10, 14, 10)
+            c_layout.addWidget(self._make_label(inner, family=self.sans, size=12.5, rich=True))
+            self._add(card)
+        else:
+            self._add(self._make_label(inner, family=self.serif, size=13.5, rich=True))
+
+    def review_choice(self, marker: str, marker_color: str, option: str, suffix: str):
+        marker_html = (
+            f'<span style="font-family:\'{self.sans}\'; font-weight:700; color:{marker_color};">'
+            f"{html.escape(marker)}</span>"
+        )
+        rest_html = html.escape(f"  {option}{suffix}")
+        self._add(
+            self._make_label(
+                marker_html + rest_html, family=self.serif, size=13.5, rich=True
+            )
+        )
+
+    def render_lines(self, lines: list[str]):
         for line in lines:
             if not line:
                 continue
@@ -156,7 +666,7 @@ class Document(tk.Frame):
             elif line.startswith("= "):
                 self.rich_line(line[2:], "equation")
             elif line.startswith("- "):
-                self.rich_line("•  " + line[2:], "bullet")
+                self.rich_line(line[2:], "bullet")
             elif line.startswith("> "):
                 self.rich_line(line[2:], "tip")
             elif line.startswith("@ "):
@@ -165,328 +675,625 @@ class Document(tk.Frame):
             else:
                 self.rich_line(line, "body")
 
-    def embed(self, widget):
-        self.controls.append(widget)
-        self.text.window_create("end", window=widget)
-        self.text.insert("end", "\n")
+    def embed(self, widget: QWidget, *, stretch: bool = False):
+        if stretch:
+            self._add(widget)
+        else:
+            self._add(widget, Qt.AlignmentFlag.AlignLeft)
 
-    def link(self, title, url):
-        link = tk.Button(self.text, text=title + "  ↗", command=lambda: webbrowser.open(url),
-                         relief="flat", anchor="w", cursor="hand2", fg=TEAL, bg=PAPER,
-                         activebackground=PALE, activeforeground=INK, font="LinkFont",
-                         highlightthickness=1, highlightbackground=PAPER, padx=0, pady=1)
-        self.embed(link)
+    def link(self, title: str, url: str):
+        btn = make_button(f"{title}  ↗", lambda u=url: webbrowser.open(u), obj_name="LinkBtn")
+        btn.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
+        self.embed(btn)
 
-    def figure(self, name):
-        image = tk.PhotoImage(file=str(DATA / f"{name}.png")).subsample(2)
-        self.images.append(image)
-        self.text.image_create("end", image=image)
-        self.text.insert("end", "\n")
-        self.link(f"Open full-size figure {name}", (DATA / f"{name}.png").as_uri())
+    def figure(self, name: str):
+        path = DATA / f"{name}.png"
+        pix = QPixmap(str(path))
+        if not pix.isNull():
+            dpr = max(1.0, self.devicePixelRatioF())
+            target_w = min(460, max(280, pix.width() // 2))
+            scaled = pix.scaledToWidth(
+                int(target_w * dpr), Qt.TransformationMode.SmoothTransformation
+            )
+            scaled.setDevicePixelRatio(dpr)
+            img = QLabel()
+            img.setPixmap(scaled)
+            img.setStyleSheet("padding-top: 4px; padding-bottom: 2px;")
+            self.embed(img)
+        self.link(f"Open full-size figure {name}", path.as_uri())
 
     def finish(self):
-        self.text.configure(state="disabled")
-        self.text.yview_moveto(0)
+        QTimer.singleShot(0, lambda: self.verticalScrollBar().setValue(0))
 
 
-def setup_fonts(root):
-    sans = font.nametofont("TkDefaultFont").actual("family")
-    serif = font.nametofont("TkTextFont").actual("family")
-    available = set(font.families())
-    for candidate in ("Spectral", "Georgia", "Liberation Serif", "Times New Roman"):
-        if candidate in available:
-            serif = candidate
-            break
-    # Keep named fonts alive for as long as the Tk interpreter uses them.
-    root.study_fonts = [
-        font.Font(name="Heading", family=serif, size=22, weight="bold"),
-        font.Font(name="Subheading", family=sans, size=13, weight="bold"),
-        font.Font(name="Reading", family=serif, size=14),
-        font.Font(name="ReadingBold", family=serif, size=14, weight="bold"),
-        font.Font(name="SmallBold", family=sans, size=10, weight="bold"),
-        font.Font(name="LinkFont", family=sans, size=10, underline=True),
-    ]
+class HamStudyWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("HamStudy · Technician study library")
 
+        self.sans = pick_font_family(
+            ("Inter", "Noto Sans", "Adwaita Sans", "Cantarell", "Open Sans",
+             "Liberation Sans", "DejaVu Sans"),
+            "Sans Serif",
+        )
+        self.serif = pick_font_family(
+            ("Spectral", "Noto Serif", "STIX Two Text", "Georgia",
+             "Liberation Serif", "Times New Roman"),
+            "Serif",
+        )
 
-class Library:
-    def __init__(self, root):
-        self.root = root
-        root.title("HamStudy · Technician study library")
-        window_size(root, 1080, 740)
-        root.configure(bg=PAPER)
-        setup_fonts(root)
         self.groups = load_groups()
         self.chapters = load_chapters()
         self.textbook_pages = json.loads((DATA / "textbook-pages.json").read_text(encoding="utf-8"))
+        self.group = next(iter(self.groups))
+        self.in_depth = False
+        self.attempt_state: dict | None = None
+        self.current_context: PageContext | None = None
+        self._updating_rail = False
+        self._updating_scope = False
+        self._terminal_opened_once = False
 
-        header = tk.Frame(root, bg=INK, padx=20, pady=12)
-        header.pack(fill="x")
-        tk.Label(header, text="HamStudy", font="Subheading", fg=WHITE, bg=INK).pack(side="left")
-        tk.Label(header, text="Technician  /  2026–2030", fg="#c8dcd6", bg=INK,
-                 padx=16).pack(side="left")
-        button(header, "Practice exam  →", self.exam, primary=True).pack(side="right")
+        self.setMinimumSize(760, 500)
+        self.resize(1080, 740)
 
-        rail = tk.Frame(root, bg=PALE, padx=12, pady=20)
-        rail.pack(side="left", fill="y")
-        tk.Label(rail, text="Study sections", font="SmallBold", bg=PALE, fg=MUTED,
-                 anchor="w").pack(fill="x", padx=6, pady=(0, 10))
-        style = ttk.Style(root)
-        style.configure("Sections.Treeview", background=PALE, fieldbackground=PALE,
-                        foreground=INK, rowheight=33, borderwidth=0)
-        style.map("Sections.Treeview", background=[("selected", TEAL)],
-                  foreground=[("selected", WHITE)])
-        self.section_list = ttk.Treeview(rail, show="tree", selectmode="browse",
-                                         style="Sections.Treeview", height=10)
-        self.section_list.column("#0", width=232, minwidth=160)
-        short_titles = {"T6": "Electronic components", "T7": "Practical circuits"}
+        root = QWidget()
+        root.setObjectName("RootWidget")
+        root_layout = QVBoxLayout(root)
+        root_layout.setContentsMargins(0, 0, 0, 0)
+        root_layout.setSpacing(0)
+        self.setCentralWidget(root)
+
+        # Top header bar
+        header = QWidget()
+        header.setObjectName("HeaderBar")
+        header_layout = QHBoxLayout(header)
+        header_layout.setContentsMargins(18, 10, 18, 10)
+        header_layout.setSpacing(8)
+
+        brand = QLabel("HamStudy")
+        brand.setObjectName("BrandLabel")
+        subtitle = QLabel("Technician  /  2026–2030")
+        subtitle.setObjectName("SubtitleLabel")
+        header_layout.addWidget(brand)
+        header_layout.addWidget(subtitle)
+        header_layout.addStretch(1)
+
+        self.exam_btn = make_button("Practice exam  →", self.start_exam, primary=True)
+        header_layout.addWidget(self.exam_btn)
+
+        self.back_btn = make_button(
+            "← Study library", self.request_leave_attempt, obj_name="HeaderBtn"
+        )
+        self.back_btn.setVisible(False)
+        header_layout.addWidget(self.back_btn)
+
+        # Agent dropdown + Terminal toggle
+        self.agent_keys = [key for key, _label, _bin in AGENTS]
+        self.agent_combo = QComboBox()
+        self.agent_combo.setObjectName("AgentCombo")
+        self.agent_combo.setToolTip("Select AI agent for the embedded terminal")
+        self.agent_combo.setCursor(Qt.CursorShape.PointingHandCursor)
+        for key, label, _bin in AGENTS:
+            display = label if resolve_agent_binary(key) else f"{label} (not found)"
+            self.agent_combo.addItem(display, key)
+        self.agent_combo.setCurrentIndex(self.agent_keys.index(default_agent_key()))
+        self.agent_combo.currentIndexChanged.connect(self._on_agent_changed)
+        header_layout.addWidget(self.agent_combo)
+
+        self.term_toggle = QPushButton("Terminal")
+        self.term_toggle.setObjectName("HeaderBtn")
+        self.term_toggle.setCheckable(True)
+        self.term_toggle.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.term_toggle.setToolTip("Toggle embedded agent terminal (F9)")
+        self.term_toggle.toggled.connect(self._on_terminal_toggled)
+        header_layout.addWidget(self.term_toggle)
+        root_layout.addWidget(header)
+
+        # Horizontal splitter: Left = Study/Quiz stack, Right = Embedded terminal
+        self.splitter = QSplitter(Qt.Orientation.Horizontal)
+        self.splitter.setChildrenCollapsible(False)
+        root_layout.addWidget(self.splitter, 1)
+
+        self.stack = QStackedWidget()
+        self.library_page = self._build_library_page()
+        self.attempt_page = self._build_attempt_page()
+        self.stack.addWidget(self.library_page)
+        self.stack.addWidget(self.attempt_page)
+        self.splitter.addWidget(self.stack)
+
+        self.terminal_pane = TerminalPane(
+            on_close=lambda: self.term_toggle.setChecked(False), parent=self
+        )
+        self.terminal_pane.setVisible(False)
+        self.splitter.addWidget(self.terminal_pane)
+        self.splitter.setStretchFactor(0, 3)
+        self.splitter.setStretchFactor(1, 2)
+
+        shortcut = QShortcut(QKeySequence("F9"), self)
+        shortcut.setContext(Qt.ShortcutContext.ApplicationShortcut)
+        shortcut.activated.connect(lambda: self.term_toggle.setChecked(not self.term_toggle.isChecked()))
+
+        self.show_group(self.group)
+
+    def _build_library_page(self) -> QWidget:
+        page = QWidget()
+        layout = QHBoxLayout(page)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
+
+        # Left sidebar rail
+        rail = QWidget()
+        rail.setObjectName("Rail")
+        rail.setFixedWidth(252)
+        rail_layout = QVBoxLayout(rail)
+        rail_layout.setContentsMargins(12, 16, 12, 16)
+        rail_layout.setSpacing(6)
+
+        rail_heading = QLabel("Study sections")
+        rail_heading.setObjectName("RailHeading")
+        rail_layout.addWidget(rail_heading)
+
+        self.section_list = QListWidget()
+        self.section_list.setObjectName("SectionList")
+        self.section_list.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.section_items: dict[str, QListWidgetItem] = {}
         for code, full_title in SECTIONS.items():
-            label = short_titles.get(code, full_title)
-            self.section_list.insert("", "end", iid=code, text=f"{code}   {label}")
-        self.section_list.pack(fill="both", expand=True)
-        self.section_list.bind("<<TreeviewSelect>>", self.select_section)
-        button(rail, "Full Technician textbook  ↗",
-               lambda: webbrowser.open(textbook_url())).pack(fill="x", pady=(0, 6))
-        button(rail, "Official question pool  ↗", lambda: webbrowser.open(POOL)).pack(fill="x")
+            label = SHORT_SECTION_TITLES.get(code, full_title)
+            item = QListWidgetItem(f"{code}   {label}")
+            item.setData(Qt.ItemDataRole.UserRole, code)
+            self.section_list.addItem(item)
+            self.section_items[code] = item
+        self.section_list.currentItemChanged.connect(self._on_section_selected)
+        rail_layout.addWidget(self.section_list, 1)
 
-        pane = tk.Frame(root, bg=PAPER)
-        pane.pack(fill="both", expand=True)
-        self.tabs = tk.Frame(pane, bg=PAPER, padx=20, pady=10)
-        self.tabs.pack(fill="x")
-        footer = tk.Frame(pane, bg="#efefe6", padx=16, pady=12)
-        footer.pack(side="bottom", fill="x")
-        self.scope = tk.StringVar()
-        self.scope_box = ttk.Combobox(footer, state="readonly", textvariable=self.scope, width=14)
-        self.scope_box.pack(side="left")
-        self.scope_box.bind("<<ComboboxSelected>>", lambda _: self.set_length())
-        tk.Label(footer, text="Questions", bg=footer["bg"], fg=INK).pack(side="left", padx=(12, 3))
-        self.count = ttk.Spinbox(footer, width=4, from_=1, to=10)
-        self.count.pack(side="left")
-        button(footer, "Start quiz  →", self.quiz, primary=True).pack(side="right")
-        self.doc = Document(pane)
-        self.doc.pack(fill="both", expand=True)
-        self.show_group(next(iter(self.groups)))
+        rail_layout.addWidget(
+            make_button("Full Technician textbook  ↗", lambda: webbrowser.open(textbook_url()))
+        )
+        rail_layout.addWidget(
+            make_button("Official question pool  ↗", lambda: webbrowser.open(POOL))
+        )
+        layout.addWidget(rail)
 
-    def select_section(self, _event):
-        selected = self.section_list.selection()
-        if selected:
-            code = selected[0]
-            if code != self.group[:2]:
-                self.show_group(next(g for g in self.groups if g.startswith(code)))
+        # Right study content area
+        pane = QWidget()
+        pane_layout = QVBoxLayout(pane)
+        pane_layout.setContentsMargins(0, 0, 0, 0)
+        pane_layout.setSpacing(0)
 
-    def show_group(self, group):
+        tabs_container = QWidget()
+        tabs_container.setObjectName("LessonTabs")
+        self.tabs_layout = QHBoxLayout(tabs_container)
+        self.tabs_layout.setContentsMargins(22, 10, 22, 8)
+        self.tabs_layout.setSpacing(6)
+        self.tabs_layout.addStretch(1)
+        pane_layout.addWidget(tabs_container)
+
+        self.library_doc = Document(self.sans, self.serif)
+        pane_layout.addWidget(self.library_doc, 1)
+
+        footer = QWidget()
+        footer.setObjectName("FooterBar")
+        footer_layout = QHBoxLayout(footer)
+        footer_layout.setContentsMargins(18, 10, 18, 10)
+        footer_layout.setSpacing(8)
+
+        self.scope_combo = QComboBox()
+        self.scope_combo.setObjectName("ScopeCombo")
+        self.scope_combo.setMinimumWidth(135)
+        self.scope_combo.currentIndexChanged.connect(self._on_scope_changed)
+        footer_layout.addWidget(self.scope_combo)
+
+        q_lbl = QLabel("Questions")
+        q_lbl.setStyleSheet("padding-left: 8px;")
+        footer_layout.addWidget(q_lbl)
+
+        self.count_spin = QSpinBox()
+        self.count_spin.setObjectName("CountSpin")
+        self.count_spin.setRange(1, 10)
+        self.count_spin.setValue(10)
+        footer_layout.addWidget(self.count_spin)
+
+        footer_layout.addStretch(1)
+        footer_layout.addWidget(make_button("Start quiz  →", self.start_quiz, primary=True))
+        pane_layout.addWidget(footer)
+
+        layout.addWidget(pane, 1)
+        return page
+
+    def _build_attempt_page(self) -> QWidget:
+        page = QWidget()
+        layout = QVBoxLayout(page)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
+
+        bar = QWidget()
+        bar.setObjectName("AttemptBar")
+        bar_layout = QHBoxLayout(bar)
+        bar_layout.setContentsMargins(20, 9, 20, 9)
+        self.attempt_title_lbl = QLabel("")
+        self.attempt_title_lbl.setObjectName("AttemptTitle")
+        self.attempt_status_lbl = QLabel("")
+        self.attempt_status_lbl.setObjectName("AttemptStatus")
+        bar_layout.addWidget(self.attempt_title_lbl)
+        bar_layout.addStretch(1)
+        bar_layout.addWidget(self.attempt_status_lbl)
+        layout.addWidget(bar)
+
+        self.attempt_doc = Document(self.sans, self.serif)
+        layout.addWidget(self.attempt_doc, 1)
+
+        nav_container = QWidget()
+        nav_container.setObjectName("AttemptNav")
+        self.attempt_nav = QHBoxLayout(nav_container)
+        self.attempt_nav.setContentsMargins(18, 10, 18, 10)
+        self.attempt_nav.setSpacing(8)
+        layout.addWidget(nav_container)
+        return page
+
+    # --- Context sync & embedded terminal ---
+
+    def _publish_context(self, ctx: PageContext):
+        self.current_context = ctx
+        write_context(ctx)
+        self.terminal_pane.set_context(ctx)
+
+    def _selected_agent_key(self) -> str:
+        key = self.agent_combo.currentData()
+        return key if isinstance(key, str) else default_agent_key()
+
+    def _on_agent_changed(self, _index: int):
+        if self.terminal_pane.isVisible():
+            self.terminal_pane.start(self._selected_agent_key())
+
+    def _on_terminal_toggled(self, active: bool):
+        self.terminal_pane.setVisible(active)
+        if active:
+            if not self._terminal_opened_once:
+                self._terminal_opened_once = True
+                target_w = max(self.width(), 1400)
+                target_h = max(self.height(), 760)
+                screen = self.screen() or QApplication.primaryScreen()
+                if screen is not None:
+                    avail = screen.availableGeometry()
+                    target_w = min(target_w, int(avail.width() * 0.92))
+                    target_h = min(target_h, int(avail.height() * 0.88))
+                self.resize(target_w, target_h)
+                self.splitter.setSizes([int(target_w * 0.56), int(target_w * 0.44)])
+                QTimer.singleShot(80, self._ensure_terminal_started)
+            else:
+                self._ensure_terminal_started()
+
+    def _ensure_terminal_started(self):
+        if not self.terminal_pane.isVisible():
+            return
+        agent_key = self._selected_agent_key()
+        if not self.terminal_pane.is_running() or self.terminal_pane.started_agent != agent_key:
+            self.terminal_pane.start(agent_key)
+        else:
+            self.terminal_pane.focus_terminal()
+
+    def closeEvent(self, event):
+        self.terminal_pane.stop()
+        super().closeEvent(event)
+
+    # --- Study Library ---
+
+    def _on_section_selected(self, current: QListWidgetItem | None, _previous):
+        if self._updating_rail or current is None:
+            return
+        code = current.data(Qt.ItemDataRole.UserRole)
+        if code != self.group[:2]:
+            self.show_group(next(g for g in self.groups if g.startswith(code)))
+
+    def show_group(self, group: str):
         self.group = group
         section = group[:2]
-        self.section_list.selection_set(section)
-        self.section_list.focus(section)
-        self.section_list.see(section)
-        for child in self.tabs.winfo_children():
-            child.destroy()
+        self._updating_rail = True
+        self.section_list.setCurrentItem(self.section_items[section])
+        self._updating_rail = False
+
+        while self.tabs_layout.count() > 1:
+            item = self.tabs_layout.takeAt(0)
+            widget = item.widget()
+            if widget is not None:
+                widget.hide()
+                widget.setParent(None)
+                widget.deleteLater()
         for code in self.groups:
             if code.startswith(section):
-                button(self.tabs, code, lambda g=code: self.show_group(g),
-                       primary=code == group).pack(side="left", padx=(0, 4))
-        self.scope_box.configure(values=[f"Lesson {group}", f"Section {section}"])
-        self.scope_box.current(0)
-        self.set_length()
+                btn = make_button(code, lambda g=code: self.show_group(g), primary=(code == group))
+                self.tabs_layout.insertWidget(self.tabs_layout.count() - 1, btn)
+
+        self._updating_scope = True
+        self.scope_combo.clear()
+        self.scope_combo.addItem(f"Lesson {group}")
+        self.scope_combo.addItem(f"Section {section}")
+        self.scope_combo.setCurrentIndex(0)
+        self._updating_scope = False
+        self._update_quiz_length()
         self.read_lesson(in_depth=False)
 
-    def read_lesson(self, in_depth):
+    def _on_scope_changed(self, _index: int):
+        if not self._updating_scope:
+            self._update_quiz_length()
+
+    def _quiz_pool(self):
+        scope = self.group if self.scope_combo.currentIndex() == 0 else self.group[:2]
+        return question_set(self.groups, scope)
+
+    def _update_quiz_length(self):
+        maximum = len(self._quiz_pool())
+        self.count_spin.setRange(1, max(1, maximum))
+        self.count_spin.setValue(min(maximum, 10))
+
+    def read_lesson(self, in_depth: bool):
+        self.in_depth = in_depth
         group = self.group
         title, body, sources = LESSONS[group]
         opening, *chapter = self.chapters[group]
-        doc = self.doc
+        doc = self.library_doc
         doc.clear()
         doc.line(f"{group}    /    {SECTIONS[group[:2]]}", "meta")
         doc.line(title, "title")
+
         if in_depth:
-            doc.embed(button(doc.text, "← Essentials", lambda: self.read_lesson(False)))
-            doc.render_lines([opening, *chapter])
+            content_lines = [opening, *chapter]
+            doc.embed(make_button("← Essentials", lambda: self.read_lesson(False)))
+            doc.render_lines(content_lines)
         else:
+            content_lines = [opening, *body.splitlines()]
             doc.rich_line(opening)
             doc.render_lines(body.splitlines())
-            doc.embed(button(doc.text, "Read in depth  →", lambda: self.read_lesson(True),
-                             primary=True))
+            doc.embed(make_button("Read in depth  →", lambda: self.read_lesson(True), primary=True))
+
         doc.line("Sources and further reading", "section")
         page = BOOK_PAGES[group]
-        doc.link(f"KB6NU · Technician study guide, p. {page}", textbook_url(page))
-        doc.link(f"NCVEC · {group} question pool", pool_page(self.groups[group][0]))
+        resolved_sources = [
+            (f"KB6NU · Technician study guide, p. {page}", textbook_url(page)),
+            (f"NCVEC · {group} question pool", pool_page(self.groups[group][0])),
+        ]
         for url in sources:
             label = SOURCE_TITLES.get(url)
             if label is None:
                 address = urlsplit(url)
                 topic = address.path.rsplit("/", 1)[-1].replace("-", " ")
                 label = f"{address.hostname} · {topic}"
+            resolved_sources.append((label, url))
+        for label, url in resolved_sources:
             doc.link(label, url)
+
+        figures: list[Path] = []
         if group in {"T6A", "T6C", "T6D"}:
             doc.line("Schematic figures", "section")
             for name in ("T-1", "T-2", "T-3"):
                 doc.figure(name)
+                figures.append(DATA / f"{name}.png")
         doc.finish()
 
-    def quiz_pool(self):
-        scope = self.group if self.scope_box.current() == 0 else self.group[:2]
-        return question_set(self.groups, scope)
+        self._publish_context(
+            lesson_context(
+                group=group,
+                section_title=SECTIONS[group[:2]],
+                lesson_title=title,
+                in_depth=in_depth,
+                lines=content_lines,
+                textbook_page=page,
+                sources=resolved_sources,
+                figures=figures,
+            )
+        )
 
-    def set_length(self):
-        maximum = len(self.quiz_pool())
-        self.count.configure(to=maximum)
-        self.count.set(min(maximum, 10))
+    # --- Quiz & Practice Exam ---
 
-    def quiz(self):
-        pool = self.quiz_pool()
-        try:
-            count = int(self.count.get())
-        except ValueError:
-            count = 0
-        if not 1 <= count <= len(pool):
-            messagebox.showerror("Quiz length", f"Choose 1 to {len(pool)} questions.", parent=self.root)
-            self.count.focus_set()
+    def start_quiz(self):
+        pool = self._quiz_pool()
+        count = max(1, min(self.count_spin.value(), len(pool)))
+        self._start_attempt(
+            random.sample(pool, count), f"{self.scope_combo.currentText()} quiz", exam=False
+        )
+
+    def start_exam(self):
+        self._start_attempt(make_exam(self.groups), "Technician practice exam", exam=True)
+
+    def _start_attempt(self, questions: list[dict], title: str, exam: bool):
+        self.attempt_state = {
+            "questions": questions,
+            "title": title,
+            "exam": exam,
+            "index": 0,
+            "answers": [""] * len(questions),
+            "graded": False,
+            "revisiting": False,
+            "missed": [],
+        }
+        self.attempt_title_lbl.setText(title)
+        self.exam_btn.setVisible(False)
+        self.back_btn.setVisible(True)
+        self.stack.setCurrentWidget(self.attempt_page)
+        self.setWindowTitle(f"{title} · HamStudy")
+        self._show_attempt_question()
+
+    def request_leave_attempt(self):
+        st = self.attempt_state
+        if st is None or st["graded"] or not any(st["answers"]):
+            self._leave_attempt()
             return
-        Attempt(self, random.sample(pool, count), self.scope.get() + " quiz")
+        ans = QMessageBox.question(
+            self,
+            "Leave this attempt?",
+            "Leave and discard your answers?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
+            QMessageBox.StandardButton.Cancel,
+        )
+        if ans == QMessageBox.StandardButton.Yes:
+            self._leave_attempt()
 
-    def exam(self):
-        Attempt(self, make_exam(self.groups), "Technician practice exam", exam=True)
-
-
-class Attempt:
-    def __init__(self, library, questions, title, exam=False):
-        self.library = library
-        self.questions = questions
-        self.exam = exam
-        self.title = title
-        self.index = 0
-        self.answers = [""] * len(questions)
-        self.graded = False
-        self.revisiting = False
-        self.win = tk.Toplevel(library.root, bg=PAPER)
-        self.win.title(title + " · HamStudy")
-        window_size(self.win, 900, 740)
-        self.win.transient(library.root)
-        self.win.protocol("WM_DELETE_WINDOW", self.close)
-        self.win.grab_set()
-        bar = tk.Frame(self.win, bg=INK, padx=20, pady=12)
-        bar.pack(fill="x")
-        tk.Label(bar, text=title, font="Subheading", bg=INK, fg=WHITE).pack(side="left")
-        self.status = tk.Label(bar, bg=INK, fg=WHITE)
-        self.status.pack(side="right")
-        self.nav = tk.Frame(self.win, bg=PALE, padx=18, pady=12)
-        self.nav.pack(side="bottom", fill="x")
-        self.doc = Document(self.win)
-        self.doc.pack(fill="both", expand=True)
-        self.show()
-
-    def close(self):
-        if self.graded or not any(self.answers) or messagebox.askyesno(
-            "Leave this attempt?", "Leave and discard your answers?", parent=self.win
-        ):
-            self.win.destroy()
-
-    def move(self, delta):
-        self.index += delta
-        self.show()
-
-    def choose(self):
-        self.answers[self.index] = self.choice.get()
-        self.next.configure(state="normal")
-
-    def skip(self):
-        self.answers[self.index] = ""
-        if self.index + 1 == len(self.questions):
-            self.exam_summary()
+    def _leave_attempt(self, study_group: str | None = None):
+        self.attempt_state = None
+        self.back_btn.setVisible(False)
+        self.exam_btn.setVisible(True)
+        self.stack.setCurrentWidget(self.library_page)
+        self.setWindowTitle("HamStudy · Technician study library")
+        if study_group is not None:
+            self.show_group(study_group)
         else:
-            self.move(1)
+            self.read_lesson(self.in_depth)
 
-    def revisit(self, index):
-        self.revisiting = True
-        self.index = index
-        self.show()
+    def _clear_attempt_nav(self):
+        while self.attempt_nav.count():
+            item = self.attempt_nav.takeAt(0)
+            widget = item.widget()
+            if widget is not None:
+                widget.hide()
+                widget.setParent(None)
+                widget.deleteLater()
 
-    def exam_summary(self):
-        for child in self.nav.winfo_children():
-            child.destroy()
-        skipped = [i for i, answer in enumerate(self.answers) if not answer]
-        self.status.configure(text="Before grading")
-        doc = self.doc
+    def _move_attempt(self, delta: int):
+        self.attempt_state["index"] += delta
+        self._show_attempt_question()
+
+    def _select_answer(self, letter: str):
+        st = self.attempt_state
+        st["answers"][st["index"]] = letter
+        if hasattr(self, "attempt_next_btn") and self.attempt_next_btn is not None:
+            self.attempt_next_btn.setEnabled(True)
+        self._sync_attempt_question_context()
+
+    def _skip_question(self):
+        st = self.attempt_state
+        st["answers"][st["index"]] = ""
+        if st["index"] + 1 == len(st["questions"]):
+            self._show_exam_summary()
+        else:
+            self._move_attempt(1)
+
+    def _revisit_question(self, index: int):
+        st = self.attempt_state
+        st["revisiting"] = True
+        st["index"] = index
+        self._show_attempt_question()
+
+    def _resume_exam(self):
+        self.attempt_state["revisiting"] = False
+        self._show_attempt_question()
+
+    def _submit_attempt(self):
+        st = self.attempt_state
+        st["missed"] = [
+            i
+            for i, (q, ans) in enumerate(zip(st["questions"], st["answers"]))
+            if q["answer"] != ans
+        ]
+        st["graded"] = True
+        st["revisiting"] = False
+        st["index"] = 0
+        self._show_attempt_question()
+
+    def _show_exam_summary(self):
+        st = self.attempt_state
+        self._clear_attempt_nav()
+        skipped = [i for i, ans in enumerate(st["answers"]) if not ans]
+        self.attempt_status_lbl.setText("Before grading")
+
+        doc = self.attempt_doc
         doc.clear()
         doc.line("Exam summary", "title")
-        doc.line(f"{len(self.questions) - len(skipped)} of {len(self.questions)} answered", "section")
+        doc.line(f"{len(st['questions']) - len(skipped)} of {len(st['questions'])} answered", "section")
         if skipped:
-            doc.line("Select a skipped question to revisit it. Each question left unanswered earns zero points.")
-            for index in skipped:
-                title = f"Question {index + 1}   ·   {self.questions[index]['id']}"
-                doc.embed(button(doc.text, title, lambda i=index: self.revisit(i)))
+            doc.line(
+                "Select a skipped question to revisit it. Each question left unanswered earns zero points."
+            )
+            for idx in skipped:
+                label = f"Question {idx + 1}   ·   {st['questions'][idx]['id']}"
+                doc.embed(make_button(label, lambda i=idx: self._revisit_question(i)))
         doc.finish()
-        button(self.nav, "Return to exam", self.resume_exam).pack(side="left")
-        button(self.nav, "Submit for grading", self.submit, primary=True).pack(side="right")
 
-    def resume_exam(self):
-        self.revisiting = False
-        self.show()
+        self.attempt_nav.addWidget(make_button("Return to exam", self._resume_exam))
+        self.attempt_nav.addStretch(1)
+        self.attempt_nav.addWidget(
+            make_button("Submit for grading", self._submit_attempt, primary=True)
+        )
 
-    def submit(self):
-        self.missed = [i for i, (q, answer) in enumerate(zip(self.questions, self.answers))
-                       if q["answer"] != answer]
-        self.graded = True
-        self.revisiting = False
-        self.index = 0
-        self.show()
+        self._publish_context(
+            summary_context(
+                attempt_title=st["title"],
+                questions=st["questions"],
+                answers=st["answers"],
+            )
+        )
 
-    def study(self):
-        self.library.show_group(self.questions[self.index]["id"][:3])
-        self.win.destroy()
-        self.library.root.lift()
+    def _sync_attempt_question_context(self):
+        st = self.attempt_state
+        if st is None:
+            return
+        q = st["questions"][st["index"]]
+        n = len(st["questions"])
+        match = re.search(r"figure (T-[123])", q["question"], re.I)
+        figures = [DATA / f"{match[1].upper()}.png"] if match else []
+        score = (n - len(st["missed"])) if st["graded"] else None
+        self._publish_context(
+            question_context(
+                attempt_title=st["title"],
+                index=st["index"],
+                total=n,
+                question=q,
+                selected_answer=st["answers"][st["index"]],
+                graded=st["graded"],
+                exam=st["exam"],
+                textbook_page=self.textbook_pages[q["id"]],
+                figures=figures,
+                score=score,
+            )
+        )
 
-    def show(self):
-        for child in self.nav.winfo_children():
-            child.destroy()
-        q = self.questions[self.index]
-        n = len(self.questions)
-        doc = self.doc
+    def _show_attempt_question(self):
+        st = self.attempt_state
+        self._clear_attempt_nav()
+        q = st["questions"][st["index"]]
+        n = len(st["questions"])
+        graded = st["graded"]
+        current_ans = st["answers"][st["index"]]
+
+        doc = self.attempt_doc
         doc.clear()
-        if self.graded:
-            score = n - len(self.missed)
+
+        if graded:
+            score = n - len(st["missed"])
             summary = f"Score  {score} / {n}   ({score / n:.0%})"
-            if self.exam:
+            if st["exam"]:
                 summary += "    ·    " + ("Passed" if score >= 26 else "Below passing score")
             doc.line(summary, "title")
-            if self.exam:
+            if st["exam"]:
                 doc.link("Exam passing score · 26 of 35", PASS_RULE)
-        self.status.configure(text=f"{'Review' if self.graded else 'Question'}   {self.index + 1} / {n}")
+
+        self.attempt_status_lbl.setText(
+            f"{'Review' if graded else 'Question'}   {st['index'] + 1} / {n}"
+        )
         doc.line(q["id"], "meta")
-        doc.line(q["question"], "section" if self.graded else "title")
+        doc.line(q["question"], "section" if graded else "title")
+
         match = re.search(r"figure (T-[123])", q["question"], re.I)
         if match:
             doc.figure(match[1].upper())
-        self.choice = tk.StringVar(value=self.answers[self.index])
-        if self.graded:
-            correct = self.choice.get() == q["answer"]
-            result = "Correct" if correct else "Missed"
-            if not self.answers[self.index]:
-                result = "Skipped · unanswered"
+
+        if graded:
+            correct = current_ans == q["answer"]
+            result = "Correct" if correct else ("Skipped · unanswered" if not current_ans else "Missed")
             doc.line(result, "good" if correct else "bad")
-        for letter, option in zip(LETTERS, q["choices"]):
-            if self.graded:
+            for letter, option in zip(LETTERS, q["choices"]):
                 flags = []
-                marker, style = f"{letter}.", "body"
+                marker, color = f"{letter}.", INK
                 if letter == q["answer"]:
-                    marker, style = "ⒶⒷⒸⒹ"[LETTERS.index(letter)], "right_mark"
+                    marker, color = "ⒶⒷⒸⒹ"[LETTERS.index(letter)], TEAL
                     flags.append("correct answer")
-                elif letter == self.choice.get():
-                    marker, style = f"× {letter}.", "wrong_mark"
-                if letter == self.choice.get():
+                elif letter == current_ans:
+                    marker, color = f"× {letter}.", "#933c23"
+                if letter == current_ans:
                     flags.append("your choice")
                 suffix = "   ·   " + ", ".join(flags) if flags else ""
-                doc.text.insert("end", marker, style)
-                doc.line(f"  {option}{suffix}")
-            else:
-                item = tk.Radiobutton(doc.text, text=f"{letter}.   {option}", value=letter,
-                                      variable=self.choice, command=self.choose, bg=PAPER, fg=INK,
-                                      activebackground=PALE, selectcolor=WHITE, anchor="w",
-                                      justify="left", wraplength=640, padx=8, pady=6,
-                                      font="Reading")
-                doc.embed(item)
-        if self.graded:
-            page = self.library.textbook_pages[q["id"]]
+                doc.review_choice(marker, color, option, suffix)
+
+            page = self.textbook_pages[q["id"]]
             doc.link(f"Read the explanation · KB6NU, p. {page}", textbook_url(page))
             doc.link("NCVEC · official answer key", pool_page(q))
             if q["id"] in REVISED:
@@ -494,42 +1301,78 @@ class Attempt:
             if q["rule"]:
                 doc.line(f"Rule citation  {q['rule']}", "meta")
                 for rule in dict.fromkeys(re.findall(r"\b\d+\.\d+", q["rule"])):
-                    doc.link(f"47 CFR § {rule}", f"https://www.ecfr.gov/current/title-47/section-{rule}")
-        doc.finish()
-        if self.revisiting:
-            self.next = button(self.nav, "Back to summary", self.exam_summary, primary=True)
-            self.next.pack(side="right")
-            return
-        previous = button(self.nav, "← Previous", lambda: self.move(-1))
-        previous.pack(side="left")
-        if self.index == 0:
-            previous.configure(state="disabled")
-        if self.graded:
-            others = [i for i in self.missed if i != self.index]
-            if others:
-                target = next((i for i in others if i > self.index), others[0])
-                button(self.nav, "Next missed", lambda: self.move(target - self.index)).pack(side="left")
-            button(self.nav, f"Study {q['id'][:3]}", self.study).pack(side="left", padx=10)
-        last = self.index + 1 == n
-        if self.exam and not self.graded:
-            button(self.nav, "Skip question", self.skip).pack(side="left", padx=10)
-        if not last:
-            self.next = button(self.nav, "Next →", lambda: self.move(1), primary=True)
-        elif self.graded:
-            self.next = button(self.nav, "Finish review", self.close, primary=True)
-        elif self.exam and "" in self.answers[:-1]:
-            self.next = button(self.nav, "Review skipped questions", self.exam_summary, primary=True)
+                    doc.link(
+                        f"47 CFR § {rule}",
+                        f"https://www.ecfr.gov/current/title-47/section-{rule}",
+                    )
         else:
-            self.next = button(self.nav, "Submit for grading", self.submit, primary=True)
-        self.next.pack(side="right")
-        if not self.graded and not self.answers[self.index]:
-            self.next.configure(state="disabled")
+            self._choice_group = QButtonGroup(self)
+            self._choice_group.setExclusive(True)
+            for letter, option in zip(LETTERS, q["choices"]):
+                card = ChoiceCard(letter, option, self._choice_group, self._select_answer)
+                if current_ans == letter:
+                    card.set_checked_quietly(True)
+                doc.embed(card, stretch=True)
+
+        doc.finish()
+        self._sync_attempt_question_context()
+
+        # Bottom navigation bar
+        if st["revisiting"]:
+            self.attempt_nav.addStretch(1)
+            self.attempt_next_btn = make_button(
+                "Back to summary", self._show_exam_summary, primary=True
+            )
+            self.attempt_nav.addWidget(self.attempt_next_btn)
+            return
+
+        prev_btn = make_button("← Previous", lambda: self._move_attempt(-1))
+        prev_btn.setEnabled(st["index"] > 0)
+        self.attempt_nav.addWidget(prev_btn)
+
+        if graded:
+            others = [i for i in st["missed"] if i != st["index"]]
+            if others:
+                target = next((i for i in others if i > st["index"]), others[0])
+                self.attempt_nav.addWidget(
+                    make_button("Next missed", lambda t=target: self._move_attempt(t - st["index"]))
+                )
+            self.attempt_nav.addWidget(
+                make_button(
+                    f"Study {q['id'][:3]}", lambda g=q["id"][:3]: self._leave_attempt(g)
+                )
+            )
+
+        last = st["index"] + 1 == n
+        if st["exam"] and not graded:
+            self.attempt_nav.addWidget(make_button("Skip question", self._skip_question))
+
+        self.attempt_nav.addStretch(1)
+
+        if not last:
+            self.attempt_next_btn = make_button("Next  →", lambda: self._move_attempt(1), primary=True)
+        elif graded:
+            self.attempt_next_btn = make_button("Finish review", self._leave_attempt, primary=True)
+        elif st["exam"] and "" in st["answers"][:-1]:
+            self.attempt_next_btn = make_button(
+                "Review skipped questions", self._show_exam_summary, primary=True
+            )
+        else:
+            self.attempt_next_btn = make_button(
+                "Submit for grading", self._submit_attempt, primary=True
+            )
+        if not graded and not current_ans:
+            self.attempt_next_btn.setEnabled(False)
+        self.attempt_nav.addWidget(self.attempt_next_btn)
 
 
 def launch():
-    root = tk.Tk()
-    Library(root)
-    root.mainloop()
+    app = QApplication(sys.argv)
+    app.setApplicationName("HamStudy")
+    window = HamStudyWindow()
+    app.setStyleSheet(build_stylesheet(window.sans, window.serif))
+    window.show()
+    sys.exit(app.exec())
 
 
 if __name__ == "__main__":
