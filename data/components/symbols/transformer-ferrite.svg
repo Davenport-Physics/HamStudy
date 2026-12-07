@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 240 120">
+  <title>RF transformer with a ferrite core</title>
+  <g fill="none" stroke="#182f31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 100,24 a 9 9 0 0 1 0 18 a 9 9 0 0 1 0 18 a 9 9 0 0 1 0 18 a 9 9 0 0 1 0 18"/>
+    <path d="M 140,24 a 9 9 0 0 0 0 18 a 9 9 0 0 0 0 18 a 9 9 0 0 0 0 18 a 9 9 0 0 0 0 18"/>
+    <line x1="117" y1="20" x2="117" y2="100" stroke-dasharray="7 6"/>
+    <line x1="123" y1="20" x2="123" y2="100" stroke-dasharray="7 6"/>
+    <line x1="100" y1="24" x2="52" y2="24"/>
+    <line x1="100" y1="96" x2="52" y2="96"/>
+    <line x1="140" y1="24" x2="188" y2="24"/>
+    <line x1="140" y1="96" x2="188" y2="96"/>
+  </g>
+</svg>

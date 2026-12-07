@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 240 120">
+  <title>Schottky diode</title>
+  <g fill="none" stroke="#182f31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="20" y1="60" x2="102" y2="60"/>
+    <polygon points="102,42 102,78 134,60" fill="#182f31"/>
+    <line x1="134" y1="60" x2="220" y2="60"/>
+    <polyline points="142,50 142,42 134,42 134,78 126,78 126,70"/>
+  </g>
+</svg>

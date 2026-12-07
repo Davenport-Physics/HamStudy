@@ -64,3 +64,8 @@ original file and its full license text.
 | `multimeter.png` | [2017 Cyfrowy miernik uniwersalny](https://commons.wikimedia.org/wiki/File:2017_Cyfrowy_miernik_uniwersalny.jpg) | Jacek Halicki | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | resized, 256 colors |
 | `coaxial-cable.png` | [Rg213 1](https://commons.wikimedia.org/wiki/File:Rg213_1.jpg) | Appaloosa | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) | resized, 256 colors |
 | `quartz-crystal.png` | [16MHZ Crystal](https://commons.wikimedia.org/wiki/File:16MHZ_Crystal.jpg) | oomlout | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | resized, 256 colors |
+
+## Schematic symbols
+
+The SVG drawings in `symbols/` were made for HamStudy in the style of the NCVEC exam figures. They are
+not taken from another source.

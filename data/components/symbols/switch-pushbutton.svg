@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 240 120">
+  <title>Push-button switch, normally open</title>
+  <g fill="none" stroke="#182f31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="20" y1="76" x2="88" y2="76"/>
+    <circle cx="92.5" cy="76" r="4.5"/>
+    <circle cx="147.5" cy="76" r="4.5"/>
+    <line x1="152" y1="76" x2="220" y2="76"/>
+    <line x1="84" y1="58" x2="156" y2="58"/>
+    <line x1="120" y1="58" x2="120" y2="30"/>
+    <line x1="108" y1="30" x2="132" y2="30"/>
+  </g>
+</svg>

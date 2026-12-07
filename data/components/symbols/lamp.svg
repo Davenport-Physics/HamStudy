@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 240 120">
+  <title>Incandescent lamp</title>
+  <g fill="none" stroke="#182f31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="20" y1="86" x2="110" y2="86"/>
+    <line x1="130" y1="86" x2="220" y2="86"/>
+    <path d="M 98,86 L 98,56 A 22 22 0 0 1 142,56 L 142,86"/>
+    <path d="M 110,86 L 110,60 A 10 10 0 0 1 130,60 L 130,86"/>
+  </g>
+</svg>

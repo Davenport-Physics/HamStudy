@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 240 120">
+  <title>Photoresistor</title>
+  <g fill="none" stroke="#182f31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="20" y1="74" x2="70" y2="74"/>
+    <polyline points="70,74 78.33,61 95,87 111.67,61 128.33,87 145,61 161.67,87 170,74"/>
+    <line x1="170" y1="74" x2="220" y2="74"/>
+    <polygon points="104,44 94.54,38.37 102.13,33.15" fill="#182f31"/>
+    <line x1="82" y1="12" x2="98.33" y2="35.76"/>
+    <polygon points="126,44 116.54,38.37 124.13,33.15" fill="#182f31"/>
+    <line x1="104" y1="12" x2="120.33" y2="35.76"/>
+  </g>
+</svg>

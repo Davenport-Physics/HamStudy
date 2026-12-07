@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 240 120">
+  <title>Variable capacitor</title>
+  <g fill="none" stroke="#182f31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="20" y1="60" x2="112" y2="60"/>
+    <line x1="112" y1="36" x2="112" y2="84"/>
+    <line x1="128" y1="36" x2="128" y2="84"/>
+    <line x1="128" y1="60" x2="220" y2="60"/>
+    <polygon points="154,26 150.34,36.38 143.73,29.97" fill="#182f31"/>
+    <line x1="88" y1="94" x2="147.04" y2="33.18"/>
+  </g>
+</svg>

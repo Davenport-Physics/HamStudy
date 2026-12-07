@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 240 120">
+  <title>Reed switch</title>
+  <g fill="none" stroke="#182f31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="62" y="38" width="116" height="44" rx="22"/>
+    <line x1="20" y1="60" x2="104" y2="60"/>
+    <line x1="104" y1="60" x2="136" y2="48"/>
+    <line x1="132" y1="60" x2="220" y2="60"/>
+  </g>
+</svg>

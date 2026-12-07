@@ -16,6 +16,7 @@ import webbrowser
 def ensure_qt_python():
     """Re-exec with system Python if this environment lacks PySide6 + QtWebEngine."""
     try:
+        import PySide6.QtSvg  # noqa: F401
         import PySide6.QtWebChannel  # noqa: F401
         import PySide6.QtWebEngineWidgets  # noqa: F401
         import PySide6.QtWidgets  # noqa: F401
@@ -24,7 +25,7 @@ def ensure_qt_python():
         pass
     if sys.platform != "linux" or os.environ.get("HAMSTUDY_NO_REEXEC"):
         raise SystemExit(
-            "HamStudy requires PySide6 (QtWidgets, QtWebEngineWidgets, QtWebChannel). "
+            "HamStudy requires PySide6 (QtWidgets, QtSvg, QtWebEngineWidgets, QtWebChannel). "
             "Run with system Python (/usr/bin/python3) or recreate .venv with --system-site-packages."
         )
     system_python = Path("/usr/bin/python3")
@@ -34,7 +35,7 @@ def ensure_qt_python():
         [
             str(system_python),
             "-c",
-            "import PySide6.QtWidgets, PySide6.QtWebEngineWidgets, PySide6.QtWebChannel",
+            "import PySide6.QtWidgets, PySide6.QtSvg, PySide6.QtWebEngineWidgets, PySide6.QtWebChannel",
         ],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
@@ -48,7 +49,16 @@ def ensure_qt_python():
 ensure_qt_python()
 
 from PySide6.QtCore import QPoint, QRect, QSize, Qt, QTimer  # noqa: E402
-from PySide6.QtGui import QColor, QFont, QFontDatabase, QKeySequence, QPixmap, QShortcut  # noqa: E402
+from PySide6.QtGui import (  # noqa: E402
+    QColor,
+    QFont,
+    QFontDatabase,
+    QKeySequence,
+    QPainter,
+    QPixmap,
+    QShortcut,
+)
+from PySide6.QtSvg import QSvgRenderer  # noqa: E402
 from PySide6.QtWidgets import (  # noqa: E402
     QApplication,
     QButtonGroup,
@@ -109,6 +119,7 @@ DATA = APP_DIR / "data"
 REVISED = {"T1C01", "T5A05", "T7A09", "T0A10"}
 SHORT_SECTION_TITLES = {"T6": "Electronic components", "T7": "Practical circuits"}
 GALLERY_SECTION = "T6"
+SYMBOL_SCALE = 1.2  # schematic symbols are drawn 240 x 120 and shown a little larger
 
 BOOK_URL = "https://www.kb6nu.com/wp-content/uploads/2026/09/2026-no-nonsense-tech-study-guide-v2-pdf.pdf"
 # Printed pages in Dan Romanchik's September 2026 revision. PDF pages include five front pages.
@@ -155,6 +166,24 @@ def load_gallery():
 
 def video_url(video):
     return f"https://www.youtube.com/watch?v={video['id']}"
+
+
+def symbol_path(symbol) -> Path:
+    return DATA / "components" / "symbols" / f"{symbol['file']}.svg"
+
+
+def symbol_pixmap(path: Path, dpr: float) -> QPixmap:
+    """Render a schematic-symbol SVG, sharp at the screen's pixel ratio."""
+    renderer = QSvgRenderer(str(path))
+    if not renderer.isValid():
+        return QPixmap()
+    pix = QPixmap(renderer.defaultSize() * (SYMBOL_SCALE * dpr))
+    pix.fill(Qt.GlobalColor.transparent)
+    painter = QPainter(pix)
+    renderer.render(painter)
+    painter.end()
+    pix.setDevicePixelRatio(dpr)
+    return pix
 
 
 def make_exam(groups):
@@ -395,6 +424,12 @@ QFrame#EquationCard {{
     background-color: {PALE};
     border-left: 3px solid {TEAL};
     border-radius: 5px;
+}}
+
+QFrame#SymbolCard {{
+    background-color: {WHITE};
+    border: 1px solid {LINE};
+    border-radius: 6px;
 }}
 
 QFrame#ChoiceCard {{
@@ -1045,11 +1080,45 @@ class Document(QScrollArea):
         )
         self._add(lbl)
 
-    def photo(self, path: Path, on_click, tooltip: str = ""):
-        """An inline photograph that runs `on_click` when clicked."""
+    def photo(
+        self,
+        path: Path,
+        on_click,
+        tooltip: str = "",
+        symbol: tuple[Path, str] | None = None,
+    ):
+        """A photograph that runs `on_click` when clicked, beside the part's schematic symbol."""
+        row = QWidget()
+        flow = FlowLayout(row, spacing=18)
         pix = QPixmap(str(path))
         if not pix.isNull():
-            self.embed(PhotoLabel(pix, on_click, tooltip))
+            flow.addWidget(PhotoLabel(pix, on_click, tooltip))
+        card = self._symbol_card(*symbol) if symbol else None
+        if card is not None:
+            flow.addWidget(card)
+        self._add(row)
+
+    def _symbol_card(self, path: Path, name: str) -> QFrame | None:
+        pix = symbol_pixmap(path, max(1.0, self.devicePixelRatioF()))
+        if pix.isNull():
+            return None
+        card = QFrame()
+        card.setObjectName("SymbolCard")
+        layout = QVBoxLayout(card)
+        layout.setContentsMargins(12, 8, 12, 10)
+        layout.setSpacing(2)
+        layout.addWidget(
+            self._make_label(
+                "Schematic symbol", family=self.sans, size=8.5, color=MUTED, bold=True
+            )
+        )
+        drawing = QLabel()
+        drawing.setPixmap(pix)
+        layout.addWidget(drawing, 0, Qt.AlignmentFlag.AlignHCenter)
+        caption = self._make_label(name, family=self.sans, size=9.5)
+        caption.setAlignment(Qt.AlignmentFlag.AlignHCenter)
+        layout.addWidget(caption)
+        return card
 
     def figure(self, name: str):
         path = DATA / f"{name}.png"
@@ -1543,8 +1612,14 @@ class HamStudyWindow(QMainWindow):
             url = video_url(video)
             watch = f"{video['title']}  ·  {video['channel']}  ({video['length']})"
             image = DATA / "components" / f"{part['id']}.png"
+            symbol = (symbol_path(part["symbol"]), part["symbol"]["name"])
             doc.line(part["name"], "section")
-            doc.photo(image, lambda u=url: webbrowser.open(u), tooltip=f"Watch: {video['title']}")
+            doc.photo(
+                image,
+                lambda u=url: webbrowser.open(u),
+                tooltip=f"Watch: {video['title']}",
+                symbol=symbol,
+            )
             doc.render_lines(part["text"])
             doc.text_link(f"Watch  ·  {watch}", url)
             doc.text_link(
@@ -1552,7 +1627,17 @@ class HamStudyWindow(QMainWindow):
                 photo["source"],
                 credit=True,
             )
-            parts.append((part["name"], part["text"], watch, url, image))
+            parts.append(
+                {
+                    "name": part["name"],
+                    "lines": part["text"],
+                    "video": watch,
+                    "video_url": url,
+                    "photo": image,
+                    "symbol": symbol[0],
+                    "symbol_name": symbol[1],
+                }
+            )
         doc.finish()
 
         self._publish_context(

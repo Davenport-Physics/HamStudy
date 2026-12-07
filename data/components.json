@@ -11,9 +11,14 @@
    {
     "id": "fixed-resistor",
     "name": "Fixed resistor",
+    "symbol": {
+     "file": "resistor",
+     "name": "Resistor"
+    },
     "text": [
      "A thin film of carbon or metal is coated on a ceramic rod and cut into a spiral track. The longer and narrower the track, the more it **opposes current**, and the energy it holds back leaves as heat. Its value stays the same whatever the rest of the circuit does.",
      "- **Spot it:** A small cylinder with a wire at each end and colored bands that give its value in ohms.",
+     "- **On a schematic:** A zigzag line. Component 1 in Figure T-1 and component 7 in Figure T-2 are drawn this way.",
      "> **Exam check:** The component that **opposes the flow of current in a DC circuit** is a **resistor** (T6A01). It is component 1 in Figure T-1 (T6C02)."
     ],
     "video": {
@@ -31,9 +36,14 @@
    {
     "id": "wirewound-resistor",
     "name": "Wirewound power resistor",
+    "symbol": {
+     "file": "resistor",
+     "name": "Resistor"
+    },
     "text": [
      "Resistance wire, usually a nickel-chromium alloy, is wound on a ceramic core and sealed in cement or an aluminum case. The thick wire and large surface shed far more heat than a film resistor can, so it handles many watts. The winding is also a coil, which adds unwanted inductance at radio frequencies.",
      "- **Spot it:** A chunky white ceramic block or a gold finned metal body, often bolted to the chassis.",
+     "- **On a schematic:** The same zigzag as any fixed resistor. A schematic gives the value and power rating, not how the part is built.",
      "> **Exam check:** A dummy load needs a **non-inductive** 50-ohm resistor on a heat sink (T7C03), so an ordinary wirewound resistor is the wrong choice for one."
     ],
     "video": {
@@ -51,9 +61,14 @@
    {
     "id": "smd-resistor",
     "name": "Surface-mount chip resistor",
+    "symbol": {
+     "file": "resistor",
+     "name": "Resistor"
+    },
     "text": [
      "The same idea as a film resistor, made flat: a resistive film is printed on a tiny ceramic chip between two metal end caps and trimmed by laser to its value. With no wire leads it has very little stray inductance, which suits radio-frequency circuits.",
-     "- **Spot it:** A black rectangle a few millimeters long soldered flat to a circuit board. A code such as 102 means 10 followed by two zeros: 1,000 ohms."
+     "- **Spot it:** A black rectangle a few millimeters long soldered flat to a circuit board. A code such as 102 means 10 followed by two zeros: 1,000 ohms.",
+     "- **On a schematic:** The same zigzag. A schematic does not distinguish surface-mount parts from leaded ones."
     ],
     "video": {
      "id": "pKOxVmEa6ec",
@@ -70,9 +85,14 @@
    {
     "id": "potentiometer",
     "name": "Potentiometer",
+    "symbol": {
+     "file": "potentiometer",
+     "name": "Potentiometer"
+    },
     "text": [
      "A resistive track shaped as an arc has a terminal at each end, and a sliding contact called the **wiper** rides along it as you turn the shaft. Moving the wiper changes how much of the track lies between it and each end, so the **resistance** changes smoothly. Using all three terminals makes an adjustable voltage divider.",
      "- **Spot it:** A round body with a shaft for a knob and three terminals in a row. The volume knob on a radio turns one.",
+     "- **On a schematic:** A zigzag with an arrow touching it; the arrow is the wiper. Component 9 in Figure T-2 has its arrow wired back to one end, which makes it a two-terminal variable resistor.",
      "> **Exam check:** A **potentiometer** is often used as an adjustable **volume control** (T6A02), and the parameter it controls is **resistance** (T6A03). Component 9 in Figure T-2 is a **variable resistor** (T6C08)."
     ],
     "video": {
@@ -90,9 +110,14 @@
    {
     "id": "trimmer-potentiometer",
     "name": "Trimmer potentiometer",
+    "symbol": {
+     "file": "resistor-preset",
+     "name": "Preset resistor"
+    },
     "text": [
      "A miniature potentiometer adjusted with a screwdriver instead of a knob. It is set once during alignment, for example to calibrate a meter, and then left alone. Multi-turn versions use a worm screw, so many turns of the screw move the wiper a short distance for fine adjustment.",
-     "- **Spot it:** A small blue or yellow box, or an open disc, on the circuit board with a screw slot on top or on one side."
+     "- **Spot it:** A small blue or yellow box, or an open disc, on the circuit board with a screw slot on top or on one side.",
+     "- **On a schematic:** A zigzag crossed by a diagonal line that ends in a short bar instead of an arrowhead. The bar means a preset: adjusted with a tool, not a knob."
     ],
     "video": {
      "id": "7oGShetoUDE",
@@ -109,9 +134,14 @@
    {
     "id": "thermistor",
     "name": "Thermistor",
+    "symbol": {
+     "file": "thermistor",
+     "name": "Thermistor"
+    },
     "text": [
      "A bead of metal-oxide ceramic whose resistance changes strongly with temperature. In the common **NTC** type, heat frees more charge carriers, so resistance falls as it warms. In a **PTC** type, resistance rises steeply once it gets hot. A circuit reads the resistance to measure temperature, or uses the part to limit a surge of current.",
-     "- **Spot it:** A small glass bead or colored disc with two leads. Battery packs and power amplifiers use one to sense overheating."
+     "- **Spot it:** A small glass bead or colored disc with two leads. Battery packs and power amplifiers use one to sense overheating.",
+     "- **On a schematic:** A zigzag crossed by a diagonal line with a flat foot, marked t° for temperature. The bent line means the resistance changes by itself rather than by hand."
     ],
     "video": {
      "id": "g683mTSZ2i0",
@@ -128,9 +158,14 @@
    {
     "id": "photoresistor",
     "name": "Photoresistor (LDR)",
+    "symbol": {
+     "file": "photoresistor",
+     "name": "Photoresistor"
+    },
     "text": [
      "A zigzag track of cadmium sulfide, a semiconductor, sits under a clear window. Light striking it frees electrons, so its resistance drops from millions of ohms in the dark to a few hundred ohms in bright light.",
-     "- **Spot it:** A flat disc with a wavy line across its face. Night lights and automatic display dimmers use one."
+     "- **Spot it:** A flat disc with a wavy line across its face. Night lights and automatic display dimmers use one.",
+     "- **On a schematic:** A zigzag with two arrows pointing toward it, for light arriving. Arrows pointing away, as on an LED, mean light leaving."
     ],
     "video": {
      "id": "2fvXW4OEWLE",
@@ -147,9 +182,14 @@
    {
     "id": "varistor",
     "name": "Varistor (MOV)",
+    "symbol": {
+     "file": "varistor",
+     "name": "Varistor"
+    },
     "text": [
      "A disc of zinc-oxide grains pressed between two metal plates. At normal voltage the boundaries between grains block current and the part is nearly an open circuit. Above its rated voltage those boundaries break down and it suddenly conducts heavily, **clamping a voltage spike** and absorbing its energy as heat. It is wired across the power line, in parallel with whatever it protects.",
-     "- **Spot it:** A colored disc, larger than a ceramic capacitor, at the AC input of a power supply and inside surge-protector strips."
+     "- **Spot it:** A colored disc, larger than a ceramic capacitor, at the AC input of a power supply and inside surge-protector strips.",
+     "- **On a schematic:** The same bent diagonal line as a thermistor, but marked V (sometimes U) for voltage."
     ],
     "video": {
      "id": "j6nQZggypF4",
@@ -178,9 +218,14 @@
    {
     "id": "ceramic-capacitor",
     "name": "Ceramic capacitor",
+    "symbol": {
+     "file": "capacitor",
+     "name": "Capacitor"
+    },
     "text": [
      "Metal electrodes are fired onto a ceramic dielectric. A disc type has one layer; a multilayer chip stacks hundreds of thin layers to pack more capacitance into a tiny block. Ceramic capacitors have very little internal inductance, so they work well at radio frequencies and sit beside chips to carry noise to ground. They are not polarized.",
-     "- **Spot it:** A small tan or blue disc on two leads, or a tiny unmarked tan chip on a circuit board."
+     "- **Spot it:** A small tan or blue disc on two leads, or a tiny unmarked tan chip on a circuit board.",
+     "- **On a schematic:** Two short lines facing each other across a gap, like the plates. US drawings, including the exam figures, curve one of them."
     ],
     "video": {
      "id": "-NUSOc8qiYc",
@@ -197,9 +242,14 @@
    {
     "id": "electrolytic-capacitor",
     "name": "Aluminum electrolytic capacitor",
+    "symbol": {
+     "file": "capacitor-polarized",
+     "name": "Polarized capacitor"
+    },
     "text": [
      "Two strips of aluminum foil are rolled up with paper soaked in a conductive liquid, the electrolyte. The dielectric is an extremely thin oxide layer grown on one foil, which gives a very large capacitance in a small can. That oxide survives only with voltage applied in one direction, so the part is **polarized**: connected backwards it can overheat and burst.",
      "- **Spot it:** A cylindrical can with a stripe marking the negative lead. The large ones in a power supply are the **filter capacitors** that smooth rectified DC.",
+     "- **On a schematic:** The capacitor symbol with a + beside the straight plate, which is the positive side.",
      "> **Exam check:** Component 6 in Figure T-2 is a **capacitor** (T6C06). Right after a power supply is switched off, the hazard is **charge stored in filter capacitors** (T0A11)."
     ],
     "video": {
@@ -217,9 +267,14 @@
    {
     "id": "tantalum-capacitor",
     "name": "Tantalum capacitor",
+    "symbol": {
+     "file": "capacitor-polarized",
+     "name": "Polarized capacitor"
+    },
     "text": [
      "A pellet of sintered tantalum powder forms one plate, an oxide layer on its huge internal surface is the dielectric, and a solid electrolyte is the other plate. It packs stable capacitance into a small volume and has no liquid to dry out. It is polarized and tolerates reverse or excess voltage badly, often failing as a short circuit.",
-     "- **Spot it:** A small rounded bead or a rectangular chip. Its marking shows the **positive** end, the opposite of an aluminum electrolytic."
+     "- **Spot it:** A small rounded bead or a rectangular chip. Its marking shows the **positive** end, the opposite of an aluminum electrolytic.",
+     "- **On a schematic:** The same polarized symbol as an aluminum electrolytic: a + beside the positive plate."
     ],
     "video": {
      "id": "xlvqUts9H9c",
@@ -236,9 +291,14 @@
    {
     "id": "film-capacitor",
     "name": "Film capacitor",
+    "symbol": {
+     "file": "capacitor",
+     "name": "Capacitor"
+    },
     "text": [
      "A thin plastic film, polyester or polypropylene, is the dielectric, with metal foil or a metal coating as the plates, wound into a roll or stacked. It is stable, low in loss and not polarized, and it withstands high voltage and AC. The cost is bulk: it is large for its capacitance.",
-     "- **Spot it:** A rectangular box or a glossy dipped lozenge with two leads. Used in audio stages, filters and across the AC line to suppress interference."
+     "- **Spot it:** A rectangular box or a glossy dipped lozenge with two leads. Used in audio stages, filters and across the AC line to suppress interference.",
+     "- **On a schematic:** The plain capacitor symbol with no + sign, because it is not polarized."
     ],
     "video": {
      "id": "2v8zBj7_sxg",
@@ -255,9 +315,14 @@
    {
     "id": "mica-capacitor",
     "name": "Silver mica capacitor",
+    "symbol": {
+     "file": "capacitor",
+     "name": "Capacitor"
+    },
     "text": [
      "Thin sheets of the mineral mica are coated with silver and stacked. Mica is an exceptionally stable, low-loss insulator, so the capacitance hardly drifts with temperature or frequency. That precision suits oscillators, filters and transmitter tuned circuits at radio frequencies.",
-     "- **Spot it:** A glossy brown or tan dipped rectangle with two leads, usually a few picofarads to a few nanofarads."
+     "- **Spot it:** A glossy brown or tan dipped rectangle with two leads, usually a few picofarads to a few nanofarads.",
+     "- **On a schematic:** The plain capacitor symbol. Only the small value printed beside it hints at the type."
     ],
     "video": {
      "id": "c1r81TuzJ9c",
@@ -274,9 +339,14 @@
    {
     "id": "variable-capacitor",
     "name": "Variable (tuning) capacitor",
+    "symbol": {
+     "file": "capacitor-variable",
+     "name": "Variable capacitor"
+    },
     "text": [
      "One set of metal plates, the stator, is fixed. A second set, the rotor, turns on a shaft so that the plates mesh without touching, with air as the dielectric. Turning the shaft changes the overlapping plate area and therefore the capacitance. Paired with a coil, it sets the resonant frequency of a tuned circuit.",
      "- **Spot it:** Interleaved fan-shaped aluminum plates on a shaft. It is the tuning control in older receivers and sits behind the knobs of a manual antenna tuner.",
+     "- **On a schematic:** The capacitor symbol with a diagonal arrow through it, exactly as component 2 in Figure T-3. An arrow through any symbol means adjustable.",
      "> **Exam check:** Component 2 in Figure T-3 is a variable capacitor. A **capacitor** combined with an **inductor**, in series or parallel, makes a resonant circuit (T6D08, T6D11)."
     ],
     "video": {
@@ -294,9 +364,14 @@
    {
     "id": "trimmer-capacitor",
     "name": "Trimmer capacitor",
+    "symbol": {
+     "file": "capacitor-preset",
+     "name": "Preset capacitor"
+    },
     "text": [
      "A tiny variable capacitor adjusted with a screwdriver. Turning the screw rotates one small plate over another, or squeezes plates together, to change the capacitance by a few picofarads. It is set once to bring an oscillator or filter exactly onto frequency.",
-     "- **Spot it:** A small round or square part with a screw slot in the center, often next to a crystal or coil."
+     "- **Spot it:** A small round or square part with a screw slot in the center, often next to a crystal or coil.",
+     "- **On a schematic:** The capacitor symbol crossed by a diagonal line ending in a short bar: a preset adjustment."
     ],
     "video": {
      "id": "hFXdAdUnPt0",
@@ -313,9 +388,14 @@
    {
     "id": "supercapacitor",
     "name": "Supercapacitor",
+    "symbol": {
+     "file": "capacitor-polarized",
+     "name": "Polarized capacitor"
+    },
     "text": [
      "Instead of a solid dielectric, charge is stored in a layer only molecules thick where porous carbon electrodes meet an electrolyte. The enormous surface area gives capacitances of whole farads, thousands of times more than an electrolytic, but only at a few volts per cell.",
-     "- **Spot it:** A coin-shaped cell or a small can marked in farads (F) and about 2.7 V or 5.5 V. It keeps clocks and memory alive when the power is off."
+     "- **Spot it:** A coin-shaped cell or a small can marked in farads (F) and about 2.7 V or 5.5 V. It keeps clocks and memory alive when the power is off.",
+     "- **On a schematic:** The polarized capacitor symbol. A value in farads rather than microfarads gives it away."
     ],
     "video": {
      "id": "6FG6JRHGFyQ",
@@ -345,9 +425,14 @@
    {
     "id": "air-core-inductor",
     "name": "Air-core inductor",
+    "symbol": {
+     "file": "inductor",
+     "name": "Inductor"
+    },
     "text": [
      "A coil of wire with nothing but air inside it. Current through the turns creates a magnetic field, and a changing current induces a voltage that opposes the change. With no core to saturate or absorb power it stays efficient at high power and high frequency, though it needs many turns for a large inductance.",
      "- **Spot it:** A self-supporting spring of bare or enameled wire, or wire wound on a plastic form. Used in transmitter output filters, antenna tuners and antenna loading coils.",
+     "- **On a schematic:** A row of loops, like a coil seen from the side. Nothing drawn beside the loops means an air core.",
      "> **Exam check:** Antenna loading means electrically lengthening an antenna by **inserting inductors** in the radiating elements (T9A02)."
     ],
     "video": {
@@ -365,9 +450,14 @@
    {
     "id": "toroidal-inductor",
     "name": "Toroidal inductor",
+    "symbol": {
+     "file": "inductor-ferrite",
+     "name": "Inductor, ferrite core"
+    },
     "text": [
      "Wire is wound through a doughnut-shaped core of ferrite or powdered iron. The core multiplies the inductance, so far fewer turns are needed, and its closed ring keeps nearly all of the magnetic field inside. That self-shielding stops the coil from coupling to nearby parts.",
-     "- **Spot it:** A ring wrapped with enameled copper wire. The paint color on the core identifies its material."
+     "- **Spot it:** A ring wrapped with enameled copper wire. The paint color on the core identifies its material.",
+     "- **On a schematic:** Loops with two dashed lines alongside, for a ferrite or powdered-iron core. Solid lines would mean a laminated iron core."
     ],
     "video": {
      "id": "Lx2g-fVe8Ds",
@@ -384,9 +474,14 @@
    {
     "id": "rf-choke",
     "name": "RF choke",
+    "symbol": {
+     "file": "inductor",
+     "name": "Inductor"
+    },
     "text": [
      "An inductor chosen to **block radio-frequency current while letting DC or audio pass**. Its opposition to current rises with frequency, so it can feed power to a stage without letting RF leak back along the supply wire.",
-     "- **Spot it:** A molded choke looks like a fat resistor with colored bands. Others are a small drum of fine wire."
+     "- **Spot it:** A molded choke looks like a fat resistor with colored bands. Others are a small drum of fine wire.",
+     "- **On a schematic:** The plain inductor symbol, usually labeled RFC."
     ],
     "video": {
      "id": "8nMorH3UKzg",
@@ -403,9 +498,14 @@
    {
     "id": "ferrite-bead",
     "name": "Ferrite bead and clip-on choke",
+    "symbol": {
+     "file": "ferrite-bead",
+     "name": "Ferrite bead"
+    },
     "text": [
      "A sleeve of ferrite slipped over a wire or cable. At radio frequencies the ferrite makes the wire act as a lossy inductor and turns unwanted RF current into a little heat, while DC and audio pass untouched. On a cable it mainly stops current flowing along the outside of the shield.",
      "- **Spot it:** The lump molded near the end of a USB or monitor cable, or a hinged plastic shell that snaps around a cable.",
+     "- **On a schematic:** A small box or oval drawn around the wire it sits on, often labeled FB.",
      "> **Exam check:** Adding a **clip-on ferrite choke** to the microphone cable can eliminate distorted voice transmissions caused by your own signal feeding back into the transmitter (T7B11)."
     ],
     "video": {
@@ -423,9 +523,14 @@
    {
     "id": "variable-inductor",
     "name": "Variable (roller) inductor",
+    "symbol": {
+     "file": "inductor-variable",
+     "name": "Variable inductor"
+    },
     "text": [
      "A coil turns on a shaft while a small wheel rolls along the wire and makes contact at any point. Turning the crank changes how many turns are in the circuit, which varies the inductance continuously. Smaller radios vary a coil by screwing a ferrite slug in and out of it instead.",
      "- **Spot it:** A large open coil with a rolling contact and a turns counter, inside a manual antenna tuner.",
+     "- **On a schematic:** Loops with an arrow touching them, as component 3 in Figure T-3. The arrow is the moving contact.",
      "> **Exam check:** Component 3 in Figure T-3 is a **variable inductor** (T6C10)."
     ],
     "video": {
@@ -443,9 +548,14 @@
    {
     "id": "power-transformer",
     "name": "Power transformer",
+    "symbol": {
+     "file": "transformer",
+     "name": "Transformer, iron core"
+    },
     "text": [
      "Two windings are wrapped around a laminated iron core. AC in the primary winding sets up a changing magnetic field in the core, which induces a voltage in the secondary. The ratio of turns sets the ratio of voltages: fewer secondary turns gives a lower voltage. The windings are not electrically connected, so it also isolates equipment from the wall supply. It works only on AC.",
      "- **Spot it:** A heavy block of stacked steel plates with copper windings, the heaviest part of a linear power supply.",
+     "- **On a schematic:** Two coils facing each other with two solid lines between them for the iron core, as component 4 in Figure T-2.",
      "> **Exam check:** A **transformer** changes 120 V AC power to a lower AC voltage (T6D06). It is component 4 in Figure T-2 (T6C09)."
     ],
     "video": {
@@ -463,9 +573,14 @@
    {
     "id": "balun",
     "name": "Balun and RF transformer",
+    "symbol": {
+     "file": "transformer-ferrite",
+     "name": "RF transformer, ferrite core"
+    },
     "text": [
      "A transformer built for radio frequencies, usually a few turns on a ferrite ring. A balun connects a **bal**anced antenna, such as a dipole, to **un**balanced coaxial cable, and its turns ratio can change the impedance as well: a 4:1 balun makes a 200-ohm antenna look like 50 ohms. A choke balun simply stops RF from flowing on the outside of the coax shield.",
-     "- **Spot it:** A weatherproof box at the antenna feed point with a coax socket and two wire terminals, containing a wound ferrite ring."
+     "- **Spot it:** A weatherproof box at the antenna feed point with a coax socket and two wire terminals, containing a wound ferrite ring.",
+     "- **On a schematic:** Two coils with dashed lines between them for the ferrite core. Station diagrams often show just a box labeled BALUN."
     ],
     "video": {
      "id": "utgfXWC6SH8",
@@ -494,9 +609,14 @@
    {
     "id": "toggle-switch",
     "name": "Toggle switch",
+    "symbol": {
+     "file": "switch-spst-spdt",
+     "name": "SPST and SPDT switches"
+    },
     "text": [
      "A lever flips a spring-loaded metal contact so that it snaps firmly from one position to the other. An **SPST** toggle has two terminals and simply opens or closes one circuit. An **SPDT** toggle has three: the center terminal connects to one side or the other.",
      "- **Spot it:** A metal lever on a threaded bushing. Count the terminals underneath: two for SPST, three for SPDT, six for DPDT. The one pictured has nine, for three poles.",
+     "- **On a schematic:** Small circles for the terminals and a line for the moving arm. SPST has one contact for the arm to meet, as component 3 in Figure T-2. SPDT has two contacts to choose between.",
      "> **Exam check:** An **SPDT** switch switches a single circuit between one of two other circuits (T6A08). Component 3 in Figure T-2 is a **single-pole single-throw** switch (T6A09)."
     ],
     "video": {
@@ -514,9 +634,14 @@
    {
     "id": "slide-switch",
     "name": "Slide switch",
+    "symbol": {
+     "file": "switch-spdt",
+     "name": "SPDT switch"
+    },
     "text": [
      "A small knob slides a metal bridge along a row of fixed contacts, connecting the center terminal to one neighbor or the other. Most are SPDT or DPDT.",
-     "- **Spot it:** A small rectangular body with a sliding nub, used as the power switch on many handheld devices."
+     "- **Spot it:** A small rectangular body with a sliding nub, used as the power switch on many handheld devices.",
+     "- **On a schematic:** The same symbol as a toggle switch with the same poles and throws, here SPDT. The symbol shows the circuit, not the mechanism."
     ],
     "video": {
      "id": "-P-9rpuRp5Y",
@@ -533,9 +658,14 @@
    {
     "id": "pushbutton-switch",
     "name": "Push-button switch",
+    "symbol": {
+     "file": "switch-pushbutton",
+     "name": "Push button, normally open"
+    },
     "text": [
      "Pressing the button pushes a contact, often a small metal dome, against two terminals. A **momentary** button stays connected only while you hold it; a **latching** one stays in until pressed again. Normally-open types close when pressed, and normally-closed types open.",
      "- **Spot it:** A square tactile button on a circuit board, or a round button on a panel. A radio's push-to-talk (PTT) button is a momentary switch.",
+     "- **On a schematic:** A bar held above two contacts, with a stem to press it down. This is the normally-open form: pressing closes the circuit.",
      "> **Exam check:** A transceiver's **PTT input** switches it from receive to transmit when grounded (T7A07), which is exactly what the button does."
     ],
     "video": {
@@ -553,9 +683,14 @@
    {
     "id": "rotary-switch",
     "name": "Rotary switch",
+    "symbol": {
+     "file": "switch-rotary",
+     "name": "Rotary switch"
+    },
     "text": [
      "A shaft turns a wiper that connects one common terminal to one of many contacts arranged in a circle, so one pole can have many throws. Stacking several wafers on the same shaft switches several circuits at once.",
-     "- **Spot it:** A knob that clicks through numbered positions: the band switch on older radios and the range selector on a multimeter."
+     "- **Spot it:** A knob that clicks through numbered positions: the band switch on older radios and the range selector on a multimeter.",
+     "- **On a schematic:** One arm that points to one of several contacts."
     ],
     "video": {
      "id": "IR_wY8aQ_J0",
@@ -572,9 +707,14 @@
    {
     "id": "dip-switch",
     "name": "DIP switch",
+    "symbol": {
+     "file": "switch-dip",
+     "name": "DIP switch"
+    },
     "text": [
      "A row of tiny independent SPST switches in one package the same shape as a chip. Each one is set on or off to configure a circuit, for example to choose an address or an option.",
-     "- **Spot it:** A small block with a row of numbered sliders, soldered to a circuit board."
+     "- **Spot it:** A small block with a row of numbered sliders, soldered to a circuit board.",
+     "- **On a schematic:** A row of separate SPST switches inside one outline, which shows that they share a package."
     ],
     "video": {
      "id": "kOZJs1Dd4-c",
@@ -591,9 +731,14 @@
    {
     "id": "reed-switch",
     "name": "Reed switch",
+    "symbol": {
+     "file": "switch-reed",
+     "name": "Reed switch"
+    },
     "text": [
      "Two springy iron-alloy strips, the reeds, are sealed in a glass tube with a tiny gap between their tips. A nearby magnet magnetizes the reeds so that they attract each other and touch, closing the circuit. Take the magnet away and they spring apart.",
-     "- **Spot it:** A slim glass capsule with a lead at each end. Used in door sensors and, wrapped in a coil, as a fast reed relay."
+     "- **Spot it:** A slim glass capsule with a lead at each end. Used in door sensors and, wrapped in a coil, as a fast reed relay.",
+     "- **On a schematic:** A pair of contacts inside a long oval that stands for the glass capsule."
     ],
     "video": {
      "id": "uCYTTKwsM0g",
@@ -610,9 +755,14 @@
    {
     "id": "relay",
     "name": "Relay",
+    "symbol": {
+     "file": "relay",
+     "name": "Relay"
+    },
     "text": [
      "A coil of wire on an iron core becomes an electromagnet when current flows. It pulls a hinged iron armature that moves switch contacts, and a spring returns them when the current stops. A small control current can therefore switch a much larger current or an RF path, with no electrical connection between the two.",
      "- **Spot it:** A sealed plastic box on a circuit board that clicks audibly, pictured with its cover removed to show the coil and contacts. Radios use relays to switch the antenna between the receiver and the transmitter.",
+     "- **On a schematic:** A coil beside a set of switch contacts, joined by a dashed line to show that the coil moves the arm. With no current in the coil, the arm rests on NC (normally closed) and NO (normally open) is disconnected.",
      "> **Exam check:** A **relay** is an **electrically-controlled switch** (T6D02)."
     ],
     "video": {
@@ -642,9 +792,14 @@
    {
     "id": "carbon-zinc-battery",
     "name": "Carbon-zinc battery",
+    "symbol": {
+     "file": "battery",
+     "name": "Battery"
+    },
     "text": [
      "The zinc can is the negative electrode and is slowly eaten away as the cell discharges. A carbon rod in the center collects current from a paste of manganese dioxide, with a mildly acidic chloride paste as the electrolyte. The reaction cannot usefully be reversed, so the cell is used once and discarded.",
      "- **Spot it:** The cheapest AA, C, D and 9 V batteries, labeled “heavy duty” or “general purpose”. Each cell gives 1.5 V.",
+     "- **On a schematic:** Alternating long and short parallel lines, as component 4 in Figure T-1. The longer line of each pair is the positive side. Every battery chemistry shares this one symbol.",
      "> **Exam check:** **Carbon-zinc** is the battery chemistry that is **not rechargeable** (T6A11)."
     ],
     "video": {
@@ -662,9 +817,14 @@
    {
     "id": "alkaline-battery",
     "name": "Alkaline battery",
+    "symbol": {
+     "file": "battery",
+     "name": "Battery"
+    },
     "text": [
      "Powdered zinc reacts with manganese dioxide through an alkaline electrolyte, potassium hydroxide. The powder offers far more reacting surface than a zinc can, so an alkaline cell stores several times the energy of a carbon-zinc cell and delivers more current. Standard alkaline cells are also single-use.",
-     "- **Spot it:** The everyday AA, AAA and 9 V battery. Each cell gives 1.5 V when fresh and falls steadily as it is used."
+     "- **Spot it:** The everyday AA, AAA and 9 V battery. Each cell gives 1.5 V when fresh and falls steadily as it is used.",
+     "- **On a schematic:** The standard battery symbol. A schematic gives the voltage, not the chemistry."
     ],
     "video": {
      "id": "PXNKkcB0pI4",
@@ -681,9 +841,14 @@
    {
     "id": "nimh-battery",
     "name": "Nickel-metal hydride (NiMH) battery",
+    "symbol": {
+     "file": "battery",
+     "name": "Battery"
+    },
     "text": [
      "The positive electrode is a nickel compound and the negative is a metal alloy that absorbs hydrogen. Charging drives hydrogen into the alloy and discharging releases it, a cycle that can be repeated hundreds of times.",
      "- **Spot it:** Rechargeable AA and AAA cells and many handheld radio packs. Each cell gives 1.2 V, so a pack needs more cells than alkaline for the same voltage.",
+     "- **On a schematic:** The standard battery symbol: one long line and one short line for each cell.",
      "> **Exam check:** **Nickel-metal hydride** is rechargeable (T6A10)."
     ],
     "video": {
@@ -701,9 +866,14 @@
    {
     "id": "nicd-battery",
     "name": "Nickel-cadmium (NiCd) battery",
+    "symbol": {
+     "file": "battery",
+     "name": "Battery"
+    },
     "text": [
      "Nickel and cadmium electrodes work in an alkaline electrolyte. The cell tolerates heavy discharge currents, cold and rough treatment, but it holds less energy than NiMH and contains toxic cadmium, so it must be recycled.",
      "- **Spot it:** Older power-tool, calculator and handheld radio packs at 1.2 V per cell, now largely replaced by NiMH and lithium-ion.",
+     "- **On a schematic:** The standard battery symbol; nothing in it tells NiCd from any other type.",
      "> **Exam check:** **Nickel-cadmium** is rechargeable (T6A10)."
     ],
     "video": {
@@ -721,9 +891,14 @@
    {
     "id": "lithium-ion-battery",
     "name": "Lithium-ion battery",
+    "symbol": {
+     "file": "battery",
+     "name": "Battery"
+    },
     "text": [
      "Lithium ions shuttle between a graphite negative electrode and a metal-oxide positive electrode through an organic electrolyte: into the graphite on charge, back out on discharge. It stores far more energy for its weight than the other types and gives about 3.6 V per cell. It needs a protection circuit, because overcharging, over-discharging or a short circuit can cause overheating and fire.",
      "- **Spot it:** Cylindrical cells such as the 18650 and 21700, flat pouches in phones, and nearly every modern handheld radio pack.",
+     "- **On a schematic:** The standard battery symbol. Its protection circuit, when shown, is drawn as a separate block.",
      "> **Exam check:** **Lithium-ion** is rechargeable (T6A10). Rapidly charging or discharging an unprotected battery risks **overheating or out-gassing** (T0A10)."
     ],
     "video": {
@@ -741,9 +916,14 @@
    {
     "id": "lifepo4-battery",
     "name": "Lithium iron phosphate (LiFePO4) battery",
+    "symbol": {
+     "file": "battery",
+     "name": "Battery"
+    },
     "text": [
      "A lithium-ion variant with an iron-phosphate positive electrode. It stores somewhat less energy than other lithium-ion cells but is much more stable when abused and survives thousands of charge cycles. Four cells in series give about 12.8 V, a close match for a radio designed for 13.8 V.",
-     "- **Spot it:** A plastic-cased 12 V pack with a built-in battery management system. It is a popular lightweight replacement for lead-acid in portable stations."
+     "- **Spot it:** A plastic-cased 12 V pack with a built-in battery management system. It is a popular lightweight replacement for lead-acid in portable stations.",
+     "- **On a schematic:** The standard battery symbol, labeled with its voltage, such as 12.8 V."
     ],
     "video": {
      "id": "Ip_fXzXdwF4",
@@ -760,9 +940,14 @@
    {
     "id": "lead-acid-battery",
     "name": "Lead-acid battery",
+    "symbol": {
+     "file": "battery",
+     "name": "Battery"
+    },
     "text": [
      "Plates of lead dioxide and spongy lead sit in sulfuric acid. Discharging turns both plates into lead sulfate and weakens the acid; charging reverses it. Each cell gives about 2.1 V, so six in series make a 12 V battery. It is heavy but cheap and delivers very large currents.",
      "- **Spot it:** Car batteries, and sealed gel or AGM blocks in backup power supplies.",
+     "- **On a schematic:** The standard battery symbol. Its six cells are usually shortened to two or three pairs of lines.",
      "> **Exam check:** **Lead-acid** is rechargeable (T6A10). Shorting the terminals of a 12-volt storage battery can cause **burns, fire, or an explosion** (T0A01)."
     ],
     "video": {
@@ -793,9 +978,14 @@
    {
     "id": "rectifier-diode",
     "name": "Rectifier diode",
+    "symbol": {
+     "file": "diode",
+     "name": "Diode"
+    },
     "text": [
      "A junction of P-type and N-type silicon. With the anode about 0.7 V more positive than the cathode, the junction conducts; with the voltage reversed, it blocks. A rectifier diode has a large junction to carry an ampere or more, and uses that one-way action to turn AC into pulsing DC.",
      "- **Spot it:** A black cylinder with a silver or white **stripe at the cathode end**, such as the 1N4001 to 1N4007 series.",
+     "- **On a schematic:** A triangle pointing at a bar. Current flows the way the triangle points, from anode to cathode, and the bar is the cathode, like the stripe on the part. Component 5 in Figure T-2.",
      "> **Exam check:** A **rectifier** changes an alternating current into a varying direct current signal (T6D01). In Figure T-2 that job is done by diode 5."
     ],
     "video": {
@@ -813,9 +1003,14 @@
    {
     "id": "signal-diode",
     "name": "Small-signal diode",
+    "symbol": {
+     "file": "diode",
+     "name": "Diode"
+    },
     "text": [
      "The same P-N junction made very small. A tiny junction has little capacitance, so it switches in billionths of a second and can follow radio-frequency signals, but it carries only about a fifth of an ampere. It is used to detect signals, to switch them and to protect inputs.",
-     "- **Spot it:** A small orange glass bead with a black band at the cathode, such as the 1N4148 or 1N914."
+     "- **Spot it:** A small orange glass bead with a black band at the cathode, such as the 1N4148 or 1N914.",
+     "- **On a schematic:** The plain diode symbol. Size and current rating are not shown."
     ],
     "video": {
      "id": "l9VcLy9rABk",
@@ -832,9 +1027,14 @@
    {
     "id": "schottky-diode",
     "name": "Schottky diode",
+    "symbol": {
+     "file": "diode-schottky",
+     "name": "Schottky diode"
+    },
     "text": [
      "Instead of two types of semiconductor, the junction is a metal against N-type silicon. That gives a **lower forward voltage drop**, roughly 0.2 to 0.4 V instead of 0.7 V, and very fast switching, so less power is wasted as heat. The trade-offs are more leakage when reverse-biased and lower voltage ratings.",
      "- **Spot it:** It looks like an ordinary rectifier diode, for example the 1N5817 to 1N5819; only the part number tells you. Common in switching power supplies and reverse-polarity protection.",
+     "- **On a schematic:** The diode symbol with both ends of the bar hooked over, forming a squared-off S.",
      "> **Exam check:** Forward voltage drop **is lower in some diode types than in others** (T6B01)."
     ],
     "video": {
@@ -852,9 +1052,14 @@
    {
     "id": "zener-diode",
     "name": "Zener diode",
+    "symbol": {
+     "file": "diode-zener",
+     "name": "Zener diode"
+    },
     "text": [
      "It behaves as an ordinary diode in the forward direction, but it is built to break down at a precise reverse voltage without damage. Once that voltage is reached, it conducts whatever current is needed to hold the voltage across it nearly constant. It is therefore wired **backwards**, with a series resistor, to make a simple voltage reference or regulator.",
      "- **Spot it:** A small glass or black diode much like a signal diode. The part number gives its voltage, for example 5.1 V.",
+     "- **On a schematic:** The diode symbol with the two ends of the bar bent in opposite directions, like a Z. Component 10 in Figure T-2.",
      "> **Exam check:** A **regulator** controls the amount of voltage from a power supply (T6D05). In Figure T-2, Zener diode 10 does that job."
     ],
     "video": {
@@ -872,9 +1077,14 @@
    {
     "id": "led",
     "name": "Light-emitting diode (LED)",
+    "symbol": {
+     "file": "led",
+     "name": "LED"
+    },
     "text": [
      "A diode made from a compound semiconductor such as gallium nitride. When **forward current** flows, electrons and holes meet at the junction and release their energy as light, with the color set by the material. Its forward voltage is higher than a silicon diode's, about 1.8 to 3.3 V, and it needs a series resistor to limit the current.",
      "- **Spot it:** A clear or colored plastic dome on two leads. The longer lead is the anode, and a flat on the rim marks the cathode.",
+     "- **On a schematic:** The diode symbol with two arrows pointing away from it, for light leaving. Component 8 in Figure T-2.",
      "> **Exam check:** **Forward current** causes an LED to emit light (T6B07). An **LED** is commonly used as a visual indicator (T6D07), and component 8 in Figure T-2 is a **light emitting diode** (T6C07)."
     ],
     "video": {
@@ -892,9 +1102,14 @@
    {
     "id": "varactor-diode",
     "name": "Varactor (varicap) diode",
+    "symbol": {
+     "file": "diode-varactor",
+     "name": "Varactor diode"
+    },
     "text": [
      "Every reverse-biased diode has a region emptied of charge carriers that acts as the dielectric of a small capacitor. Raising the reverse voltage widens that region and lowers the capacitance. A varactor is made to exaggerate the effect, giving a **capacitor tuned by a voltage** with no moving parts.",
-     "- **Spot it:** It looks like a small signal diode or a tiny surface-mount part. It replaced the mechanical tuning capacitor in modern radios, and many FM transmitters use one to shift frequency with the audio."
+     "- **Spot it:** It looks like a small signal diode or a tiny surface-mount part. It replaced the mechanical tuning capacitor in modern radios, and many FM transmitters use one to shift frequency with the audio.",
+     "- **On a schematic:** The diode symbol with a second bar beside the cathode, as if a capacitor were joined to the diode."
     ],
     "video": {
      "id": "icw8terKP-M",
@@ -911,9 +1126,14 @@
    {
     "id": "photodiode",
     "name": "Photodiode",
+    "symbol": {
+     "file": "photodiode",
+     "name": "Photodiode"
+    },
     "text": [
      "A diode with a window that lets light reach the junction. Each photon absorbed frees an electron, so a reverse-biased photodiode passes a small current in proportion to the light falling on it. It responds far faster than a photoresistor.",
-     "- **Spot it:** A flat chip behind a clear or dark window in a small can or plastic package. It is the infrared receiver for remote controls and the sensor in optical links."
+     "- **Spot it:** A flat chip behind a clear or dark window in a small can or plastic package. It is the infrared receiver for remote controls and the sensor in optical links.",
+     "- **On a schematic:** The diode symbol with two arrows pointing toward it, for light arriving."
     ],
     "video": {
      "id": "rNoHLOumplk",
@@ -930,9 +1150,14 @@
    {
     "id": "bridge-rectifier",
     "name": "Bridge rectifier",
+    "symbol": {
+     "file": "bridge-rectifier",
+     "name": "Bridge rectifier"
+    },
     "text": [
      "Four diodes are connected in a ring. Whichever way the AC input swings, two of the diodes conduct and steer the current through the load in the same direction, so both halves of the AC cycle are used. The output is pulsing DC, which a filter capacitor then smooths.",
      "- **Spot it:** A black block or disc with four leads marked with two AC symbols, a plus and a minus, right after the transformer in a power supply.",
+     "- **On a schematic:** Four diodes drawn in a diamond. The AC source connects to two opposite corners, marked ~, and the DC output comes from the other two, marked + and −.",
      "> **Exam check:** A **rectifier** changes an alternating current into a varying direct current signal (T6D01)."
     ],
     "video": {
@@ -963,9 +1188,14 @@
    {
     "id": "bjt",
     "name": "Bipolar junction transistor (BJT)",
+    "symbol": {
+     "file": "bjt-npn",
+     "name": "NPN transistor"
+    },
     "text": [
      "Three layers of semiconductor, N-P-N or P-N-P, form the **emitter, base and collector**. A small current into the thin base layer lets a much larger current flow between collector and emitter, typically a hundred times larger. With enough base current it turns fully on like a closed switch; with none it is off.",
      "- **Spot it:** A small black half-cylinder with three leads, such as the BC547 or 2N3904, or a tiny three-pad surface-mount part.",
+     "- **On a schematic:** A circle with a thick bar for the base and two slanted lines for the collector and emitter. The arrow is always on the emitter; on an NPN transistor it points outward, as on component 2 in Figure T-1.",
      "> **Exam check:** The electrodes of a bipolar junction transistor are the **emitter, base, collector** (T6B12). Component 2 in Figure T-1 is a **transistor** (T6C03), and its function is to **control the flow of current** (T6D10)."
     ],
     "video": {
@@ -983,9 +1213,14 @@
    {
     "id": "jfet",
     "name": "Junction field-effect transistor (JFET)",
+    "symbol": {
+     "file": "jfet-n",
+     "name": "N-channel JFET"
+    },
     "text": [
      "A bar of semiconductor, the channel, runs from **source** to **drain**, with a **gate** region alongside it. Reverse voltage on the gate widens a zone with no charge carriers and squeezes the channel, reducing the current. Because the gate is a reverse-biased junction it draws almost no current: the transistor is controlled by a voltage, through its electric field.",
      "- **Spot it:** A small metal can, as pictured, or a black plastic body, identical to a small BJT; only the part number, such as J310 or 2N5457, tells you. Favored for low-noise receiver input stages.",
+     "- **On a schematic:** A bar for the channel, with the drain and source leaving its ends and the gate meeting its side. The arrow is on the gate and points inward for an N-channel device.",
      "> **Exam check:** A **field-effect** transistor has a gate, drain, and source (T6B05). FET stands for **Field Effect Transistor** (T6B08)."
     ],
     "video": {
@@ -1003,9 +1238,14 @@
    {
     "id": "mosfet",
     "name": "MOSFET",
+    "symbol": {
+     "file": "mosfet-n",
+     "name": "N-channel MOSFET"
+    },
     "text": [
      "A field-effect transistor whose gate is a metal plate insulated from the channel by a very thin layer of oxide. Voltage on the gate attracts carriers that form a conducting channel between source and drain, and no gate current flows except to charge it. Fully on, a power MOSFET has a resistance of a few thousandths of an ohm, so it switches large currents with little heat.",
      "- **Spot it:** A flat black package with a mounting hole and three leads in power circuits, and billions of microscopic ones inside every processor.",
+     "- **On a schematic:** Like the JFET, but the gate is a separate line that does not touch the channel, showing the insulating oxide. The broken channel line means the device is off until voltage is applied to the gate.",
      "> **Exam check:** Like every field-effect transistor, its electrodes are the **gate, drain, and source** (T6B05)."
     ],
     "video": {
@@ -1023,9 +1263,14 @@
    {
     "id": "power-transistor",
     "name": "Power transistor",
+    "symbol": {
+     "file": "bjt-npn",
+     "name": "NPN transistor"
+    },
     "text": [
      "Any transistor, BJT or MOSFET, built with a large silicon chip to carry several amperes. The chip is bonded to a metal tab or case so that waste heat can flow out into a **heat sink**; without one the chip overheats within seconds.",
      "- **Spot it:** A metal “hat” with two pins, such as the 2N3055, or a tabbed plastic package, bolted to finned aluminum. These are the final amplifier of a transmitter and the pass transistors of a power supply.",
+     "- **On a schematic:** The same symbol as a small transistor of its type. A schematic does not show the size or the heat sink.",
      "> **Exam check:** Most solid-state transmitters reduce output power as SWR rises in order **to protect the RF output amplifier transistors** (T7C05)."
     ],
     "video": {
@@ -1054,9 +1299,14 @@
    {
     "id": "integrated-circuit",
     "name": "Integrated circuit (IC)",
+    "symbol": {
+     "file": "integrated-circuit",
+     "name": "Integrated circuit"
+    },
     "text": [
      "Transistors, diodes, resistors and capacitors are all formed together on one small chip of silicon, joined by microscopic metal tracks, and sealed in a package with pins. One chip can hold anything from a single amplifier to billions of transistors.",
      "- **Spot it:** A black rectangle with a row of metal legs down each side, in a through-hole package or a smaller surface-mount one. A notch or dot marks pin 1.",
+     "- **On a schematic:** A rectangle with numbered pins, or a triangle for an amplifier. The symbol shows the connections, not what is inside.",
      "> **Exam check:** An **integrated circuit** combines several semiconductors and other components into one package (T6D09)."
     ],
     "video": {
@@ -1074,9 +1324,14 @@
    {
     "id": "voltage-regulator",
     "name": "Voltage regulator",
+    "symbol": {
+     "file": "regulator",
+     "name": "Voltage regulator"
+    },
     "text": [
      "An integrated circuit that compares its output with an internal reference voltage and continually adjusts a built-in transistor to hold the output constant, whatever the input voltage or load current does, within its limits. A linear regulator gets rid of the excess voltage as heat, which is why it has a metal tab for a heat sink.",
      "- **Spot it:** A three-lead tabbed package marked 7805 for 5 V or 7812 for 12 V: input, ground, output. Low-current versions such as the 78L05 look like a small transistor.",
+     "- **On a schematic:** A rectangle with three connections: input, output and ground.",
      "> **Exam check:** A **regulator** controls the amount of voltage from a power supply (T6D05)."
     ],
     "video": {
@@ -1094,9 +1349,14 @@
    {
     "id": "fuse",
     "name": "Fuse",
+    "symbol": {
+     "file": "fuse",
+     "name": "Fuse"
+    },
     "text": [
      "A thin wire or metal strip designed to be the weakest link. If the current exceeds its rating, the strip heats, melts and opens the circuit before the wiring or equipment can overheat. It must be replaced with one of the same rating.",
      "- **Spot it:** A small glass tube with metal end caps and a visible wire, or a colored plastic blade fuse in vehicles. Component 2 in Figure T-2 is a fuse.",
+     "- **On a schematic:** A small rectangle with the wire running through it, as component 2 in Figure T-2. Some US schematics draw a wavy S-shaped line instead.",
      "> **Exam check:** A fuse removes power in case of an overload (T0A04) and goes **in series with the hot conductor only** (T0A08). Replacing a 5-ampere fuse with a 20-ampere one could let excessive current cause a fire (T0A05)."
     ],
     "video": {
@@ -1114,9 +1374,14 @@
    {
     "id": "indicator-lamp",
     "name": "Incandescent lamp",
+    "symbol": {
+     "file": "lamp",
+     "name": "Lamp"
+    },
     "text": [
      "Current heats a thin tungsten filament inside a glass bulb until it glows white-hot. It is simply a resistor run hot enough to give off light, so it works on AC or DC in either direction, but most of the energy becomes heat.",
      "- **Spot it:** A small glass bulb with a visible filament, like the pilot light glowing behind its window in the photo. Panel and dial lamps in older equipment were this type; LEDs have mostly replaced them.",
+     "- **On a schematic:** A bulb outline with a loop inside for the filament, as component 3 in Figure T-1. Other drawings use a circle with an X or a loop in it.",
      "> **Exam check:** Component 3 in Figure T-1 is a **lamp** (T6C04)."
     ],
     "video": {
@@ -1134,9 +1399,14 @@
    {
     "id": "panel-meter",
     "name": "Analog panel meter",
+    "symbol": {
+     "file": "meter-ammeter",
+     "name": "Ammeter"
+    },
     "text": [
      "A coil of fine wire pivots between the poles of a permanent magnet. Current through the coil makes it twist against a hairspring, moving a pointer across a scale in proportion to the current. Added resistors turn the same movement into a voltmeter or ammeter of any range.",
      "- **Spot it:** A window with a needle and a printed scale: the signal-strength, power and SWR meters on a radio. The one pictured reads microamperes either side of zero.",
+     "- **On a schematic:** A circle with a letter for what it measures: A for amperes, V for volts.",
      "> **Exam check:** A **meter** displays an electrical quantity as a numeric value (T6D04)."
     ],
     "video": {
@@ -1154,9 +1424,14 @@
    {
     "id": "multimeter",
     "name": "Digital multimeter",
+    "symbol": {
+     "file": "meter-voltmeter",
+     "name": "Voltmeter"
+    },
     "text": [
      "An integrated circuit samples the voltage at its input and converts it to a number on the display. To measure current, it reads the voltage across a small internal resistor. To measure resistance, it passes a small known current through the part and measures the voltage that results.",
      "- **Spot it:** A handheld box with a rotary range switch, a display and two test leads: red for positive, black for common.",
+     "- **On a schematic:** A circle marked V when it is used as a voltmeter, or A as an ammeter.",
      "> **Exam check:** A voltmeter is connected **in parallel** with the component to measure applied voltage (T7D02)."
     ],
     "video": {
@@ -1174,9 +1449,14 @@
    {
     "id": "coaxial-cable",
     "name": "Shielded and coaxial cable",
+    "symbol": {
+     "file": "coaxial-cable",
+     "name": "Shielded or coaxial cable"
+    },
     "text": [
      "The signal wire is surrounded by a conductive braid or foil connected to ground. Outside interference lands on the shield instead of the signal wire, and the signal's own field is kept inside. **Coaxial cable** is a shielded cable with precisely controlled spacing between the center conductor and the shield, which gives it a fixed impedance, usually 50 ohms in amateur stations.",
      "- **Spot it:** A round cable with a center wire, plastic insulation, a woven copper braid and an outer jacket, as in the stripped RG-213 pictured.",
+     "- **On a schematic:** A wire passing through a small oval that stands for the shield around it, with the shield usually tied to ground.",
      "> **Exam check:** A reason to use **shielded wire** is to prevent coupling of unwanted signals to or from the wire (T6D03)."
     ],
     "video": {
@@ -1194,9 +1474,14 @@
    {
     "id": "quartz-crystal",
     "name": "Quartz crystal",
+    "symbol": {
+     "file": "crystal",
+     "name": "Crystal"
+    },
     "text": [
      "A thin slice of quartz sits between two metal electrodes. Quartz is piezoelectric: voltage makes it flex, and flexing makes voltage, so it rings mechanically at one extremely precise frequency set by its thickness. Electrically it behaves like a tuned circuit thousands of times sharper than a coil and capacitor, which keeps oscillators on frequency and makes narrow filters possible.",
-     "- **Spot it:** A small silver metal can with two leads, stamped with its frequency, such as 16.000 MHz."
+     "- **Spot it:** A small silver metal can with two leads, stamped with its frequency, such as 16.000 MHz.",
+     "- **On a schematic:** A rectangle between two short plates, like the quartz slice between its electrodes."
     ],
     "video": {
      "id": "OBRRbWNGn64",
