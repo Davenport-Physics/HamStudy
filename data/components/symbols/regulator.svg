@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 240 120">
+  <title>Voltage regulator</title>
+  <g fill="none" stroke="#182f31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="82" y="28" width="76" height="44" rx="3"/>
+    <text x="120" y="55" font-family="sans-serif" font-size="13" font-weight="bold" fill="#182f31" stroke="none" text-anchor="middle">REG</text>
+    <line x1="20" y1="50" x2="82" y2="50"/>
+    <line x1="158" y1="50" x2="220" y2="50"/>
+    <line x1="120" y1="72" x2="120" y2="98"/>
+    <line x1="107" y1="98" x2="133" y2="98"/>
+    <line x1="110" y1="98" x2="104" y2="108"/>
+    <line x1="120" y1="98" x2="114" y2="108"/>
+    <line x1="130" y1="98" x2="124" y2="108"/>
+    <text x="50" y="42" font-family="sans-serif" font-size="12" fill="#4a6260" stroke="none" text-anchor="middle">IN</text>
+    <text x="190" y="42" font-family="sans-serif" font-size="12" fill="#4a6260" stroke="none" text-anchor="middle">OUT</text>
+  </g>
+</svg>

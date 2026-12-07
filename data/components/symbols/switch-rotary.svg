@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 240 120">
+  <title>Rotary switch</title>
+  <g fill="none" stroke="#182f31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="20" y1="60" x2="66" y2="60"/>
+    <circle cx="70.5" cy="60" r="4.5"/>
+    <circle cx="156" cy="20" r="4.5"/>
+    <line x1="160.5" y1="20" x2="220" y2="20"/>
+    <circle cx="176" cy="46" r="4.5"/>
+    <line x1="180.5" y1="46" x2="220" y2="46"/>
+    <circle cx="176" cy="74" r="4.5"/>
+    <line x1="180.5" y1="74" x2="220" y2="74"/>
+    <circle cx="156" cy="100" r="4.5"/>
+    <line x1="160.5" y1="100" x2="220" y2="100"/>
+    <polygon points="170,47 160.66,52.82 159.5,43.69" fill="#182f31"/>
+    <line x1="75" y1="59" x2="160.08" y2="48.25"/>
+  </g>
+</svg>

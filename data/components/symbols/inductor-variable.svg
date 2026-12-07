@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 240 120">
+  <title>Variable inductor</title>
+  <g fill="none" stroke="#182f31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="20" y1="50" x2="72" y2="50"/>
+    <path d="M 72,50 a 12 12 0 0 1 24 0 a 12 12 0 0 1 24 0 a 12 12 0 0 1 24 0 a 12 12 0 0 1 24 0"/>
+    <line x1="168" y1="50" x2="220" y2="50"/>
+    <polygon points="120,52 124.6,62 115.4,62" fill="#182f31"/>
+    <line x1="120" y1="106" x2="120" y2="62"/>
+  </g>
+</svg>

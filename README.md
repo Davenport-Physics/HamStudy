@@ -4,7 +4,7 @@ Open **HamStudy** from the Applications menu. Select a study section on the left
 
 To practice what you read, choose **Lesson** or **Section** at the bottom, set the question count, and select **Start quiz**. Select **Practice exam** for a full exam. Use **Previous** to revisit an answer. **Submit for grading** shows the score and opens the answer review. Each review includes the official key and a shortcut to the matching lesson.
 
-Section **T6** also has a **Component gallery** tab that shows what the parts inside a radio look like. Choose a family such as **Resistors** or **Diodes** to see each common type with a photograph, how it works, how to recognize it, and the exam questions it answers. Select a photo or its **Watch** link to open a video about that part on YouTube. The T6 lessons link to the families they cover, and the quiz controls follow the lesson that matches the family on screen.
+Section **T6** also has a **Component gallery** tab that shows what the parts inside a radio look like. Choose a family such as **Resistors** or **Diodes** to see each common type with a photograph, its schematic symbol, how it works, how to recognize it on the bench and on a schematic, and the exam questions it answers. Select a photo or its **Watch** link to open a video about that part on YouTube. The T6 lessons link to the families they cover, and the quiz controls follow the lesson that matches the family on screen.
 
 During a practice exam, **Skip question** leaves the current question unanswered and moves on. At the end, the exam summary lets you revisit skipped questions before submitting. Each answer you leave blank earns zero points and appears as **Skipped** in the results.
 
@@ -22,4 +22,4 @@ The bundled public-domain pool covers July 1, 2026 through June 30, 2030. The 40
 
 The three local schematic images are rendered from the NCVEC figure booklet. Each of the 35 introductory lessons links to its pool group and supplies additional references for the physical models and worked examples. [Official figures](https://ncvec.org/downloads/TECH_2026/2026-2030%20Technician%20Pool%203%20Diagrams.pdf)
 
-The component photographs come from Wikimedia Commons under free licenses. Each gallery entry names the photographer and license and links to the original file, and `data/components/CREDITS.md` lists them all. The gallery text and video links live in `data/components.json`. The videos belong to their YouTube channels; every link was checked on December 6, 2026.
+The component photographs come from Wikimedia Commons under free licenses. Each gallery entry names the photographer and license and links to the original file, and `data/components/CREDITS.md` lists them all. The schematic symbols in `data/components/symbols/` were drawn for HamStudy in the style of the NCVEC figures. The gallery text and video links live in `data/components.json`. The videos belong to their YouTube channels; every link was checked on December 6, 2026.

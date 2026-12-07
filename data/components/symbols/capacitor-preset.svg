@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 240 120">
+  <title>Preset (trimmer) capacitor</title>
+  <g fill="none" stroke="#182f31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="20" y1="60" x2="112" y2="60"/>
+    <line x1="112" y1="36" x2="112" y2="84"/>
+    <line x1="128" y1="36" x2="128" y2="84"/>
+    <line x1="128" y1="60" x2="220" y2="60"/>
+    <line x1="90" y1="92" x2="150" y2="28"/>
+    <line x1="155.84" y1="33.47" x2="144.16" y2="22.53"/>
+  </g>
+</svg>
