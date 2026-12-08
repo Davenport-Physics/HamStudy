@@ -2154,7 +2154,7 @@ class HamStudyWindow(QMainWindow):
         st = self.attempt_state
         st["answers"][st["index"]] = ""
         if st["index"] + 1 == len(st["questions"]):
-            self._show_exam_summary()
+            self._show_attempt_summary()
         else:
             self._move_attempt(1)
 
@@ -2164,7 +2164,7 @@ class HamStudyWindow(QMainWindow):
         st["index"] = index
         self._show_attempt_question()
 
-    def _resume_exam(self):
+    def _resume_attempt(self):
         self.attempt_state["revisiting"] = False
         self._show_attempt_question()
 
@@ -2180,27 +2180,30 @@ class HamStudyWindow(QMainWindow):
         st["index"] = 0
         self._show_attempt_question()
 
-    def _show_exam_summary(self):
+    def _show_attempt_summary(self):
+        """Before grading: what was answered, and the skipped questions to go back to."""
         self.popover.hide_now()
         st = self.attempt_state
         self._clear_attempt_nav()
         skipped = [i for i, ans in enumerate(st["answers"]) if not ans]
+        kind = "exam" if st["exam"] else "quiz"
         self.attempt_status_lbl.setText("Before grading")
 
         doc = self.attempt_doc
         doc.clear(enable_notes=False)
-        doc.line("Exam summary", "title")
+        doc.line(f"{kind.capitalize()} summary", "title")
         doc.line(f"{len(st['questions']) - len(skipped)} of {len(st['questions'])} answered", "section")
         if skipped:
             doc.line(
-                "Select a skipped question to revisit it. Each question left unanswered earns zero points."
+                "Select a skipped question to revisit it. "
+                "Each question left unanswered is marked wrong."
             )
             for idx in skipped:
                 label = f"Question {idx + 1}   ·   {st['questions'][idx]['id']}"
                 doc.embed(make_button(label, lambda i=idx: self._revisit_question(i)))
         doc.finish()
 
-        self.attempt_nav.addWidget(make_button("Return to exam", self._resume_exam))
+        self.attempt_nav.addWidget(make_button(f"Return to {kind}", self._resume_attempt))
         self.attempt_nav.addStretch(1)
         self.attempt_nav.addWidget(
             make_button("Submit for grading", self._submit_attempt, primary=True)
@@ -2211,6 +2214,7 @@ class HamStudyWindow(QMainWindow):
                 attempt_title=st["title"],
                 questions=st["questions"],
                 answers=st["answers"],
+                exam=st["exam"],
             )
         )
 
@@ -2314,7 +2318,7 @@ class HamStudyWindow(QMainWindow):
         if st["revisiting"]:
             self.attempt_nav.addStretch(1)
             self.attempt_next_btn = make_button(
-                "Back to summary", self._show_exam_summary, primary=True
+                "Back to summary", self._show_attempt_summary, primary=True
             )
             self.attempt_nav.addWidget(self.attempt_next_btn)
             return
@@ -2337,8 +2341,10 @@ class HamStudyWindow(QMainWindow):
             )
 
         last = st["index"] + 1 == n
-        if st["exam"] and not graded:
-            self.attempt_nav.addWidget(make_button("Skip question", self._skip_question))
+        if not graded:
+            skip_btn = make_button("Skip question", self._skip_question)
+            skip_btn.setToolTip("Leave this question unanswered. It is marked wrong when graded.")
+            self.attempt_nav.addWidget(skip_btn)
 
         self.attempt_nav.addStretch(1)
 
@@ -2346,9 +2352,9 @@ class HamStudyWindow(QMainWindow):
             self.attempt_next_btn = make_button("Next  →", lambda: self._move_attempt(1), primary=True)
         elif graded:
             self.attempt_next_btn = make_button("Finish review", self._leave_attempt, primary=True)
-        elif st["exam"] and "" in st["answers"][:-1]:
+        elif "" in st["answers"][:-1]:
             self.attempt_next_btn = make_button(
-                "Review skipped questions", self._show_exam_summary, primary=True
+                "Review skipped questions", self._show_attempt_summary, primary=True
             )
         else:
             self.attempt_next_btn = make_button(

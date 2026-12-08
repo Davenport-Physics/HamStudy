@@ -248,7 +248,9 @@ def summary_context(
     attempt_title: str,
     questions: list[dict],
     answers: list[str],
+    exam: bool = True,
 ) -> PageContext:
+    kind = "exam" if exam else "quiz"
     skipped = [
         f"Question {i + 1} ({q['id']})"
         for i, (q, ans) in enumerate(zip(questions, answers))
@@ -256,15 +258,16 @@ def summary_context(
     ]
     answered = len(questions) - len(skipped)
     out = [
-        f"# HamStudy Current Page — {attempt_title} (Exam Summary)",
+        f"# HamStudy Current Page — {attempt_title} ({kind.capitalize()} Summary)",
         "",
-        f"- **View:** Pre-grading exam summary",
+        f"- **View:** Pre-grading {kind} summary",
         f"- **Answered:** {answered} of {len(questions)}",
         f"- **Skipped:** {len(skipped)}",
         "",
         "## Tutor Instructions",
-        "The student is reviewing their exam summary before submitting for grading. "
-        "Do not reveal exam answers unless explicitly asked.",
+        f"The student is reviewing their {kind} summary before submitting for grading. "
+        "Skipped questions are marked wrong unless the student goes back and answers them. "
+        f"Do not reveal {kind} answers unless explicitly asked.",
         "",
     ]
     if skipped:
@@ -273,7 +276,7 @@ def summary_context(
             out.append(f"- {item}")
         out.append("")
     return PageContext(
-        label=f"Exam summary ({answered}/{len(questions)})",
+        label=f"{kind.capitalize()} summary ({answered}/{len(questions)})",
         markdown="\n".join(out).strip() + "\n",
     )
 

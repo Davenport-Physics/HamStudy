@@ -8,7 +8,7 @@ To practice what you read, choose **Lesson** or **Section** at the bottom, set t
 
 Section **T6** also has a **Component gallery** tab that shows what the parts inside a radio look like. Choose a family such as **Resistors** or **Diodes** to see each common type with a photograph, its schematic symbol, how it works, how to recognize it on the bench and on a schematic, and the exam questions it answers. Select a photo or its **Watch** link to open a video about that part on YouTube. The T6 lessons link to the families they cover, and the quiz controls follow the lesson that matches the family on screen.
 
-During a practice exam, **Skip question** leaves the current question unanswered and moves on. At the end, the exam summary lets you revisit skipped questions before submitting. Each answer you leave blank earns zero points and appears as **Skipped** in the results.
+During a quiz or a practice exam, **Skip question** leaves the current question unanswered and moves on. At the end, the summary lets you revisit skipped questions before submitting. Each question you leave unanswered is marked wrong and appears as **Skipped** in the results.
 
 **Full Technician textbook** opens Dan Romanchik’s *No Nonsense Technician Class License Study Guide*, revision 2.0, for July 2026 through June 2030. The book link in each lesson opens the corresponding topic. After grading, **Read the explanation** opens the printed page covering that particular question. The printed page is also shown for PDF viewers that open at the cover. [Author’s guide and download](https://www.kb6nu.com/study-guides/)
 
