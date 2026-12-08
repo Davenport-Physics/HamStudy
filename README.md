@@ -12,7 +12,7 @@ During a practice exam, **Skip question** leaves the current question unanswered
 
 The in-app study guide, component photos, questions, schematics and grading work offline. The gallery videos need a connection. This installation also has a personal offline copy of the author’s PDF. On other installations the textbook links open the author’s PDF online. To use a personal download offline on Linux, save the same revision as `hamstudy/2026-no-nonsense-tech-study-guide-v2.pdf` under `$XDG_DATA_HOME` (normally `~/.local/share`). External references open in your browser. Attempts last for the current session.
 
-The application entry point is `hamstudy.py`. It runs with uv and Python 3.10 or later with Tk support.
+The application entry point is `hamstudy.py`. To run it from a checkout, install [uv](https://docs.astral.sh/uv/) and run `uv run hamstudy.py`. The first run downloads PySide6, which includes Qt 6, into `.venv` (about 250 MB), so Qt does not need to be installed separately. uv also downloads Python if the system has no Python 3.10 or later.
 
 ## Exam and sources
 

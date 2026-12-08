@@ -3,7 +3,6 @@ name = "hamstudy"
 version = "0.1.0"
 description = "Offline study and practice for the US Technician amateur radio exam"
 requires-python = ">=3.10"
-dependencies = []
-
-[tool.uv]
-python-preference = "system"
+dependencies = [
+    "pyside6>=6.12.1",
+]

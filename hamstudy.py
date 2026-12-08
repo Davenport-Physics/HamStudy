@@ -23,14 +23,15 @@ def ensure_qt_python():
         return
     except Exception:
         pass
+    missing = (
+        "HamStudy requires PySide6 (QtWidgets, QtSvg, QtWebEngineWidgets, QtWebChannel). "
+        "Start it with `uv run hamstudy.py`, which installs PySide6 into .venv."
+    )
     if sys.platform != "linux" or os.environ.get("HAMSTUDY_NO_REEXEC"):
-        raise SystemExit(
-            "HamStudy requires PySide6 (QtWidgets, QtSvg, QtWebEngineWidgets, QtWebChannel). "
-            "Run with system Python (/usr/bin/python3) or recreate .venv with --system-site-packages."
-        )
+        raise SystemExit(missing)
     system_python = Path("/usr/bin/python3")
     if not system_python.is_file() or system_python.resolve() == Path(sys.executable).resolve():
-        raise SystemExit("HamStudy requires PySide6 with QtWebEngineWidgets.")
+        raise SystemExit(missing)
     check = subprocess.run(
         [
             str(system_python),
@@ -41,7 +42,7 @@ def ensure_qt_python():
         stderr=subprocess.DEVNULL,
     )
     if check.returncode != 0:
-        raise SystemExit("HamStudy requires PySide6 with QtWebEngineWidgets.")
+        raise SystemExit(missing)
     env = {**os.environ, "HAMSTUDY_NO_REEXEC": "1"}
     os.execve(str(system_python), [str(system_python), *sys.argv], env)
 
