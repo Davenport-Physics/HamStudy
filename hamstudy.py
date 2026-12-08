@@ -1085,6 +1085,11 @@ class HamStudyWindow(QMainWindow):
         self.count_spin.setValue(10)
         footer_layout.addWidget(self.count_spin)
 
+        self.count_max_btn = make_button("All", self._use_max_count)
+        self.count_max_btn.setToolTip("Use every question in this lesson or section")
+        footer_layout.addWidget(self.count_max_btn)
+        self.count_spin.valueChanged.connect(self._sync_max_button)
+
         footer_layout.addStretch(1)
         footer_layout.addWidget(make_button("Start quiz  →", self.start_quiz, primary=True))
         pane_layout.addWidget(footer)
@@ -1230,6 +1235,14 @@ class HamStudyWindow(QMainWindow):
         maximum = len(self._quiz_pool())
         self.count_spin.setRange(1, max(1, maximum))
         self.count_spin.setValue(min(maximum, 10))
+        self.count_max_btn.setText(f"All {self.count_spin.maximum()}")
+        self._sync_max_button()
+
+    def _use_max_count(self):
+        self.count_spin.setValue(self.count_spin.maximum())
+
+    def _sync_max_button(self, _value: int | None = None):
+        self.count_max_btn.setEnabled(self.count_spin.value() < self.count_spin.maximum())
 
     def read_lesson(self, in_depth: bool):
         self.in_depth = in_depth
