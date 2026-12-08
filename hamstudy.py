@@ -50,7 +50,17 @@ def ensure_qt_python():
 
 ensure_qt_python()
 
-from PySide6.QtCore import QByteArray, QPoint, QRect, QRectF, QSize, Qt, QTimer  # noqa: E402
+from PySide6.QtCore import (  # noqa: E402
+    QByteArray,
+    QEvent,
+    QPoint,
+    QPropertyAnimation,
+    QRect,
+    QRectF,
+    QSize,
+    Qt,
+    QTimer,
+)
 from PySide6.QtGui import (  # noqa: E402
     QColor,
     QFont,
@@ -65,11 +75,14 @@ from PySide6.QtWidgets import (  # noqa: E402
     QApplication,
     QButtonGroup,
     QComboBox,
+    QDialog,
     QFrame,
     QGraphicsDropShadowEffect,
+    QGraphicsOpacityEffect,
     QHBoxLayout,
     QLabel,
     QLayout,
+    QLineEdit,
     QListWidget,
     QListWidgetItem,
     QMainWindow,
@@ -110,6 +123,7 @@ from history_notes import (  # noqa: E402
     ContextNote,
     annotate_inline_html,
 )
+from lesson_search import MIN_QUERY, Hit, LessonIndex, excerpt  # noqa: E402
 from lessons import BASE_PDF, LESSONS, PASS_RULE, POOL, SECTIONS, SOURCE_TITLES  # noqa: E402
 from qt_terminal import TERM_BAR_BG, TERM_BG, TERM_FG, TerminalPane  # noqa: E402
 
@@ -123,6 +137,7 @@ LINE = "#c9d6ce"
 WHITE = "#ffffff"
 TIP_BG = "#f1efe2"
 FOOTER_BG = "#efefe6"
+MARK = "#f6e7a9"  # highlighter behind search matches
 
 DATA = APP_DIR / "data"
 REVISED = {"T1C01", "T5A05", "T7A09", "T0A10"}
@@ -554,6 +569,54 @@ QLabel#PopoverDetailText {{
     font-size: 9.2pt;
     color: {INK};
 }}
+
+QDialog#SearchDialog, QScrollArea#SearchResults, QWidget#SearchCanvas {{
+    background-color: {PAPER};
+    border: none;
+}}
+
+QLineEdit#SearchField {{
+    background-color: {WHITE};
+    color: {INK};
+    border: 1px solid {LINE};
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-family: "{sans}", sans-serif;
+    font-size: 12pt;
+    selection-background-color: {TEAL};
+    selection-color: {WHITE};
+}}
+
+QLineEdit#SearchField:focus {{
+    border-color: {TEAL};
+}}
+
+QLabel#SearchStatus, QLabel#SearchHint {{
+    font-family: "{sans}", sans-serif;
+    font-size: 9.5pt;
+    color: {MUTED};
+}}
+
+QFrame#ResultCard {{
+    background-color: {PAPER};
+    border: 1px solid transparent;
+    border-radius: 6px;
+}}
+
+QFrame#ResultCard:hover {{
+    background-color: #eef5f1;
+    border-color: {LINE};
+}}
+
+QFrame#ResultCard[selected="true"] {{
+    background-color: #e6f2ec;
+    border-color: {TEAL};
+}}
+
+QFrame#Spotlight {{
+    background-color: {MARK};
+    border-radius: 6px;
+}}
 """
 
 
@@ -899,6 +962,45 @@ class EquationView(QWidget):
         self._renderer.render(painter, QRectF(0, 0, size.width(), size.height()))
 
 
+class Spotlight(QFrame):
+    """Highlighter behind one block of a document, which stays with the block and then fades."""
+
+    HOLD_MS = 2600
+    FADE_MS = 700
+
+    def __init__(self, block: QWidget, canvas: QWidget):
+        super().__init__(canvas)
+        self.setObjectName("Spotlight")
+        self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        self._block = block
+        block.installEventFilter(self)
+
+        effect = QGraphicsOpacityEffect(self)
+        self.setGraphicsEffect(effect)
+        fade = QPropertyAnimation(effect, b"opacity", self)
+        fade.setDuration(self.FADE_MS)
+        fade.setStartValue(1.0)
+        fade.setEndValue(0.0)
+        fade.finished.connect(self.deleteLater)
+        hold = QTimer(self)
+        hold.setSingleShot(True)
+        hold.timeout.connect(fade.start)
+        hold.start(self.HOLD_MS)
+
+        self._follow()
+        self.lower()
+        self.show()
+
+    def _follow(self):
+        corner = self._block.mapTo(self.parentWidget(), QPoint(0, 0))
+        self.setGeometry(QRect(corner, self._block.size()).adjusted(-10, -4, 10, 4))
+
+    def eventFilter(self, watched, event):
+        if event.type() in (QEvent.Type.Move, QEvent.Type.Resize):
+            self._follow()
+        return False
+
+
 class Document(QScrollArea):
     """Scrollable, reflowing editorial document with selectable text, controls, and figures."""
 
@@ -912,6 +1014,8 @@ class Document(QScrollArea):
         self._on_note_hover = on_note_hover
         self._linked_ids: set[str] | None = None
         self._section_code = ""
+        self._last_added: QWidget | None = None
+        self._blocks: dict[str, QWidget] = {}  # the text of each line -> the block showing it
 
         self.canvas = QWidget()
         self.canvas.setObjectName("DocCanvas")
@@ -924,6 +1028,11 @@ class Document(QScrollArea):
     def clear(self, *, section_code: str = "", enable_notes: bool = False):
         self._section_code = section_code
         self._linked_ids = set() if enable_notes else None
+        self._blocks.clear()
+        for spotlight in self.canvas.findChildren(Spotlight):
+            spotlight.hide()
+            spotlight.setParent(None)
+            spotlight.deleteLater()
         while self.layout.count():
             item = self.layout.takeAt(0)
             widget = item.widget()
@@ -936,6 +1045,7 @@ class Document(QScrollArea):
 
     def _add(self, widget: QWidget, alignment=Qt.AlignmentFlag(0)):
         idx = max(0, self.layout.count() - 1)
+        self._last_added = widget
         if alignment:
             self.layout.insertWidget(idx, widget, 0, alignment)
         else:
@@ -1028,6 +1138,7 @@ class Document(QScrollArea):
             self._add(
                 self._make_label(content, family=self.serif, size=13.5, rich=True)
             )
+        self._blocks.setdefault(value, self._last_added)
 
     def rich_line(self, value: str, style: str = "body"):
         inner = annotate_inline_html(
@@ -1066,6 +1177,7 @@ class Document(QScrollArea):
             self._add(card)
         else:
             self._add(self._make_label(inner, family=self.serif, size=13.5, rich=True))
+        self._blocks.setdefault(value, self._last_added)
 
     def review_choice(self, marker: str, marker_color: str, option: str, suffix: str):
         marker_html = (
@@ -1196,8 +1308,210 @@ class Document(QScrollArea):
             self.embed(img)
         self.link(f"Open full-size figure {name}", path.as_uri())
 
-    def finish(self):
-        QTimer.singleShot(0, lambda: self.verticalScrollBar().setValue(0))
+    def finish(self, reveal: str | None = None):
+        """Settle at the top of the page, or at the block showing the line `reveal`."""
+        QTimer.singleShot(0, lambda: self._settle(reveal))
+
+    def _settle(self, reveal: str | None):
+        block = self._blocks.get(reveal) if reveal else None
+        if block is None:
+            self.verticalScrollBar().setValue(0)
+            return
+        # The page was only just built: lay it out now, so the block is where it will stay.
+        QApplication.sendPostedEvents(None, QEvent.Type.LayoutRequest)
+        top = block.mapTo(self.canvas, QPoint(0, 0)).y()
+        self.verticalScrollBar().setValue(max(0, top - self.viewport().height() // 4))
+        Spotlight(block, self.canvas)
+
+
+class ResultCard(QFrame):
+    """One search result: where the passage is, then the passage around its match."""
+
+    def __init__(self, content: str, on_open):
+        super().__init__()
+        self.setObjectName("ResultCard")
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setProperty("selected", False)
+        self.on_open = on_open
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(12, 9, 12, 10)
+        label = QLabel(content)
+        label.setTextFormat(Qt.TextFormat.RichText)
+        label.setWordWrap(True)
+        label.setTextInteractionFlags(Qt.TextInteractionFlag.NoTextInteraction)
+        layout.addWidget(label)
+
+    def set_selected(self, selected: bool):
+        self.setProperty("selected", selected)
+        self.style().unpolish(self)
+        self.style().polish(self)
+
+    def mouseReleaseEvent(self, event):
+        inside = self.rect().contains(event.position().toPoint())
+        if event.button() == Qt.MouseButton.LeftButton and inside:
+            self.on_open()
+        super().mouseReleaseEvent(event)
+
+
+class SearchDialog(QDialog):
+    """Modal list of the passages that match a query, from every lesson and gallery page."""
+
+    STEPS = {  # keys that move the selection while the text field keeps the focus
+        Qt.Key.Key_Down.value: 1,
+        Qt.Key.Key_Up.value: -1,
+        Qt.Key.Key_PageDown.value: 5,
+        Qt.Key.Key_PageUp.value: -5,
+    }
+
+    def __init__(self, parent: QWidget, index: LessonIndex, sans: str, serif: str, on_open):
+        super().__init__(parent)
+        self.setObjectName("SearchDialog")
+        self.setWindowTitle("Search the study library")
+        self.setModal(True)
+        self.setMinimumSize(460, 340)
+        self.resize(720, 600)
+        self.index = index
+        self.sans = sans
+        self.serif = serif
+        self.on_open = on_open
+        self.hits: list[Hit] = []
+        self.cards: list[ResultCard] = []  # one per hit, in the same order
+        self.current = -1
+        self.suggestion: str | None = None
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(18, 16, 18, 12)
+        layout.setSpacing(10)
+
+        self.field = QLineEdit()
+        self.field.setObjectName("SearchField")
+        self.field.setPlaceholderText("Search every lesson")
+        self.field.setClearButtonEnabled(True)
+        self.field.installEventFilter(self)
+        self.field.textChanged.connect(lambda _text: self._typing.start())
+        self.field.returnPressed.connect(self._open_current)
+        layout.addWidget(self.field)
+
+        self.status = QLabel()
+        self.status.setObjectName("SearchStatus")
+        self.status.setTextFormat(Qt.TextFormat.RichText)
+        self.status.setWordWrap(True)
+        self.status.linkActivated.connect(lambda _href: self.field.setText(self.suggestion or ""))
+        layout.addWidget(self.status)
+
+        self.scroll = QScrollArea()
+        self.scroll.setObjectName("SearchResults")
+        self.scroll.setWidgetResizable(True)
+        self.scroll.setFrameShape(QFrame.Shape.NoFrame)
+        self.scroll.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        canvas = QWidget()
+        canvas.setObjectName("SearchCanvas")
+        self.results = QVBoxLayout(canvas)
+        self.results.setContentsMargins(0, 0, 6, 0)
+        self.results.setSpacing(3)
+        self.results.addStretch(1)
+        self.scroll.setWidget(canvas)
+        layout.addWidget(self.scroll, 1)
+
+        hint = QLabel("↑ ↓  choose      Enter  open      Esc  close")
+        hint.setObjectName("SearchHint")
+        layout.addWidget(hint)
+
+        self._typing = QTimer(self)  # search once the typing pauses
+        self._typing.setSingleShot(True)
+        self._typing.setInterval(90)
+        self._typing.timeout.connect(self.refresh)
+        self.refresh()
+
+    def present(self):
+        """Show the dialog with the last query selected, so typing starts a new search."""
+        self.field.setFocus()
+        self.field.selectAll()
+        self.open()
+
+    def eventFilter(self, watched, event):
+        if watched is self.field and event.type() == QEvent.Type.KeyPress:
+            step = self.STEPS.get(event.key())
+            if step and self.cards:
+                self._select(min(len(self.cards) - 1, max(0, self.current + step)))
+                return True
+        return super().eventFilter(watched, event)
+
+    def refresh(self):
+        self._typing.stop()
+        query = self.field.text().strip()
+        found = self.index.search(query)
+        self.hits = found.hits
+        self.suggestion = found.suggestion
+
+        while self.results.count() > 1:
+            widget = self.results.takeAt(0).widget()
+            widget.hide()
+            widget.setParent(None)
+            widget.deleteLater()
+        self.cards = []
+        self.current = -1
+        for hit in found.hits:
+            card = ResultCard(self._card_html(hit), lambda hit=hit: self._open(hit))
+            self.results.insertWidget(self.results.count() - 1, card)
+            self.cards.append(card)
+        self.scroll.verticalScrollBar().setValue(0)
+        if self.cards:
+            self._select(0)
+
+        shown, total = len(found.hits), found.total
+        if len("".join(self.index.terms(query))) < MIN_QUERY:
+            status = "Searches the lesson essentials, the in-depth chapters and the gallery."
+        elif not total:
+            status = f"Nothing in the study library matches “{html.escape(query)}”."
+        elif found.partial:
+            status = f"No passage has all of those words. Showing {shown} with some of them."
+        elif shown < total:
+            status = f"Showing the best {shown} of {total} passages. Add a word to narrow them down."
+        else:
+            status = "1 passage" if total == 1 else f"{total} passages"
+        if found.suggestion:
+            status += (
+                f'  Did you mean <a href="respell" style="color: {TEAL};">'
+                f"{html.escape(found.suggestion)}</a>?"
+            )
+        self.status.setText(status)
+
+    def _card_html(self, hit: Hit) -> str:
+        passage = hit.passage
+        trail = "&nbsp;&nbsp;›&nbsp;&nbsp;".join(html.escape(crumb) for crumb in passage.crumbs)
+        text = "".join(
+            f'<span style="background-color: {MARK};">{html.escape(piece)}</span>'
+            if matched
+            else html.escape(piece)
+            for piece, matched in excerpt(passage.text, hit.spans)
+        )
+        weight = 400 if passage.kind == "body" else 600
+        return (
+            f"<div style=\"font-family: '{self.sans}'; font-size: 9.5pt; color: {MUTED};\">"
+            f'<span style="color: {TEAL}; font-weight: 700;">{passage.code}</span>'
+            f"&nbsp;&nbsp;&nbsp;{trail}</div>"
+            f"<div style=\"font-family: '{self.serif}'; font-size: 12pt; color: {INK}; "
+            f'font-weight: {weight}; margin-top: 4px; line-height: 138%;">{text}</div>'
+        )
+
+    def _select(self, number: int):
+        if 0 <= self.current < len(self.cards):
+            self.cards[self.current].set_selected(False)
+        self.current = number
+        self.cards[number].set_selected(True)
+        self.scroll.ensureWidgetVisible(self.cards[number], 0, 10)
+
+    def _open_current(self):
+        if self._typing.isActive():  # the list is a keystroke behind the field
+            self.refresh()
+        if self.cards:
+            self._open(self.hits[self.current])
+
+    def _open(self, hit: Hit):
+        self.accept()
+        self.on_open(hit)
 
 
 class HamStudyWindow(QMainWindow):
@@ -1229,6 +1543,7 @@ class HamStudyWindow(QMainWindow):
         self._updating_rail = False
         self._updating_scope = False
         self._terminal_opened_once = False
+        self.search_dialog: SearchDialog | None = None
 
         self.setMinimumSize(760, 500)
         self.resize(1080, 740)
@@ -1254,6 +1569,10 @@ class HamStudyWindow(QMainWindow):
         header_layout.addWidget(brand)
         header_layout.addWidget(subtitle)
         header_layout.addStretch(1)
+
+        self.search_btn = make_button("Search", self.open_search, obj_name="HeaderBtn")
+        self.search_btn.setToolTip("Search every lesson (Ctrl+F)")
+        header_layout.addWidget(self.search_btn)
 
         self.exam_btn = make_button("Practice exam  →", self.start_exam, primary=True)
         header_layout.addWidget(self.exam_btn)
@@ -1315,6 +1634,11 @@ class HamStudyWindow(QMainWindow):
         esc_shortcut = QShortcut(QKeySequence(Qt.Key.Key_Escape), self)
         esc_shortcut.setContext(Qt.ShortcutContext.WindowShortcut)
         esc_shortcut.activated.connect(self.popover.hide_now)
+
+        for host in (header, self.stack):  # not the terminal, where Ctrl+F belongs to the shell
+            find_shortcut = QShortcut(QKeySequence(QKeySequence.StandardKey.Find), host)
+            find_shortcut.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
+            find_shortcut.activated.connect(self.open_search)
 
         self.show_group(self.group)
 
@@ -1499,6 +1823,28 @@ class HamStudyWindow(QMainWindow):
         self.terminal_pane.stop()
         super().closeEvent(event)
 
+    # --- Search ---
+
+    def open_search(self):
+        if self.attempt_state is not None:  # no looking things up in the middle of an attempt
+            return
+        self.popover.hide_now()
+        if self.search_dialog is None:
+            index = LessonIndex(self.chapters, self.gallery)
+            self.search_dialog = SearchDialog(
+                self, index, self.sans, self.serif, self._open_search_hit
+            )
+        self.search_dialog.present()
+
+    def _open_search_hit(self, hit: Hit):
+        """Open the page a search result is on, at the passage itself."""
+        passage = hit.passage
+        if passage.family is not None:
+            self.show_gallery(passage.family, reveal=passage.key)
+        else:
+            self._set_group(passage.group)
+            self.read_lesson(passage.in_depth, reveal=passage.key)
+
     # --- Study Library ---
 
     def _on_section_selected(self, current: QListWidgetItem | None, _previous):
@@ -1570,7 +1916,7 @@ class HamStudyWindow(QMainWindow):
     def _sync_max_button(self, _value: int | None = None):
         self.count_max_btn.setEnabled(self.count_spin.value() < self.count_spin.maximum())
 
-    def read_lesson(self, in_depth: bool):
+    def read_lesson(self, in_depth: bool, reveal: str | None = None):
         self.popover.hide_now()
         self.in_depth = in_depth
         group = self.group
@@ -1614,7 +1960,7 @@ class HamStudyWindow(QMainWindow):
             for name in ("T-1", "T-2", "T-3"):
                 doc.figure(name)
                 figures.append(DATA / f"{name}.png")
-        doc.finish()
+        doc.finish(reveal)
 
         self._publish_context(
             lesson_context(
@@ -1655,7 +2001,7 @@ class HamStudyWindow(QMainWindow):
         keep = self.family in covering or not covering
         self.show_gallery(self.family if keep else covering[0])
 
-    def show_gallery(self, family: int):
+    def show_gallery(self, family: int, reveal: str | None = None):
         """Photo, working principle, and video for every part in one component family."""
         self.popover.hide_now()
         self.family = family
@@ -1711,7 +2057,7 @@ class HamStudyWindow(QMainWindow):
                     "symbol_name": symbol[1],
                 }
             )
-        doc.finish()
+        doc.finish(reveal)
 
         self._publish_context(
             gallery_context(
@@ -1748,6 +2094,7 @@ class HamStudyWindow(QMainWindow):
             "missed": [],
         }
         self.attempt_title_lbl.setText(title)
+        self.search_btn.setVisible(False)
         self.exam_btn.setVisible(False)
         self.back_btn.setVisible(True)
         self.stack.setCurrentWidget(self.attempt_page)
@@ -1772,6 +2119,7 @@ class HamStudyWindow(QMainWindow):
     def _leave_attempt(self, study_group: str | None = None):
         self.attempt_state = None
         self.back_btn.setVisible(False)
+        self.search_btn.setVisible(True)
         self.exam_btn.setVisible(True)
         self.stack.setCurrentWidget(self.library_page)
         self.setWindowTitle("HamStudy · Technician study library")
