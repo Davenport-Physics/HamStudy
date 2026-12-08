@@ -140,7 +140,7 @@ When a station transmits and receives on the exact same frequency, that is **sim
 
 A **repeater** listens on one frequency (its *input*) and simultaneously retransmits on another (its *output*). Your transceiver listens on the repeater's output and automatically shifts its transmitter to the repeater's input. The **repeater offset** is **the difference between a repeater's transmit and receive frequencies**:
 
-= f_tx = f_rx + offset
+= f_{\text{tx}} = f_{\text{rx}} + \text{offset}
 
 - **2-meter band common offset:** **±600 kHz** (±0.600 MHz). For example, a repeater listed as 146.940 MHz with a −600 kHz offset means you receive on 146.940 MHz and transmit on 146.340 MHz.
 - **70-centimeter band common offset:** **±5 MHz**. For example, 444.200 MHz with a +5 MHz offset means you transmit on 449.200 MHz.
@@ -240,7 +240,7 @@ In free space (vacuum or open air), **all radio frequencies travel at the exact 
 
 Because the speed is fixed, **frequency** (how many wave crests pass per second) and **wavelength** (the physical distance from one crest to the next) move in opposite directions: **wavelength gets shorter as frequency increases**. You can convert frequency to approximate wavelength in meters with one simple formula:
 
-= Wavelength (meters) = 300 / Frequency (MHz)
+= \text{Wavelength (meters)} = \frac{300}{\text{Frequency (MHz)}}
 
 Let's try two quick examples:
 - At **150 MHz**: 300 ÷ 150 = **2 meters** (this is why the 144–148 MHz band is called the **2-meter band**).
@@ -293,7 +293,7 @@ When wiring DC power:
 
 For portable battery operation, estimate runtime with a straightforward division:
 
-= Runtime (hours) = Battery Capacity (Ah) / Average Current Draw (A)
+= \text{Runtime (hours)} = \frac{\text{Battery Capacity (Ah)}}{\text{Average Current Draw (A)}}
 
 For example, a 12 Ah battery feeding an average draw of 2 A will run for about **6 hours**. Remember to use the *average* current (balancing higher transmit draw with lower receive draw), not just peak power.
 
@@ -375,7 +375,7 @@ A quick sanity check prevents every conversion mistake: **going to a smaller uni
 ## Decibels (dB) for power ratios
 Decibels compare output power to input power on a logarithmic scale:
 
-= Gain (dB) = 10 × log₁₀(P_out / P_in)
+= \text{Gain (dB)} = 10 \, \log_{10} \left( \frac{P_{\text{out}}}{P_{\text{in}}} \right)
 
 You do not even need a calculator for the exam—just memorize three golden rules and combine them by addition:
 - **Double the power (×2) ≈ +3 dB** → Increasing from **5 W to 10 W** is **+3 dB**.
@@ -402,7 +402,7 @@ Case matters in metric abbreviations, and the exam tests two specific frequency 
 ## Calculating DC electrical power
 In a DC circuit, electrical power equals current multiplied by voltage. Notice that the exam uses **E** (for *electromotive force*) for voltage:
 
-= P = I × E       I = P / E       E = P / I
+= P = I \, \times \, E \qquad I = \frac{P}{E} \qquad E = \frac{P}{I}
 
 Here **P** is power in watts, **I** is current in amperes, and **E** is voltage in volts. Think of the memory word **PIE** (`P = I × E`)! Let's work through all three exam-style calculations:
 - **13.8 V DC at 10 A:** `P = 10 × 13.8 = 138 watts`.
@@ -417,7 +417,7 @@ Here **P** is power in watts, **I** is current in amperes, and **E** is voltage 
 ## The three forms of Ohm’s Law
 Picture a triangle with **E** on top and **I** and **R** side-by-side on the bottom. Cover the letter you want to find, and the remaining two letters show the formula:
 
-= E = I × R       I = E / R       R = E / I
+= E = I \, \times \, R \qquad I = \frac{E}{R} \qquad R = \frac{E}{I}
 
 Let's practice all three directions with numbers straight from the exam style:
 - **Finding resistance (`R = E / I`):**
@@ -534,7 +534,7 @@ Trace how a linear DC power supply turns 120 V wall power into steady 13.8 V DC 
 ## Tuned circuits and active control
 - **Resonant (tuned) circuit:** Made by combining **an inductor and a capacitor in series or parallel**. Energy sloshes back and forth between the capacitor's electric field and the inductor's magnetic field at a specific resonant frequency:
 
-= f₀ = 1 / (2π √(LC))
+= f_0 = \frac{1}{2 \pi \sqrt{LC}}
 
 - **Transistor as a current controller:** In **Figure T-1**, the function of **component 2** (the transistor) is to **control the flow of current** through the lamp.
 - **Relay:** An **electrically-controlled switch** (an electromagnet pulls mechanical switch contacts open or closed, letting a small signal switch heavy power or RF).
@@ -600,7 +600,7 @@ Before transmitting over the air—or whenever an antenna suddenly misbehaves—
 ## Understanding Standing Wave Ratio (SWR)
 When a feed line delivers RF power to an antenna whose impedance does not match the cable's characteristic impedance (usually 50 Ω), part of the wave reflects back toward the transmitter. You can measure SWR with a **directional wattmeter** (which compares forward and reflected power):
 
-= |Γ| = √(P_ref / P_fwd)       SWR = (1 + |Γ|) / (1 − |Γ|)
+= |\Gamma| = \sqrt{\frac{P_{\text{ref}}}{P_{\text{fwd}}}} \qquad \text{SWR} = \frac{1 + |\Gamma|}{1 - |\Gamma|}
 
 For example, if forward power is 25 W and reflected power is 1 W, `|Γ| = √(1/25) = 0.2`, giving `SWR = 1.2 / 0.8 = 1.5:1`.
 - **1:1 SWR:** Indicates a **perfect impedance match** between the antenna and the feed line.
@@ -669,7 +669,7 @@ To know when a satellite will rise and where to aim your antenna, load its orbit
 
 **Doppler shift** is **an observed change in signal frequency caused by relative motion between the satellite and the Earth station**—just like a passing siren sounds higher as it approaches and lower as it moves away:
 
-= Δf ≈ ± f × (v / c)
+= \Delta f \approx {\pm} f \, \times \, \frac{v}{c}
 
 As the satellite approaches, the received frequency shifts higher; as it recedes, it shifts lower. Meanwhile, as the spacecraft tumbles or rotates in orbit, its antennas turn relative to yours, causing **spin fading** (periodic signal fluctuations caused by **rotation of the satellite and its antennas**).
 
@@ -729,7 +729,7 @@ An antenna is the bridge between electrical currents in your feed line and radio
 ## Wavelength, resonant length, and antenna loading
 An antenna radiates most efficiently when its length matches a neat fraction of a wavelength—typically a half-wave dipole or a quarter-wave vertical:
 
-= Half-wave dipole ≈ λ / 2       Quarter-wave vertical ≈ λ / 4
+= \text{Half-wave dipole} \approx \frac{\lambda}{2} \qquad \text{Quarter-wave vertical} \approx \frac{\lambda}{4}
 
 On the **2-meter band** (λ ≈ 2 meters ≈ 79 inches), a quarter-wave is roughly 20 inches—slightly shorter in metal wire due to end effects, which is why a **19-inch-long vertical antenna is a resonant quarter-wave on 2 meters**.
 

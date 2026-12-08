@@ -3,6 +3,7 @@
 from collections import defaultdict
 import html
 import json
+import math
 import os
 from pathlib import Path
 import random
@@ -23,14 +24,15 @@ def ensure_qt_python():
         return
     except Exception:
         pass
+    missing = (
+        "HamStudy requires PySide6 (QtWidgets, QtSvg, QtWebEngineWidgets, QtWebChannel). "
+        "Start it with `uv run hamstudy.py`, which installs PySide6 into .venv."
+    )
     if sys.platform != "linux" or os.environ.get("HAMSTUDY_NO_REEXEC"):
-        raise SystemExit(
-            "HamStudy requires PySide6 (QtWidgets, QtSvg, QtWebEngineWidgets, QtWebChannel). "
-            "Run with system Python (/usr/bin/python3) or recreate .venv with --system-site-packages."
-        )
+        raise SystemExit(missing)
     system_python = Path("/usr/bin/python3")
     if not system_python.is_file() or system_python.resolve() == Path(sys.executable).resolve():
-        raise SystemExit("HamStudy requires PySide6 with QtWebEngineWidgets.")
+        raise SystemExit(missing)
     check = subprocess.run(
         [
             str(system_python),
@@ -41,14 +43,14 @@ def ensure_qt_python():
         stderr=subprocess.DEVNULL,
     )
     if check.returncode != 0:
-        raise SystemExit("HamStudy requires PySide6 with QtWebEngineWidgets.")
+        raise SystemExit(missing)
     env = {**os.environ, "HAMSTUDY_NO_REEXEC": "1"}
     os.execve(str(system_python), [str(system_python), *sys.argv], env)
 
 
 ensure_qt_python()
 
-from PySide6.QtCore import QPoint, QRect, QSize, Qt, QTimer  # noqa: E402
+from PySide6.QtCore import QByteArray, QPoint, QRect, QRectF, QSize, Qt, QTimer  # noqa: E402
 from PySide6.QtGui import (  # noqa: E402
     QColor,
     QFont,
@@ -82,6 +84,13 @@ from PySide6.QtWidgets import (  # noqa: E402
     QVBoxLayout,
     QWidget,
 )
+
+try:
+    import ziamath  # noqa: E402
+except ImportError:  # equation cards then show their LaTeX source
+    ziamath = None
+else:
+    ziamath.config.svg2 = False  # QtSvg draws SVG 1.1
 
 from agent_context import (  # noqa: E402
     AGENTS,
@@ -120,6 +129,7 @@ REVISED = {"T1C01", "T5A05", "T7A09", "T0A10"}
 SHORT_SECTION_TITLES = {"T6": "Electronic components", "T7": "Practical circuits"}
 GALLERY_SECTION = "T6"
 SYMBOL_SCALE = 1.2  # schematic symbols are drawn 240 x 120 and shown a little larger
+EQUATION_PT = 14.5  # typeset equations sit slightly larger than the 13.5 pt body text
 
 BOOK_URL = "https://www.kb6nu.com/wp-content/uploads/2026/09/2026-no-nonsense-tech-study-guide-v2-pdf.pdf"
 # Printed pages in Dan Romanchik's September 2026 revision. PDF pages include five front pages.
@@ -202,6 +212,16 @@ def pick_font_family(candidates: tuple[str, ...], fallback: str) -> str:
         if name in available:
             return name
     return fallback
+
+
+def equation_svg(tex: str, size: float) -> bytes | None:
+    """Typeset a LaTeX equation as SVG, or return None if it cannot be typeset."""
+    if ziamath is None:
+        return None
+    try:
+        return ziamath.Latex(tex, size=size, color=INK).svg().encode("utf-8")
+    except Exception:
+        return None
 
 
 def make_button(label: str, callback, *, primary: bool = False, obj_name: str | None = None):
@@ -845,6 +865,40 @@ class PhotoLabel(QLabel):
         super().mouseReleaseEvent(event)
 
 
+class EquationView(QWidget):
+    """A typeset equation that shrinks to fit when the pane is narrower than it."""
+
+    def __init__(self, svg: bytes, source: str):
+        super().__init__()
+        self._renderer = QSvgRenderer(QByteArray(svg))
+        self._natural = self._renderer.viewBoxF().size()
+        policy = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
+        policy.setHeightForWidth(True)
+        self.setSizePolicy(policy)
+        self.setAccessibleName(source)
+
+    def _scale(self, width: int) -> float:
+        return min(1.0, width / self._natural.width())
+
+    def sizeHint(self) -> QSize:
+        return QSize(math.ceil(self._natural.width()), math.ceil(self._natural.height()))
+
+    def minimumSizeHint(self) -> QSize:
+        return QSize(1, 1)
+
+    def hasHeightForWidth(self) -> bool:
+        return True
+
+    def heightForWidth(self, width: int) -> int:
+        return math.ceil(self._natural.height() * self._scale(width))
+
+    def paintEvent(self, _event):
+        size = self._natural * self._scale(self.width())
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        self._renderer.render(painter, QRectF(0, 0, size.width(), size.height()))
+
+
 class Document(QScrollArea):
     """Scrollable, reflowing editorial document with selectable text, controls, and figures."""
 
@@ -1002,7 +1056,13 @@ class Document(QScrollArea):
             card.setObjectName("EquationCard")
             c_layout = QVBoxLayout(card)
             c_layout.setContentsMargins(14, 10, 14, 10)
-            c_layout.addWidget(self._make_label(inner, family=self.sans, size=12.5, rich=True))
+            svg = equation_svg(value, EQUATION_PT * self.logicalDpiY() / 72)
+            if svg:
+                c_layout.addWidget(EquationView(svg, value))
+            else:
+                c_layout.addWidget(
+                    self._make_label(inner, family=self.sans, size=12.5, rich=True)
+                )
             self._add(card)
         else:
             self._add(self._make_label(inner, family=self.serif, size=13.5, rich=True))
@@ -1350,6 +1410,11 @@ class HamStudyWindow(QMainWindow):
         self.count_spin.setValue(10)
         footer_layout.addWidget(self.count_spin)
 
+        self.count_max_btn = make_button("All", self._use_max_count)
+        self.count_max_btn.setToolTip("Use every question in this lesson or section")
+        footer_layout.addWidget(self.count_max_btn)
+        self.count_spin.valueChanged.connect(self._sync_max_button)
+
         footer_layout.addStretch(1)
         footer_layout.addWidget(make_button("Start quiz  →", self.start_quiz, primary=True))
         pane_layout.addWidget(footer)
@@ -1496,6 +1561,14 @@ class HamStudyWindow(QMainWindow):
         maximum = len(self._quiz_pool())
         self.count_spin.setRange(1, max(1, maximum))
         self.count_spin.setValue(min(maximum, 10))
+        self.count_max_btn.setText(f"All {self.count_spin.maximum()}")
+        self._sync_max_button()
+
+    def _use_max_count(self):
+        self.count_spin.setValue(self.count_spin.maximum())
+
+    def _sync_max_button(self, _value: int | None = None):
+        self.count_max_btn.setEnabled(self.count_spin.value() < self.count_spin.maximum())
 
     def read_lesson(self, in_depth: bool):
         self.popover.hide_now()
