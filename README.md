@@ -14,6 +14,8 @@ The in-app study guide, component photos, questions, schematics and grading work
 
 The application entry point is `hamstudy.py`. To run it from a checkout, install [uv](https://docs.astral.sh/uv/) and run `uv run hamstudy.py`. The first run downloads PySide6, which includes Qt 6, into `.venv` (about 250 MB), so Qt does not need to be installed separately. uv also downloads Python if the system has no Python 3.10 or later.
 
+Lines in `data/guide.txt` that begin with `= ` are equations. They are written in LaTeX, for example `= f_0 = \frac{1}{2 \pi \sqrt{LC}}`, and typeset by [ziamath](https://ziamath.readthedocs.io/), which uv installs with PySide6.
+
 ## Exam and sources
 
 The practice exam draws one question from each of the 35 NCVEC groups. Passing requires 26 correct answers. The app preserves the published choice order and answer key. [NCVEC syllabus and pool](https://ncvec.org/index.php/2026-2030-technician-question-pool) · [47 CFR § 97.503](https://www.ecfr.gov/current/title-47/section-97.503)
